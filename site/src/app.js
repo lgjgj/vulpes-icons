@@ -47,7 +47,7 @@ async function copy(text, btn, message) {
   // the button shows its check icon for a moment, and the check plays its story
   btn.classList.add('done')
   const ok = $('svg[data-role="ok"]', btn)
-  if (ok) requestAnimationFrame(() => playIcon(ok, 'click'))
+  if (ok) playIcon(ok, 'click')
   clearTimeout(btn._t)
   btn._t = setTimeout(() => btn.classList.remove('done'), 1400)
 }
@@ -94,7 +94,7 @@ function renderStage(play) {
   $('#st-name').textContent = lib === 'lucide' ? name : `${name} · ${lib}`
   $('#st-code').textContent = `<${exportName(lib, name)}${props(lib, state.size, 'react')} />`
   for (const p of $$('.pick')) p.setAttribute('aria-pressed', String(lib === 'lucide' && p.dataset.name === name))
-  if (play) requestAnimationFrame(() => playIcon(svg, 'click'))
+  if (play) playIcon(svg, 'click')
 }
 for (const p of $$('.pick')) {
   p.addEventListener('click', () => {
@@ -151,7 +151,7 @@ function openDock(tile) {
   renderCode()
   dock.hidden = false
   document.body.classList.add('docked')
-  requestAnimationFrame(() => playIcon(svg, 'click'))
+  playIcon(svg, 'click')
 }
 function closeDock() {
   dock.hidden = true
