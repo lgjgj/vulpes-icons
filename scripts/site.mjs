@@ -18,14 +18,17 @@ const REPO = 'https://github.com/patton174/vulpes-icons'
 const SKILL = 'https://github.com/patton174/vulpes-icons-skill'
 const URL = 'https://patton174.github.io/vulpes-icons/'
 const LIBS = { lucide, tabler }
+// every icon starts at a 1 px stroke; the playground shows its icon at 128 px (app.js matches)
+const STROKE = 1
+const STAGE_SIZE = 128
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
 let uid = 0
 /** an icon rendered for the page, tagged so app.js can attach it */
-function icon(lib, name, size, role) {
+function icon(lib, name, size, role, strokeWidth) {
   const d = LIBS[lib][name]
   if (!d) throw new Error(`no icon ${lib}:${name}`)
-  return renderIcon(d, { size, uid: 's' + (++uid).toString(36) }).replace('<svg ', `<svg data-vi="${lib}:${name}"${role ? ` data-role="${role}"` : ''} `)
+  return renderIcon(d, { size, strokeWidth, uid: 's' + (++uid).toString(36) }).replace('<svg ', `<svg data-vi="${lib}:${name}"${role ? ` data-role="${role}"` : ''} `)
 }
 
 // every icon, in its group; a non-Lucide icon follows the Lucide icon of the same name
@@ -39,7 +42,7 @@ const order = new Map(GROUPS.flatMap((g) => g.names).map((n, i) => [n, i]))
 
 const tile = ({ lib, d, exp }) => {
   const tag = lib === 'lucide' ? '' : ` <span class="lib">${lib}</span>`
-  return `        <button class="tile" type="button" data-lib="${lib}" data-name="${d.name}" data-export="${exp}" data-search="${esc(`${d.name} ${exp.toLowerCase()} ${lib}`)}" aria-label="${esc(d.name)}${lib === 'lucide' ? '' : ' (' + lib + ')'}">${icon(lib, d.name, 28)}<span class="name">${d.name}${tag}</span></button>`
+  return `        <button class="tile" type="button" data-lib="${lib}" data-name="${d.name}" data-export="${exp}" data-search="${esc(`${d.name} ${exp.toLowerCase()} ${lib}`)}" aria-label="${esc(d.name)}${lib === 'lucide' ? '' : ' (' + lib + ')'}">${icon(lib, d.name, 28, undefined, STROKE)}<span class="name">${d.name}${tag}</span></button>`
 }
 const groups = GROUPS.map((g) => {
   const members = all.filter((x) => groupOf.get(x.d.name) === g.id).sort((a, b) => order.get(a.d.name) - order.get(b.d.name) || a.lib.localeCompare(b.lib))
@@ -70,7 +73,10 @@ const html = fs
   .replace('{{GROUPS}}', groups)
   .replace('{{CHIPS}}', chips)
   .replace('{{PICKS}}', picks)
-  .replace('{{STAGE}}', renderIcon(lucide[PICKS[0]], { size: 112, uid: 'stage' }))
+  .replace('{{STAGE}}', renderIcon(lucide[PICKS[0]], { size: STAGE_SIZE, strokeWidth: STROKE, uid: 'stage' }))
+  .replaceAll('{{STAGE_NAME}}', PICKS[0])
+  .replace('{{STAGE_CODE}}', esc(`<${LIBRARIES.lucide.exportName(PICKS[0])} size={${STAGE_SIZE}} strokeWidth={${STROKE}} />`))
+  .replaceAll('{{STROKE}}', String(STROKE))
   .replace('{{GITHUB}}', GITHUB)
   .replaceAll('{{COUNT}}', String(all.length))
   .replaceAll('{{REPO}}', REPO)

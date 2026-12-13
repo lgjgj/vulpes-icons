@@ -38,5 +38,5 @@ export const GROUPS = [
   }
 ]
 
-// the icons you can switch to in the playground
-export const PICKS = ['trash-2', 'send', 'bell', 'settings', 'layers', 'heart', 'download', 'lock']
+// the icons the playground tours through (the first is shown first)
+export const PICKS = ['wand-sparkles', 'search-sparkles', 'bell', 'settings', 'layers', 'heart', 'download', 'sun']

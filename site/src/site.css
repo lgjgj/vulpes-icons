@@ -335,9 +335,16 @@ h1 em {
 }
 
 .stage {
+  container: stage / inline-size;
   padding: 16px;
   border-radius: 28px;
   background: var(--card);
+}
+/* the hint goes when the card is too narrow for it and the name on one line */
+@container stage (max-width: 440px) {
+  .stage-hint {
+    display: none;
+  }
 }
 .stage-head {
   display: flex;
@@ -348,6 +355,7 @@ h1 em {
   color: var(--muted);
 }
 #st-name {
+  white-space: nowrap;
   color: var(--ink);
 }
 .stage-icon {
@@ -367,7 +375,7 @@ h1 em {
 .stage-icon svg,
 .tile svg,
 .dock-preview svg {
-  color: var(--tint, var(--icon));
+  color: var(--icon);
 }
 .picks {
   margin-top: 12px;
@@ -417,22 +425,6 @@ h1 em {
   width: 100%;
   margin: 0;
   accent-color: var(--accent);
-}
-.swatches {
-  display: flex;
-  gap: 8px;
-}
-.swatches button {
-  width: 22px;
-  height: 22px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: var(--c);
-  cursor: pointer;
-}
-.swatches button[aria-checked='true'] {
-  box-shadow: 0 0 0 2px var(--card), 0 0 0 3.5px var(--c);
 }
 .ctl-note {
   margin: 0;
@@ -623,12 +615,7 @@ h1 em {
   align-items: center;
 }
 .skill-mark {
-  display: inline-grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  display: block;
   color: var(--accent);
 }
 .skill h2 {

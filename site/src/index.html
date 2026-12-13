@@ -39,7 +39,7 @@
     <div class="intro">
       <p class="meta"><span>{{COUNT}} icons</span><span>MIT</span><span>React · Vue · Web</span></p>
       <h1>Line icons that <em>act out</em> what they do</h1>
-      <p class="desc">At rest each one is exactly the <a href="https://lucide.dev">Lucide</a> or <a href="https://tabler.io/icons">Tabler</a> icon you know. Hover plays a short preview; click acts out what the button does — the lid swings open, the plane takes off, the gear whips round.</p>
+      <p class="desc">At rest each one is exactly the <a href="https://lucide.dev">Lucide</a> or <a href="https://tabler.io/icons">Tabler</a> icon you know. Hover plays a short preview; click acts out what the button does — the wand flicks out sparks, the bell rings, the gear whips round.</p>
       <div class="install">
         <div class="tabs" role="tablist" aria-label="Package manager">
           <button class="tab" role="tab" aria-selected="true" data-pm="pnpm">pnpm</button><button class="tab" role="tab" aria-selected="false" data-pm="npm">npm</button><button class="tab" role="tab" aria-selected="false" data-pm="yarn">yarn</button><button class="tab" role="tab" aria-selected="false" data-pm="bun">bun</button>
@@ -50,18 +50,14 @@
     </div>
 
     <div class="stage" id="stage">
-      <div class="stage-head"><span id="st-name">trash-2</span><span class="stage-hint">hover for the preview · click for the story</span></div>
+      <div class="stage-head"><span id="st-name">{{STAGE_NAME}}</span><span class="stage-hint">hover for the preview · click for the story</span></div>
       <button class="stage-icon" id="st-icon" type="button" aria-label="Play the icon">{{STAGE}}</button>
       <div class="picks" aria-label="Try another icon">{{PICKS}}</div>
       <div class="controls">
-        <label class="ctl"><span>Size</span><input type="range" id="c-size" min="16" max="160" step="4" value="112"><output id="o-size">112</output></label>
-        <label class="ctl"><span>Stroke</span><input type="range" id="c-sw" min="0.5" max="3" step="0.25" value="2"><output id="o-sw">2</output></label>
-        <div class="ctl"><span>Color</span><div class="swatches" role="radiogroup" aria-label="Color">
-          <button type="button" role="radio" aria-checked="true" data-color="" style="--c:var(--icon)" aria-label="Default"></button><button type="button" role="radio" aria-checked="false" data-color="#ee4822" style="--c:#ee4822" aria-label="Orange"></button><button type="button" role="radio" aria-checked="false" data-color="#2563eb" style="--c:#2563eb" aria-label="Blue"></button><button type="button" role="radio" aria-checked="false" data-color="#16a34a" style="--c:#16a34a" aria-label="Green"></button><button type="button" role="radio" aria-checked="false" data-color="#9333ea" style="--c:#9333ea" aria-label="Purple"></button>
-        </div></div>
-        <p class="ctl-note">Stroke and color apply to every icon on the page and to the code you copy.</p>
+        <label class="ctl"><span>Stroke</span><input type="range" id="c-sw" min="0.5" max="3" step="0.25" value="{{STROKE}}"><output id="o-sw">{{STROKE}}</output></label>
+        <p class="ctl-note">The stroke applies to every icon on the page and to the code you copy.</p>
       </div>
-      <div class="snippet"><code id="st-code">&lt;Trash2 size={112} /&gt;</code><button class="iconbtn copyable" type="button" id="st-copy" aria-label="Copy code">{{I:copy:16:base}}{{I:check:16:ok}}</button></div>
+      <div class="snippet"><code id="st-code">{{STAGE_CODE}}</code><button class="iconbtn copyable" type="button" id="st-copy" aria-label="Copy code">{{I:copy:16:base}}{{I:check:16:ok}}</button></div>
     </div>
   </section>
 
@@ -80,7 +76,7 @@
 
   <section class="wrap skill" aria-labelledby="skill-h">
     <div class="skill-text">
-      <span class="skill-mark">{{I:wand-sparkles:20}}</span>
+      <span class="skill-mark">{{I:wand-sparkles:32}}</span>
       <h2 id="skill-h">Missing an icon? Let your agent make it.</h2>
       <p>The <strong>motion-icon</strong> skill lets Claude Code, Codex and other agents animate any icon from Lucide, Tabler, Heroicons, Iconoir or Feather — and checks it against the same rules as every icon here.</p>
       <a class="btn primary" href="{{SKILL}}">Get the skill</a>
