@@ -8,7 +8,7 @@
     "packages/vue"
   ],
   "scripts": {
-    "build": "node scripts/build.mjs",
+    "build": "node scripts/sources.mjs && node scripts/build.mjs",
     "check": "node scripts/check.mjs",
     "gallery": "node scripts/gallery.mjs",
     "test": "node --test test/*.test.mjs"
@@ -16,9 +16,13 @@
   "devDependencies": {
     "@types/react": "^19.0.0",
     "esbuild": "^0.25.12",
+    "geist": "^1.10.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "typescript": "^5.9.0",
     "vue": "^3.5.0"
+  },
+  "engines": {
+    "node": ">=22.18"
   }
 }

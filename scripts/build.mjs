@@ -4,6 +4,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { LIBRARIES } from './libraries.mjs'
+import { resolveDerived } from './derive.mjs'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 const P = (...a) => path.join(ROOT, ...a)
@@ -15,7 +16,7 @@ export function loadIcons() {
     const dir = P('icons', lib)
     if (!fs.existsSync(dir)) continue
     const files = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort()
-    if (files.length) out[lib] = files.map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')))
+    if (files.length) out[lib] = resolveDerived(files.map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))), lib)
   }
   return out
 }
@@ -36,7 +37,9 @@ for (const lib of libs) {
   let core = HEAD + "import type { IconDef } from '../types.js'\n\n"
   icons.forEach((d, i) => {
     const def = { ...d, source: d.source ?? { library: lib, name: d.name }, ...(L.strokeWidth !== 2 && d.strokeWidth === undefined ? { strokeWidth: L.strokeWidth } : {}) }
-    core += `/** ${L.title} \`${d.name}\`${d.source?.modified ? ` (modified: ${d.source.modified})` : ''} */\nexport const ${names[i]}: IconDef = ${JSON.stringify(def)}\n`
+    const { derivedFrom, ...data } = def
+    const note = derivedFrom ? ` — the motion of ${derivedFrom.name}${derivedFrom.rotate ? `, turned ${derivedFrom.rotate}°` : ''}${derivedFrom.mirror ? `, mirrored (${derivedFrom.mirror})` : ''}` : ''
+    core += `/** ${L.title} \`${d.name}\`${d.source?.modified ? ` (modified: ${d.source.modified})` : ''}${note} */\nexport const ${names[i]}: IconDef = ${JSON.stringify(data)}\n`
   })
   core += `\n/** every ${L.title}-based icon, by name */\nexport const icons: Record<string, IconDef> = {\n${icons.map((d, i) => `  '${d.name}': ${names[i]}`).join(',\n')}\n}\n`
   fs.writeFileSync(P('packages/core/src/icons', lib + '.ts'), core)

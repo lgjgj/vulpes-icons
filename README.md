@@ -121,8 +121,12 @@ The format is documented in the skill's
 
 ## Contributing an icon
 
-1. Make it with the [motion-icon skill](https://github.com/patton174/vulpes-icons-skill), or by hand.
-2. Put `<name>.json` in `icons/<library>/` and the original SVG in `prototypes/<library>/<name>.svg`.
+1. Make it with the [motion-icon skill](https://github.com/patton174/vulpes-icons-skill), or by hand, and put the
+   source in `sources/<library>/<name>.icon.mjs` and the original SVG in `prototypes/<library>/<name>.svg`.
+2. Keep families consistent. A different direction or mirror image of an existing icon is not animated again: put
+   `{ "name", "source", "derive": { "from": "arrow-up", "rotate": -90 } }` in `icons/<library>/<name>.json`
+   (`mirror: "x"` or `"y"` for mirror images). Siblings such as user and users, lock-open and lock, or the same icon
+   in two libraries reuse each other's tracks: see `sources/lucide/minus.icon.mjs`.
 3. Run `npm run build && npm run check && npm test`, then look at it with `npm run gallery`. The gallery page can also
    check the browser's numbers against Node's.
 

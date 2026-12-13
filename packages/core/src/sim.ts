@@ -151,10 +151,10 @@ export function draw(root: SvgNode, st: Styles): Drawn[] {
       const [ox, oy] = n.o
       const c = Math.cos(r)
       const s = Math.sin(r)
-      // origin · translate · rotate · scale · origin⁻¹
-      const local: M = mul(mul(mul([1, 0, 0, 1, ox + tr[0], oy + tr[1]], [c, s, -s, c, 0, 0]), [sc[0], 0, 0, sc[1], 0, 0]), [1, 0, 0, 1, -ox, -oy])
+      // origin · translate · rotate · scale · transform attribute · origin⁻¹ (CSS Transforms 2 order)
+      const local: M = mul(mul(mul(mul([1, 0, 0, 1, ox + tr[0], oy + tr[1]], [c, s, -s, c, 0, 0]), [sc[0], 0, 0, sc[1], 0, 0]), attrMatrix(n.a.transform)), [1, 0, 0, 1, -ox, -oy])
       mm = mul(m, local)
-    }
+    } else if (n.a.transform) mm = mul(m, attrMatrix(n.a.transform))
     const o = get(n, 'opacity') ?? n.a.opacity
     const op2 = op * (o === undefined ? 1 : +o)
     let cl = clips
@@ -185,6 +185,23 @@ export function draw(root: SvgNode, st: Styles): Drawn[] {
   }
   for (const k of root.kids) visit(k, ID, 1, [])
   return out
+}
+/** The SVG transform attribute (matrix, translate, scale, rotate with an optional centre) as a matrix. */
+export function attrMatrix(t: string | undefined): M {
+  let m: M = ID
+  if (!t) return m
+  for (const [, fn, args] of t.matchAll(/(matrix|translate|scale|rotate)\s*\(([^)]*)\)/g)) {
+    const v = nums(args)
+    if (fn === 'matrix') m = mul(m, v.slice(0, 6) as M)
+    else if (fn === 'translate') m = mul(m, [1, 0, 0, 1, v[0] ?? 0, v[1] ?? 0])
+    else if (fn === 'scale') m = mul(m, [v[0] ?? 1, 0, 0, v[1] ?? v[0] ?? 1, 0, 0])
+    else {
+      const r = ((v[0] ?? 0) * Math.PI) / 180
+      const [cx, cy] = [v[1] ?? 0, v[2] ?? 0]
+      m = mul(mul(mul(m, [1, 0, 0, 1, cx, cy]), [Math.cos(r), Math.sin(r), -Math.sin(r), Math.cos(r), 0, 0]), [1, 0, 0, 1, -cx, -cy])
+    }
+  }
+  return m
 }
 function norm2(s: string | undefined, dflt: number): [number, number] {
   if (!s) return [dflt, dflt]
