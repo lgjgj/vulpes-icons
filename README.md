@@ -99,6 +99,10 @@ then call `attachIcon(svg, icon)` in the browser.
 Other props (such as `className`, `style`, `aria-*` and event handlers) go to the `<svg>`. An icon that has an
 `aria-label`, `role` or `title` is no longer `aria-hidden`.
 
+A story can draw outside the icon's box for a moment: a new layer falls in from above, an arrow leaves and comes back.
+Most icons reach about 4 px past a 24 px box, and a few reach up to 16 px. The `<svg>` has `overflow="visible"`, so
+make sure the icon's container does not clip it (`overflow: hidden`).
+
 To play an icon from code, for example when a keyboard shortcut does what the button does:
 
 ```js

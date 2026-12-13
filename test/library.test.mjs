@@ -29,7 +29,7 @@ test('every icon passes the quality checks and matches its prototype', () => {
 
 test('rendered <svg> carries the same attributes as Lucide', () => {
   const s = core.renderIcon(core.ArrowUp)
-  for (const a of ['width="24"', 'height="24"', 'viewBox="0 0 24 24"', 'fill="none"', 'stroke="currentColor"', 'stroke-width="2"', 'stroke-linecap="round"', 'stroke-linejoin="round"']) assert.ok(s.includes(a), a)
+  for (const a of ['width="24"', 'height="24"', 'viewBox="0 0 24 24"', 'fill="none"', 'stroke="currentColor"', 'stroke-width="2"', 'stroke-linecap="round"', 'stroke-linejoin="round"', 'overflow="visible"']) assert.ok(s.includes(a), a)
   assert.ok(core.renderIcon(core.ArrowUp, { size: 48, strokeWidth: 2, absoluteStrokeWidth: true }).includes('stroke-width="1"'))
   assert.ok(!core.renderIcon(core.X).includes('data-optical'))
   assert.ok(core.renderIcon(core.X, { optical: true }).includes('data-optical'))

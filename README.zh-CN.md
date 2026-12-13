@@ -43,6 +43,8 @@ import { IconBell } from 'vulpes-icons-react/tabler'    // Tabler 命名，strok
 - `press`：按下时缩一下。
 - `optical`：做视觉大小校正，让一排图标看起来一样大。默认关闭，保持和原图逐像素一致。
 
+动画过程中，图标会短暂画到自己的格子外面，比如新的一层从上方落下来，或者箭头飞出去再回来。按 24px 的图标算，多数会超出 4px 左右，个别最多超出 16px。`<svg>` 已经设了 `overflow="visible"`，外层容器不要用 `overflow: hidden` 把它裁掉。
+
 Vue 用法、网页组件、CDN 一行脚本、自己做的图标怎么用，见英文 [README](./README.md)。
 
 ## 许可证
