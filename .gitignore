@@ -3,6 +3,7 @@ packages/*/dist/
 .DS_Store
 *.log
 .gallery/
+site/dist/
 packages/*/LICENSE
 packages/*/THIRD-PARTY.md
 packages/core/README.md

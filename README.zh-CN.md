@@ -1,5 +1,7 @@
 # vulpes-icons
 
+**[在线浏览、试玩全部图标 →](https://patton174.github.io/vulpes-icons/)**
+
 **动态线条图标。** 静止时和 Lucide、Tabler、Heroicons、Iconoir、Feather 的原图标一模一样。悬停（或键盘聚焦）时会播一段简短的预告；点击时演一个跟按钮用途有关的小故事，比如垃圾桶掀盖、往里丢东西，发送箭头从顶上冲出去再从下面回来，齿轮先拧一下再甩一圈。
 
 - **直接替换：** 名字、属性和 `<svg>` 属性都跟 `lucide-react`、`@tabler/icons-react`、`@heroicons/react`、`iconoir-react`、`react-feather` 一样，多数时候只要改 import 路径。

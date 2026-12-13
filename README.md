@@ -1,5 +1,7 @@
 # vulpes-icons
 
+**[Browse and try every icon →](https://patton174.github.io/vulpes-icons/)**
+
 Animated line icons. At rest each icon is **exactly** the icon you already know from Lucide, Tabler, Heroicons, Iconoir
 or Feather. On hover (or keyboard focus) it plays a short preview, and on click it acts out a small story about what the
 button does: the trash lid swings open and something drops in, the send arrow shoots off the top and comes back from

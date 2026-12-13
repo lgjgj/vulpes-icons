@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>vulpes-icons — animated line icons for React, Vue and the web</title>
+<meta name="description" content="An open-source (MIT) collection of {{COUNT}} animated line icons. At rest each one is exactly the Lucide or Tabler icon you know; hover plays a preview, click acts out what the button does.">
+<link rel="canonical" href="{{URL}}">
+<meta property="og:title" content="vulpes-icons — animated line icons">
+<meta property="og:description" content="{{COUNT}} animated line icons for React, Vue and the web. Drop-in names from Lucide and Tabler.">
+<meta property="og:url" content="{{URL}}">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f2f2f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/GeistMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v={{HASH}}">
+<script>try{var t=localStorage.getItem('theme');if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body data-repo="{{REPO}}">
+<header class="top">
+  <a class="brand" href="./" aria-label="vulpes-icons home">{{I:sparkles:32}}vulpes-icons</a>
+  <div class="actions">
+    <a class="textlink" href="{{REPO}}#readme">{{I:book-open:16}}<span>Docs</span></a>
+    <button class="square theme" type="button" aria-label="Toggle dark mode">{{I:moon:18:moon}}{{I:sun:18:sun}}</button>
+    <a class="square wide" href="{{REPO}}" aria-label="Star on GitHub">{{GITHUB}}<span id="stars">Star</span>{{I:star:13:star}}</a>
+  </div>
+  <label class="search">
+    {{I:search-sparkles:18}}
+    <input id="q" type="search" placeholder="Search {{COUNT}} icons…" autocomplete="off" spellcheck="false" aria-label="Search icons">
+    <button class="iconbtn" type="button" id="q-close" aria-label="Close search">{{I:x:16}}</button>
+  </label>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Line icons that<br>act out what they do<a class="ast" href="#measured" aria-label="How every icon is checked">*</a></h1>
+    <p class="desc">an open-source (MIT License) collection of animated line icons for React, Vue and the web. At rest each one is exactly the <a href="https://lucide.dev">Lucide</a> or <a href="https://tabler.io/icons">Tabler</a> icon you know; hover plays a preview, click acts out what the button does.</p>
+    <p class="crafted">Drawn by <a class="chip" href="https://lucide.dev">Lucide</a> &amp; <a class="chip" href="https://tabler.io/icons">Tabler</a>, moved by <a class="chip" href="https://developer.mozilla.org/docs/Web/API/Web_Animations_API">Web Animations</a></p>
+
+    <div class="install">
+      <div class="tabs" role="tablist" aria-label="Package manager">
+        <button class="tab" role="tab" aria-selected="true" data-pm="pnpm">pnpm</button><button class="tab" role="tab" aria-selected="false" data-pm="npm">npm</button><button class="tab" role="tab" aria-selected="false" data-pm="yarn">yarn</button><button class="tab" role="tab" aria-selected="false" data-pm="bun">bun</button>
+      </div>
+      <div class="code">
+        <div class="lines"><span id="cmd">pnpm add vulpes-icons-react</span>
+<span class="dim">import {</span> <span class="hl" id="demo-name">Bell</span> <span class="dim">} from 'vulpes-icons-react'</span></div>
+        <span class="live" id="demo-icon" aria-hidden="true"></span>
+        <button class="iconbtn copy" type="button" id="copy-cmd" aria-label="Copy install command">{{I:copy:18:base}}{{I:check:18:ok}}</button>
+      </div>
+    </div>
+
+    <aside class="note">
+      <p>Missing an icon? The <strong>motion-icon</strong> skill lets an AI agent animate any icon from Lucide, Tabler, Heroicons, Iconoir or Feather, and checks it against the same rules as every icon here.</p>
+      <div class="by"><span class="mark">{{I:wand-sparkles:16}}</span>motion-icon skill for Claude Code, Codex and other agents<a class="accentbtn" href="{{SKILL}}">Get the skill</a></div>
+    </aside>
+  </section>
+
+  <div class="hint"><span class="count" id="count">{{COUNT}} icons</span><button class="hintbtn" type="button" id="q-open"><kbd id="mod">⌘</kbd><kbd>F</kbd>&nbsp;for the search</button></div>
+  <div class="grid" id="grid">
+{{CARDS}}
+    {{TOOLS}}
+    <p class="empty">No icon matches. <a href="{{REPO}}/issues/new?title=Icon%20request">Ask for one</a> or make it with the skill.</p>
+  </div>
+</main>
+
+<footer>
+  <p id="measured"><span class="ast">*</span> Measured, not eyeballed: every icon moves for at least 20 frames on hover and 40 on click, never stops dead, takes over smoothly when you click mid-hover, and rests exactly on the original drawing.</p>
+  <p>Built by <a href="https://github.com/patton174">patton174</a> · Drawings from <a href="https://lucide.dev/license">Lucide (ISC)</a> and <a href="https://github.com/tabler/tabler-icons/blob/main/LICENSE">Tabler Icons (MIT)</a> · Layout after <a href="https://github.com/pqoqubbw/icons">lucide-animated (MIT)</a> · <a href="{{REPO}}">Source on GitHub</a></p>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="app.js?v={{HASH}}"></script>
+</body>
+</html>

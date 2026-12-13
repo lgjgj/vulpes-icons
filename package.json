@@ -11,7 +11,8 @@
     "build": "node scripts/sources.mjs && node scripts/build.mjs",
     "check": "node scripts/check.mjs",
     "gallery": "node scripts/gallery.mjs",
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test test/*.test.mjs",
+    "site": "node scripts/site.mjs"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",
