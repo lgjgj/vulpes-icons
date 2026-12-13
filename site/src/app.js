@@ -1,5 +1,5 @@
 // vulpes-icons site: the tiles and every small icon are server-rendered by scripts/site.mjs; this script brings them
-// to life (attachIcon) and runs the playground, the global stroke / colour, search and groups, and the details dock.
+// to life (attachIcon) and runs the playground and its tour, the install box, search and groups, and the details dock.
 import { attachIcon, playIcon, renderIcon } from '../../packages/core/dist/index.js'
 import { icons as lucide } from '../../packages/core/dist/icons/lucide.js'
 import { icons as tabler } from '../../packages/core/dist/icons/tabler.js'
@@ -20,10 +20,35 @@ for (const svg of $$('svg[data-vi]')) {
   if (d) attachIcon(svg, d)
 }
 
-/** what the visitor has chosen: playground size, stroke and colour for every icon, the code tab */
-/** what the visitor has chosen: the stroke for every icon (the playground shows icons at 128 px), the code tab */
+/** every icon on the page is drawn at a 1 px stroke (the library default is 2); the playground shows its icon at 128 px */
+const STROKE = 1
 const STAGE_SIZE = 128
-const state = { sw: 1, stage: { lib: 'lucide', name: $('.pick').dataset.name }, sel: null, fw: 'react' }
+const MOTION = !matchMedia('(prefers-reduced-motion: reduce)').matches
+const state = { stage: { lib: 'lucide', name: $('.pick').dataset.name }, sel: null, fw: 'react' }
+
+/**
+ * Roll a word over to the next one, the way lucide-animated's install command rolls through icon names: the old
+ * word drops 12 px while turning away about the x axis and blurs out, the new one turns in from above; 280 ms,
+ * easing out. With `width` the box also eases to the new word's width, so the text after it glides, not jumps.
+ */
+const ROLL = { duration: 280, easing: 'cubic-bezier(0.61, 1, 0.88, 1)' }
+function roll(box, text, animate = MOTION, width = false) {
+  const cur = box.lastElementChild
+  if (cur && !cur.classList.contains('out') && cur.textContent === text) return
+  const word = document.createElement('span')
+  word.textContent = text
+  if (!animate) return box.replaceChildren(word)
+  const from = box.offsetWidth
+  for (const o of box.children) {
+    if (o.classList.contains('out')) continue
+    o.classList.add('out')
+    const a = o.animate([{ opacity: 1, filter: 'blur(0px)', transform: 'none' }, { opacity: 0, filter: 'blur(2px)', transform: 'translateY(12px) rotateX(90deg)' }], { ...ROLL, fill: 'forwards' })
+    a.onfinish = () => o.remove()
+  }
+  box.append(word)
+  word.animate([{ opacity: 0, filter: 'blur(2px)', transform: 'translateY(-12px) rotateX(-90deg)' }, { opacity: 1, filter: 'blur(0px)', transform: 'none' }], ROLL)
+  if (width) box.animate([{ width: `${from}px` }, { width: `${box.offsetWidth}px` }], ROLL)
+}
 
 // —— copying ——
 const toast = $('#toast')
@@ -56,7 +81,7 @@ async function copy(text, btn, message) {
 
 // —— code for an icon with the chosen stroke (2 is every library's default, so it is left out) ——
 function props(lib, size, fw) {
-  const { sw } = state
+  const sw = STROKE
   const strokeName = lib === 'tabler' ? 'stroke' : fw === 'react' ? 'strokeWidth' : 'stroke-width'
   const p = []
   if (fw === 'react') {
@@ -77,74 +102,103 @@ function code(fw, { lib, name }) {
   if (fw === 'react') return `import { ${exp} } from 'vulpes-icons-react${sub}'\n\n<${exp}${props(lib, 24, 'react')} />`
   if (fw === 'vue') return `<script setup>\nimport { ${exp} } from 'vulpes-icons-vue${sub}'\n</script>\n\n<template>\n  <${exp}${props(lib, 24, 'vue')} />\n</template>`
   if (fw === 'web') return `<script type="module">\n  import { defineIconElement, registerIcons } from 'vulpes-icons'\n  import { icons } from 'vulpes-icons/${lib}'\n  registerIcons(icons)\n  defineIconElement()\n</script>\n\n<vulpes-icon name="${name}"${props(lib, 24, 'web')}></vulpes-icon>`
-  return renderIcon(def(lib, name), { size: 24, strokeWidth: state.sw })
+  return renderIcon(def(lib, name), { size: 24, strokeWidth: STROKE })
 }
 
 // —— playground ——
+// The icon cross-fades to the next one (the old one blurs and sinks, the new one settles) and plays its story as it
+// lands; the name and the component name roll over like the install command; a pill slides to the chosen pick.
 const stIcon = $('#st-icon')
+const picksBox = $('.picks')
+const pill = $('.pill', picksBox)
+const picks = $$('.pick', picksBox)
 let stOff
+let layerN = 0
+const snippet = ({ lib, name }) => `<${exportName(lib, name)}${props(lib, STAGE_SIZE, 'react')} />`
+function movePill(instant) {
+  const on = picks.find((p) => p.getAttribute('aria-pressed') === 'true')
+  const wasHidden = pill.hidden
+  pill.hidden = !on
+  if (!on) return
+  instant ||= wasHidden
+  if (instant) pill.style.transition = 'none'
+  pill.style.setProperty('--x', `${on.offsetLeft}px`)
+  pill.style.setProperty('--w', `${on.offsetWidth}px`)
+  if (instant) {
+    void pill.offsetWidth
+    pill.style.transition = ''
+  }
+}
 function renderStage(play) {
   const { lib, name } = state.stage
   const d = def(lib, name)
   stOff?.()
-  stIcon.innerHTML = renderIcon(d, { size: STAGE_SIZE, strokeWidth: state.sw, uid: 'stage' })
-  const svg = $('svg', stIcon)
+  const layer = document.createElement('span')
+  layer.className = 'stage-layer'
+  layer.innerHTML = renderIcon(d, { size: STAGE_SIZE, strokeWidth: STROKE, optical: true, uid: `stage${++layerN}` })
+  const svg = $('svg', layer)
   stOff = attachIcon(svg, d)
-  $('#st-name').textContent = lib === 'lucide' ? name : `${name} · ${lib}`
-  $('#st-code').textContent = `<${exportName(lib, name)}${props(lib, STAGE_SIZE, 'react')} />`
-  for (const p of $$('.pick')) p.setAttribute('aria-pressed', String(lib === 'lucide' && p.dataset.name === name))
-  if (play) playIcon(svg, 'click')
+  const old = [...stIcon.children]
+  stIcon.append(layer)
+  const fade = play && MOTION && old.length > 0
+  for (const o of old) {
+    if (!fade) {
+      o.remove()
+      continue
+    }
+    const a = o.animate([{ opacity: 1, filter: 'blur(0px)', transform: 'none' }, { opacity: 0, filter: 'blur(6px)', transform: 'scale(0.92)' }], { duration: 220, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' })
+    a.onfinish = () => o.remove()
+  }
+  if (fade) layer.animate([{ opacity: 0, filter: 'blur(6px)', transform: 'scale(1.06)' }, { opacity: 1, filter: 'blur(0px)', transform: 'none' }], { duration: 440, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' })
+  if (play) setTimeout(() => playIcon(svg, 'click'), fade ? 120 : 0)
+  roll($('#st-name'), lib === 'lucide' ? name : `${name} · ${lib}`, fade)
+  roll($('#st-exp'), exportName(lib, name), fade, true)
+  $('#st-props').textContent = props(lib, STAGE_SIZE, 'react')
+  for (const p of picks) p.setAttribute('aria-pressed', String(lib === 'lucide' && p.dataset.name === name))
+  movePill(!play)
 }
-for (const p of $$('.pick')) {
+for (const p of picks) {
   p.addEventListener('click', () => {
     stopTour()
     state.stage = { lib: 'lucide', name: p.dataset.name }
     renderStage(true)
   })
 }
-$('#c-sw').addEventListener('input', (e) => {
-  state.sw = +e.target.value
-  $('#o-sw').textContent = state.sw
-  // the stroke is the same on every icon on the page
-  for (const svg of $$('.tile svg, .dock-preview svg')) svg.setAttribute('stroke-width', String(state.sw))
-  renderStage(false)
-  renderCode()
-})
-$('#st-copy').addEventListener('click', (e) => copy($('#st-code').textContent, e.currentTarget, 'Copied the component'))
+$('#st-copy').addEventListener('click', (e) => copy(snippet(state.stage), e.currentTarget, 'Copied the component'))
 renderStage(false)
+new ResizeObserver(() => movePill(true)).observe(picksBox)
 
-// —— the playground tours its picks on its own: one story every few seconds ——
-// It waits while the pointer or focus is on the playground, the playground is off screen or the tab
-// is hidden, and stops for good once the visitor picks an icon. Reduced motion: no tour at all.
-const TOUR_MS = 3200
-const tour = { on: !matchMedia('(prefers-reduced-motion: reduce)').matches, hover: false, focus: false, seen: true, timer: 0 }
-const picks = $$('.pick')
-function tourNext() {
-  const i = picks.findIndex((p) => state.stage.lib === 'lucide' && p.dataset.name === state.stage.name)
-  state.stage = { lib: 'lucide', name: picks[(i + 1) % picks.length].dataset.name }
-  renderStage(true)
-}
-function tourSchedule() {
-  clearTimeout(tour.timer)
-  const waiting = tour.hover || tour.focus || !tour.seen || document.hidden
-  if (tour.on && !waiting) tour.timer = setTimeout(() => (tourNext(), tourSchedule()), TOUR_MS)
+// —— the tour: the playground plays through its picks on its own ——
+// The short bar under the chosen pick fills up, then the next pick comes on. The bar (a CSS animation) is the clock:
+// pausing it keeps its place, and a hidden tab stops it by itself. It waits while the pointer or keyboard focus is
+// on the playground or the playground is off screen; picking an icon ends the tour; reduced motion never starts it.
+const bar = $('.tour-bar', picksBox)
+const hold = { hover: false, focus: false, away: false }
+function tourHold() {
+  if (picksBox.dataset.tour) picksBox.dataset.tour = hold.hover || hold.focus || hold.away ? 'paused' : 'on'
 }
 function stopTour() {
-  tour.on = false
-  clearTimeout(tour.timer)
+  delete picksBox.dataset.tour
 }
+bar.addEventListener('animationend', () => {
+  const i = picks.findIndex((p) => p.getAttribute('aria-pressed') === 'true')
+  state.stage = { lib: 'lucide', name: picks[(i + 1) % picks.length].dataset.name }
+  renderStage(true)
+  bar.style.animation = 'none'
+  void bar.offsetWidth
+  bar.style.animation = ''
+})
 const stage = $('#stage')
-stage.addEventListener('pointerenter', () => ((tour.hover = true), tourSchedule()))
-stage.addEventListener('pointerleave', () => ((tour.hover = false), tourSchedule()))
+stage.addEventListener('pointerenter', () => ((hold.hover = true), tourHold()))
+stage.addEventListener('pointerleave', () => ((hold.hover = false), tourHold()))
 // only keyboard focus holds the tour: a mouse click leaves focus on the button long after the pointer has gone
-stage.addEventListener('focusin', (e) => ((tour.focus = e.target.matches(':focus-visible')), tourSchedule()))
-stage.addEventListener('focusout', () => ((tour.focus = false), tourSchedule()))
-document.addEventListener('visibilitychange', tourSchedule)
-new IntersectionObserver(([e]) => ((tour.seen = e.isIntersecting), tourSchedule()), { threshold: 0.5 }).observe(stage)
-setTimeout(() => {
-  if (tour.on && !tour.hover) playIcon($('svg', stIcon), 'click')
-  tourSchedule()
-}, 700)
+stage.addEventListener('focusin', (e) => ((hold.focus = e.target.matches(':focus-visible')), tourHold()))
+stage.addEventListener('focusout', () => ((hold.focus = false), tourHold()))
+new IntersectionObserver(([e]) => ((hold.away = !e.isIntersecting), tourHold()), { threshold: 0.5 }).observe(stage)
+if (MOTION) {
+  picksBox.dataset.tour = 'on'
+  setTimeout(() => hold.hover || playIcon($('svg', stIcon), 'click'), 700)
+}
 
 // —— details dock ——
 const dock = $('#dock')
@@ -159,7 +213,7 @@ function openDock(tile) {
   tile.setAttribute('aria-current', 'true')
   const d = def(lib, name)
   dockOff?.()
-  $('#d-icon').innerHTML = renderIcon(d, { size: 64, strokeWidth: state.sw, uid: 'dock' })
+  $('#d-icon').innerHTML = renderIcon(d, { size: 64, strokeWidth: STROKE, uid: 'dock' })
   const svg = $('svg', $('#d-icon'))
   dockOff = attachIcon(svg, d)
   $('#d-name').textContent = name
@@ -245,22 +299,37 @@ addEventListener('keydown', (e) => {
   }
 })
 
-// —— install box ——
+// —— install box: the package rolls through React, Vue and the web component, like lucide-animated's icon names ——
 const CMD = { pnpm: 'pnpm add', npm: 'npm i', yarn: 'yarn add', bun: 'bun add' }
-const cmd = $('#cmd')
-function setPm(pm) {
+const PKGS = ['vulpes-icons-react', 'vulpes-icons-vue', 'vulpes-icons']
+const install = { pm: 'pnpm', pkg: 0, hover: false, focus: false }
+function setPm(pm, animate) {
+  install.pm = pm
   for (const t of $$('.install .tab')) t.setAttribute('aria-selected', String(t.dataset.pm === pm))
-  cmd.textContent = `${CMD[pm]} vulpes-icons-react`
+  roll($('#cmd-pm'), CMD[pm], animate, true)
   try {
     localStorage.setItem('pm', pm)
   } catch {}
 }
-for (const t of $$('.install .tab')) t.addEventListener('click', () => setPm(t.dataset.pm))
+for (const t of $$('.install .tab')) t.addEventListener('click', () => setPm(t.dataset.pm, MOTION))
 try {
   const saved = localStorage.getItem('pm')
-  if (saved in CMD) setPm(saved)
+  if (saved in CMD) setPm(saved, false)
 } catch {}
-$('#copy-cmd').addEventListener('click', (e) => copy(cmd.textContent, e.currentTarget, 'Copied install command'))
+$('#copy-cmd').addEventListener('click', (e) => copy(`${CMD[install.pm]} ${PKGS[install.pkg]}`, e.currentTarget, 'Copied install command'))
+// it holds still while you point at it or tab into it, so what you copy is what you read
+const installBox = $('.install')
+installBox.addEventListener('pointerenter', () => (install.hover = true))
+installBox.addEventListener('pointerleave', () => (install.hover = false))
+installBox.addEventListener('focusin', () => (install.focus = true))
+installBox.addEventListener('focusout', () => (install.focus = false))
+if (MOTION) {
+  setInterval(() => {
+    if (install.hover || install.focus || document.hidden) return
+    install.pkg = (install.pkg + 1) % PKGS.length
+    roll($('#cmd-pkg'), PKGS[install.pkg])
+  }, 1340)
+}
 
 // —— theme ——
 $('.theme').addEventListener('click', () => {

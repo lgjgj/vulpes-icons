@@ -26,6 +26,7 @@
   --sub: #3f3f47;
   --muted: #8b8b95;
   --accent: #ee4822;
+  --settle: cubic-bezier(0.32, 1.18, 0.52, 1);
   --line: rgb(0 0 0 / 0.08);
   --kbd: #e4e4e7;
   --kbd-ink: #737373;
@@ -187,9 +188,6 @@ kbd {
   text-decoration: none;
   white-space: nowrap;
 }
-.brand svg {
-  color: var(--accent);
-}
 .nav {
   display: flex;
   gap: 24px;
@@ -312,7 +310,7 @@ h1 em {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 6px 6px 6px 14px;
+  padding: 0 6px 0 14px;
   border-radius: 0 12px 12px 12px;
   background: var(--card);
   font: 14px/24px var(--mono);
@@ -323,6 +321,7 @@ h1 em {
 .code .lines {
   flex: 1;
   min-width: 0;
+  padding: 10px 0;
   overflow-x: auto;
   white-space: pre;
   scrollbar-width: none;
@@ -335,7 +334,14 @@ h1 em {
 }
 
 .stage {
+  /* everything inside sits 16 px in from the 28 px corners, so its own corners are 28 − 16 = 12 px (concentric);
+     text inside boxes and the heading share one 14 px inset */
+  --r: 12px;
+  --inset: 14px;
   container: stage / inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
   padding: 16px;
   border-radius: 28px;
   background: var(--card);
@@ -350,104 +356,152 @@ h1 em {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  padding: 0 4px;
+  padding: 0 var(--inset);
   font: 12px/20px var(--mono);
   color: var(--muted);
 }
 #st-name {
-  white-space: nowrap;
   color: var(--ink);
 }
 .stage-icon {
-  margin-top: 10px;
-  width: 100%;
-  height: 236px;
   display: grid;
   place-items: center;
+  width: 100%;
+  height: 240px;
+  padding: 0;
   border: 0;
-  border-radius: 18px;
+  border-radius: var(--r);
   background-color: color-mix(in srgb, var(--bg) 55%, var(--card));
+  /* a dot sits exactly under the icon's centre */
   background-image: radial-gradient(var(--dots) 1px, transparent 1px);
   background-size: 16px 16px;
   background-position: center;
   cursor: pointer;
+}
+.stage-layer {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
 }
 .stage-icon svg,
 .tile svg,
 .dock-preview svg {
   color: var(--icon);
 }
+
+/* the picks: one tray, the chosen one lifted on a pill that slides between them */
 .picks {
-  margin-top: 12px;
-  display: flex;
-  justify-content: center;
-  gap: 6px;
-  flex-wrap: wrap;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  padding: 4px;
+  border-radius: var(--r);
+  background: var(--tool);
 }
 .pick {
+  position: relative;
+  z-index: 1;
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  height: 36px;
+  padding: 0;
   border: 0;
-  border-radius: 12px;
-  background: var(--tool);
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
   cursor: pointer;
+  transition: color 0.2s;
 }
 .pick:hover {
-  background: var(--tool-hover);
+  color: var(--ink);
 }
 .pick[aria-pressed='true'] {
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
   color: var(--accent);
 }
-.controls {
-  margin-top: 16px;
-  padding: 14px 8px 0;
-  border-top: 1px solid var(--line);
-  display: grid;
-  gap: 10px;
+.pick:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
 }
-.ctl {
-  display: grid;
-  grid-template-columns: 56px minmax(0, 1fr) 36px;
-  align-items: center;
-  gap: 12px;
-  font-size: 13px;
-  color: var(--sub);
+.pill {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: var(--w, 0);
+  height: 36px;
+  border-radius: 8px;
+  background: var(--card);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 2px 8px -2px rgb(0 0 0 / 0.12);
+  transform: translateX(var(--x, 0));
+  transition: transform 0.5s var(--settle), width 0.5s var(--settle);
 }
-.ctl output {
-  font: 12px/20px var(--mono);
-  color: var(--ink);
-  text-align: right;
+:root.dark .pill {
+  background: rgb(255 255 255 / 0.1);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
 }
-.ctl input[type='range'] {
-  width: 100%;
-  margin: 0;
-  accent-color: var(--accent);
+/* the tour's clock: a short line under the chosen pick fills up, then the next pick comes on */
+.tour-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 12px;
+  height: 2px;
+  margin-left: -6px;
+  border-radius: 1px;
+  background: var(--accent);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left;
 }
-.ctl-note {
-  margin: 0;
-  font-size: 12px;
-  line-height: 18px;
-  color: var(--muted);
+.picks[data-tour] .tour-bar {
+  opacity: 0.55;
+  animation: tour 3.2s linear forwards;
 }
+.picks[data-tour='paused'] .tour-bar {
+  animation-play-state: paused;
+}
+@keyframes tour {
+  to {
+    transform: scaleX(1);
+  }
+}
+
 .snippet {
-  margin-top: 14px;
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 4px 4px 4px 14px;
-  border-radius: 12px;
+  padding: 0 4px 0 var(--inset);
+  border-radius: var(--r);
   background: var(--tool);
   font: 13px/24px var(--mono);
 }
 .snippet code {
   flex: 1;
   min-width: 0;
+  padding: 8px 0;
   overflow-x: auto;
   white-space: pre;
   scrollbar-width: none;
+}
+.snippet .iconbtn {
+  border-radius: 8px;
+}
+
+/* a word that rolls over to the next (app.js roll()); the leaving word is lifted out of the flow */
+.roll {
+  position: relative;
+  display: inline-block;
+  vertical-align: top;
+  white-space: pre;
+}
+.roll > .out {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+/* a box that eases its width clips sideways, so neither word spills over the text after it */
+.roll.w {
+  overflow-x: clip;
+  overflow-y: visible;
 }
 
 /* —— icons: sticky search + groups —— */

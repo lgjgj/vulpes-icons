@@ -21,7 +21,7 @@
 <body data-repo="{{REPO}}">
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="./" aria-label="vulpes-icons home">{{I:sparkles:24}}<span>vulpes-icons</span></a>
+    <a class="brand" href="./" aria-label="vulpes-icons home">vulpes-icons</a>
     <nav class="nav" aria-label="Main">
       <a href="#icons">Icons</a>
       <a href="{{REPO}}#readme">Docs</a>
@@ -44,20 +44,16 @@
         <div class="tabs" role="tablist" aria-label="Package manager">
           <button class="tab" role="tab" aria-selected="true" data-pm="pnpm">pnpm</button><button class="tab" role="tab" aria-selected="false" data-pm="npm">npm</button><button class="tab" role="tab" aria-selected="false" data-pm="yarn">yarn</button><button class="tab" role="tab" aria-selected="false" data-pm="bun">bun</button>
         </div>
-        <div class="code"><span class="prompt">$</span><span class="lines" id="cmd">pnpm add vulpes-icons-react</span><button class="iconbtn copyable" type="button" id="copy-cmd" aria-label="Copy install command">{{I:copy:18:base}}{{I:check:18:ok}}</button></div>
+        <div class="code"><span class="prompt">$</span><span class="lines" id="cmd"><span class="roll w" id="cmd-pm"><span>pnpm add</span></span> <span class="roll" id="cmd-pkg"><span>vulpes-icons-react</span></span></span><button class="iconbtn copyable" type="button" id="copy-cmd" aria-label="Copy install command">{{I:copy:18:base}}{{I:check:18:ok}}</button></div>
       </div>
       <div class="cta"><a class="btn primary" href="#icons">Browse {{COUNT}} icons</a><a class="btn" href="{{REPO}}#readme">Read the docs</a></div>
     </div>
 
     <div class="stage" id="stage">
-      <div class="stage-head"><span id="st-name">{{STAGE_NAME}}</span><span class="stage-hint">hover for the preview · click for the story</span></div>
+      <div class="stage-head"><span class="roll" id="st-name"><span>{{STAGE_NAME}}</span></span><span class="stage-hint">hover for the preview · click for the story</span></div>
       <button class="stage-icon" id="st-icon" type="button" aria-label="Play the icon">{{STAGE}}</button>
-      <div class="picks" aria-label="Try another icon">{{PICKS}}</div>
-      <div class="controls">
-        <label class="ctl"><span>Stroke</span><input type="range" id="c-sw" min="0.5" max="3" step="0.25" value="{{STROKE}}"><output id="o-sw">{{STROKE}}</output></label>
-        <p class="ctl-note">The stroke applies to every icon on the page and to the code you copy.</p>
-      </div>
-      <div class="snippet"><code id="st-code">{{STAGE_CODE}}</code><button class="iconbtn copyable" type="button" id="st-copy" aria-label="Copy code">{{I:copy:16:base}}{{I:check:16:ok}}</button></div>
+      <div class="picks" role="group" aria-label="Try another icon" style="--n:{{NPICKS}}"><span class="pill" aria-hidden="true"><span class="tour-bar"></span></span>{{PICKS}}</div>
+      <div class="snippet"><code id="st-code">&lt;<span class="roll w" id="st-exp"><span>{{STAGE_EXP}}</span></span><span id="st-props">{{STAGE_PROPS}}</span> /&gt;</code><button class="iconbtn copyable" type="button" id="st-copy" aria-label="Copy code">{{I:copy:16:base}}{{I:check:16:ok}}</button></div>
     </div>
   </section>
 
@@ -94,7 +90,7 @@ cp -r vulpes-icons-skill/motion-icon ~/.claude/skills/
 
 <footer class="wrap foot">
   <div class="foot-brand">
-    <a class="brand" href="./">{{I:sparkles:20}}<span>vulpes-icons</span></a>
+    <a class="brand" href="./">vulpes-icons</a>
     <p id="measured">Measured, not eyeballed: every icon moves for at least 20 frames on hover and 40 on click, never stops dead, takes over smoothly when you click mid-hover, and rests exactly on the original drawing.</p>
   </div>
   <div class="foot-col"><h3>Library</h3><a href="{{REPO}}#readme">Docs</a><a href="{{REPO}}/blob/main/ICONS.md">Icon list</a><a href="{{REPO}}/issues">Issues</a></div>

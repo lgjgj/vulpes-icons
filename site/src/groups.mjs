@@ -39,4 +39,4 @@ export const GROUPS = [
 ]
 
 // the icons the playground tours through (the first is shown first)
-export const PICKS = ['wand-sparkles', 'search-sparkles', 'bell', 'settings', 'layers', 'heart', 'download', 'sun']
+export const PICKS = ['wand-sparkles', 'search-sparkles', 'bell', 'settings', 'layers', 'heart', 'download', 'sun', 'rocket']
