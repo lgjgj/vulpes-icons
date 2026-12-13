@@ -1,0 +1,8 @@
+node_modules/
+packages/*/dist/
+.DS_Store
+*.log
+.gallery/
+packages/*/LICENSE
+packages/*/THIRD-PARTY.md
+packages/core/README.md

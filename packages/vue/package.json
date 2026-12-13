@@ -1,0 +1,59 @@
+{
+  "name": "vulpes-icons-vue",
+  "version": "0.1.0",
+  "type": "module",
+  "sideEffects": false,
+  "license": "MIT",
+  "author": "patton174",
+  "homepage": "https://github.com/patton174/vulpes-icons#readme",
+  "bugs": "https://github.com/patton174/vulpes-icons/issues",
+  "files": [
+    "dist",
+    "LICENSE",
+    "THIRD-PARTY.md",
+    "README.md"
+  ],
+  "description": "Vue 3 components for vulpes-icons — animated line icons with a hover preview and a click story.",
+  "keywords": [
+    "icons",
+    "animated-icons",
+    "motion",
+    "svg",
+    "line-icons",
+    "lucide",
+    "tabler",
+    "heroicons",
+    "iconoir",
+    "feather",
+    "web-animations",
+    "vue"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/patton174/vulpes-icons.git",
+    "directory": "packages/vue"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./lucide": {
+      "types": "./dist/icons/lucide.d.ts",
+      "default": "./dist/icons/lucide.js"
+    },
+    "./tabler": {
+      "types": "./dist/icons/tabler.d.ts",
+      "default": "./dist/icons/tabler.js"
+    }
+  },
+  "dependencies": {
+    "vulpes-icons": "^0.1.0"
+  },
+  "peerDependencies": {
+    "vue": ">=3.3"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
+  }
+}

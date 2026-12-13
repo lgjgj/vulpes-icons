@@ -1,0 +1,6 @@
+export type { Ease, Value, Key, Prop, Track, Library, IconSource, IconDef, Motion } from './types.js'
+export { attachIcon, playIcon, stopIcon, type AttachOptions, type Trigger } from './engine.js'
+export { renderIcon, iconBody, svgAttrs, nextUid, type RenderOptions } from './render.js'
+export { registerIcons, defineIconElement } from './element.js'
+export { spanOf, planTracks, FPS, FRAME_MS } from './plan.js'
+export * from './icons/lucide.js'

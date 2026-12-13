@@ -1,0 +1,60 @@
+{
+  "name": "vulpes-icons",
+  "version": "0.1.0",
+  "type": "module",
+  "sideEffects": false,
+  "license": "MIT",
+  "author": "patton174",
+  "homepage": "https://github.com/patton174/vulpes-icons#readme",
+  "bugs": "https://github.com/patton174/vulpes-icons/issues",
+  "files": [
+    "dist",
+    "LICENSE",
+    "THIRD-PARTY.md",
+    "README.md"
+  ],
+  "description": "Animated line icons: a hover preview and a click story for every icon. Drawn on Lucide, Tabler, Heroicons, Iconoir and Feather; zero dependencies (Web Animations).",
+  "keywords": [
+    "icons",
+    "animated-icons",
+    "motion",
+    "svg",
+    "line-icons",
+    "lucide",
+    "tabler",
+    "heroicons",
+    "iconoir",
+    "feather",
+    "web-animations"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/patton174/vulpes-icons.git",
+    "directory": "packages/core"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./kit": {
+      "types": "./dist/kit.d.ts",
+      "default": "./dist/kit.js"
+    },
+    "./qa": {
+      "types": "./dist/qa.d.ts",
+      "default": "./dist/qa.js"
+    },
+    "./lucide": {
+      "types": "./dist/icons/lucide.d.ts",
+      "default": "./dist/icons/lucide.js"
+    },
+    "./tabler": {
+      "types": "./dist/icons/tabler.d.ts",
+      "default": "./dist/icons/tabler.js"
+    }
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
+  }
+}
