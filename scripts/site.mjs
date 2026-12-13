@@ -1,6 +1,6 @@
 // Builds the website into site/dist/ (static, for GitHub Pages): node scripts/site.mjs
-// Cards and the page's small icons are rendered here, so the grid shows before any script runs;
-// site/src/app.js (bundled with esbuild) makes them play.
+// The icon tiles and the page's small icons are rendered here, so everything shows before any script runs;
+// site/src/app.js (bundled with esbuild) makes them play and runs the playground, search and details.
 import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
@@ -9,6 +9,7 @@ import { renderIcon } from '../packages/core/dist/index.js'
 import { icons as lucide } from '../packages/core/dist/icons/lucide.js'
 import { icons as tabler } from '../packages/core/dist/icons/tabler.js'
 import { LIBRARIES } from './libraries.mjs'
+import { GROUPS, PICKS } from '../site/src/groups.mjs'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 const SRC = path.join(ROOT, 'site/src')
@@ -27,31 +28,35 @@ function icon(lib, name, size, role) {
   return renderIcon(d, { size, uid: 's' + (++uid).toString(36) }).replace('<svg ', `<svg data-vi="${lib}:${name}"${role ? ` data-role="${role}"` : ''} `)
 }
 
-// one grid, alphabetical; a non-Lucide icon carries its library's name
-const all = Object.entries(LIBS)
-  .flatMap(([lib, set]) => Object.values(set).map((d) => ({ lib, d, exp: LIBRARIES[lib].exportName(d.name) })))
-  .sort((a, b) => a.d.name.localeCompare(b.d.name) || a.lib.localeCompare(b.lib))
-const cards = all
-  .map(({ lib, d, exp }) => {
-    const search = esc(`${d.name} ${exp.toLowerCase()} ${lib}`)
-    const label = lib === 'lucide' ? d.name : `${d.name} <span class="lib">· ${LIBRARIES[lib].title.split(' ')[0].toLowerCase()}</span>`
-    return `    <div class="card" data-lib="${lib}" data-name="${d.name}" data-export="${exp}" data-search="${search}">
-      <button class="face" type="button" aria-label="Play ${esc(d.name)}">${icon(lib, d.name, 28)}<p class="name">${label}</p></button>
-    </div>`
-  })
-  .join('\n')
+// every icon, in its group; a non-Lucide icon follows the Lucide icon of the same name
+const all = Object.entries(LIBS).flatMap(([lib, set]) => Object.values(set).map((d) => ({ lib, d, exp: LIBRARIES[lib].exportName(d.name) })))
+const groupOf = new Map(GROUPS.flatMap((g) => g.names.map((n) => [n, g.id])))
+const missing = all.filter((x) => !groupOf.has(x.d.name)).map((x) => x.d.name)
+if (missing.length) throw new Error('icons in no group (site/src/groups.mjs): ' + missing.join(', '))
+const twice = GROUPS.flatMap((g) => g.names).filter((n, i, a) => a.indexOf(n) !== i)
+if (twice.length) throw new Error('icons in two groups: ' + twice.join(', '))
+const order = new Map(GROUPS.flatMap((g) => g.names).map((n, i) => [n, i]))
 
-// one toolbar for the whole grid: app.js moves it into the card under the pointer (or keyboard focus)
-const TOOLS = `<div class="tools" id="tools">
-      <button class="tool" type="button" data-do="import" title="Copy React import">${icon('lucide', 'copy', 18, 'base')}${icon('lucide', 'check', 18, 'ok')}</button>
-      <button class="tool" type="button" data-do="svg" title="Copy SVG">${icon('lucide', 'image', 18, 'base')}${icon('lucide', 'check', 18, 'ok')}</button>
-      <a class="tool" data-do="source" target="_blank" rel="noopener" title="Motion data on GitHub">${icon('lucide', 'external-link', 18)}</a>
-    </div>`
+const tile = ({ lib, d, exp }) => {
+  const tag = lib === 'lucide' ? '' : ` <span class="lib">${lib}</span>`
+  return `        <button class="tile" type="button" data-lib="${lib}" data-name="${d.name}" data-export="${exp}" data-search="${esc(`${d.name} ${exp.toLowerCase()} ${lib}`)}" aria-label="${esc(d.name)}${lib === 'lucide' ? '' : ' (' + lib + ')'}">${icon(lib, d.name, 28)}<span class="name">${d.name}${tag}</span></button>`
+}
+const groups = GROUPS.map((g) => {
+  const members = all.filter((x) => groupOf.get(x.d.name) === g.id).sort((a, b) => order.get(a.d.name) - order.get(b.d.name) || a.lib.localeCompare(b.lib))
+  g.count = members.length
+  return `      <section class="group" data-group="${g.id}" aria-labelledby="g-${g.id}">
+        <h2 id="g-${g.id}">${g.title} <span class="n">${members.length}</span></h2>
+        <div class="tiles">
+${members.map(tile).join('\n')}
+        </div>
+      </section>`
+}).join('\n')
+const chips = [`<button class="fchip" type="button" data-g="" aria-pressed="true">All <span>${all.length}</span></button>`, ...GROUPS.map((g) => `<button class="fchip" type="button" data-g="${g.id}" aria-pressed="false">${g.title} <span>${g.count}</span></button>`)].join('')
+const picks = PICKS.map((n, i) => `<button class="pick" type="button" data-name="${n}" aria-pressed="${i === 0}" title="${n}">${icon('lucide', n, 20)}</button>`).join('')
 
 // GitHub mark (Octicons, MIT)
 const GITHUB = '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>'
 
-fs.rmSync(OUT, { recursive: true, force: true })
 fs.mkdirSync(path.join(OUT, 'fonts'), { recursive: true })
 const js = await build({ entryPoints: [path.join(SRC, 'app.js')], bundle: true, format: 'esm', minify: true, target: 'es2020', write: false, legalComments: 'none' })
 fs.writeFileSync(path.join(OUT, 'app.js'), js.outputFiles[0].contents)
@@ -62,8 +67,10 @@ const hash = crypto.createHash('sha1').update(js.outputFiles[0].contents).update
 const html = fs
   .readFileSync(path.join(SRC, 'index.html'), 'utf8')
   .replace(/\{\{I:([\w-]+):(\d+)(?::(\w+))?\}\}/g, (_, n, s, role) => icon('lucide', n, +s, role))
-  .replace('{{CARDS}}', cards)
-  .replace('{{TOOLS}}', TOOLS)
+  .replace('{{GROUPS}}', groups)
+  .replace('{{CHIPS}}', chips)
+  .replace('{{PICKS}}', picks)
+  .replace('{{STAGE}}', renderIcon(lucide[PICKS[0]], { size: 112, uid: 'stage' }))
   .replace('{{GITHUB}}', GITHUB)
   .replaceAll('{{COUNT}}', String(all.length))
   .replaceAll('{{REPO}}', REPO)
@@ -81,4 +88,4 @@ for (const [dir, f] of [['geist-sans', 'Geist-Regular.woff2'], ['geist-sans', 'G
 fs.copyFileSync(path.join(ROOT, 'node_modules/geist/LICENSE.txt'), path.join(OUT, 'fonts/LICENSE.txt'))
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '')
 const kb = (f) => (fs.statSync(path.join(OUT, f)).size / 1024).toFixed(0) + ' KB'
-console.log(`site/dist: ${all.length} icons · index.html ${kb('index.html')} · app.js ${kb('app.js')} · site.css ${kb('site.css')}`)
+console.log(`site/dist: ${all.length} icons in ${GROUPS.length} groups · index.html ${kb('index.html')} · app.js ${kb('app.js')} · site.css ${kb('site.css')}`)

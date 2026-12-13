@@ -20,55 +20,112 @@
 </head>
 <body data-repo="{{REPO}}">
 <header class="top">
-  <a class="brand" href="./" aria-label="vulpes-icons home">{{I:sparkles:32}}vulpes-icons</a>
-  <div class="actions">
-    <a class="textlink" href="{{REPO}}#readme">{{I:book-open:16}}<span>Docs</span></a>
-    <button class="square theme" type="button" aria-label="Toggle dark mode">{{I:moon:18:moon}}{{I:sun:18:sun}}</button>
-    <a class="square wide" href="{{REPO}}" aria-label="Star on GitHub">{{GITHUB}}<span id="stars">Star</span>{{I:star:13:star}}</a>
+  <div class="wrap top-in">
+    <a class="brand" href="./" aria-label="vulpes-icons home">{{I:sparkles:24}}<span>vulpes-icons</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#icons">Icons</a>
+      <a href="{{REPO}}#readme">Docs</a>
+      <a href="{{SKILL}}">Skill</a>
+    </nav>
+    <div class="actions">
+      <button class="square theme" type="button" aria-label="Toggle dark mode">{{I:moon:18:moon}}{{I:sun:18:sun}}</button>
+      <a class="square wide" href="{{REPO}}" aria-label="Star on GitHub">{{GITHUB}}<span id="stars">Star</span>{{I:star:13:star}}</a>
+    </div>
   </div>
-  <label class="search">
-    {{I:search-sparkles:18}}
-    <input id="q" type="search" placeholder="Search {{COUNT}} icons…" autocomplete="off" spellcheck="false" aria-label="Search icons">
-    <button class="iconbtn" type="button" id="q-close" aria-label="Close search">{{I:x:16}}</button>
-  </label>
 </header>
 
 <main>
-  <section class="hero">
-    <h1>Line icons that<br>act out what they do<a class="ast" href="#measured" aria-label="How every icon is checked">*</a></h1>
-    <p class="desc">an open-source (MIT License) collection of animated line icons for React, Vue and the web. At rest each one is exactly the <a href="https://lucide.dev">Lucide</a> or <a href="https://tabler.io/icons">Tabler</a> icon you know; hover plays a preview, click acts out what the button does.</p>
-    <p class="crafted">Drawn by <a class="chip" href="https://lucide.dev">Lucide</a> &amp; <a class="chip" href="https://tabler.io/icons">Tabler</a>, moved by <a class="chip" href="https://developer.mozilla.org/docs/Web/API/Web_Animations_API">Web Animations</a></p>
-
-    <div class="install">
-      <div class="tabs" role="tablist" aria-label="Package manager">
-        <button class="tab" role="tab" aria-selected="true" data-pm="pnpm">pnpm</button><button class="tab" role="tab" aria-selected="false" data-pm="npm">npm</button><button class="tab" role="tab" aria-selected="false" data-pm="yarn">yarn</button><button class="tab" role="tab" aria-selected="false" data-pm="bun">bun</button>
+  <section class="wrap hero">
+    <div class="intro">
+      <p class="meta"><span>{{COUNT}} icons</span><span>MIT</span><span>React · Vue · Web</span></p>
+      <h1>Line icons that <em>act out</em> what they do</h1>
+      <p class="desc">At rest each one is exactly the <a href="https://lucide.dev">Lucide</a> or <a href="https://tabler.io/icons">Tabler</a> icon you know. Hover plays a short preview; click acts out what the button does — the lid swings open, the plane takes off, the gear whips round.</p>
+      <div class="install">
+        <div class="tabs" role="tablist" aria-label="Package manager">
+          <button class="tab" role="tab" aria-selected="true" data-pm="pnpm">pnpm</button><button class="tab" role="tab" aria-selected="false" data-pm="npm">npm</button><button class="tab" role="tab" aria-selected="false" data-pm="yarn">yarn</button><button class="tab" role="tab" aria-selected="false" data-pm="bun">bun</button>
+        </div>
+        <div class="code"><span class="prompt">$</span><span class="lines" id="cmd">pnpm add vulpes-icons-react</span><button class="iconbtn copyable" type="button" id="copy-cmd" aria-label="Copy install command">{{I:copy:18:base}}{{I:check:18:ok}}</button></div>
       </div>
-      <div class="code">
-        <div class="lines"><span id="cmd">pnpm add vulpes-icons-react</span>
-<span class="dim">import {</span> <span class="hl" id="demo-name">Bell</span> <span class="dim">} from 'vulpes-icons-react'</span></div>
-        <span class="live" id="demo-icon" aria-hidden="true"></span>
-        <button class="iconbtn copy" type="button" id="copy-cmd" aria-label="Copy install command">{{I:copy:18:base}}{{I:check:18:ok}}</button>
-      </div>
+      <div class="cta"><a class="btn primary" href="#icons">Browse {{COUNT}} icons</a><a class="btn" href="{{REPO}}#readme">Read the docs</a></div>
     </div>
 
-    <aside class="note">
-      <p>Missing an icon? The <strong>motion-icon</strong> skill lets an AI agent animate any icon from Lucide, Tabler, Heroicons, Iconoir or Feather, and checks it against the same rules as every icon here.</p>
-      <div class="by"><span class="mark">{{I:wand-sparkles:16}}</span>motion-icon skill for Claude Code, Codex and other agents<a class="accentbtn" href="{{SKILL}}">Get the skill</a></div>
-    </aside>
+    <div class="stage" id="stage">
+      <div class="stage-head"><span id="st-name">trash-2</span><span class="stage-hint">hover for the preview · click for the story</span></div>
+      <button class="stage-icon" id="st-icon" type="button" aria-label="Play the icon">{{STAGE}}</button>
+      <div class="picks" aria-label="Try another icon">{{PICKS}}</div>
+      <div class="controls">
+        <label class="ctl"><span>Size</span><input type="range" id="c-size" min="16" max="160" step="4" value="112"><output id="o-size">112</output></label>
+        <label class="ctl"><span>Stroke</span><input type="range" id="c-sw" min="0.5" max="3" step="0.25" value="2"><output id="o-sw">2</output></label>
+        <div class="ctl"><span>Color</span><div class="swatches" role="radiogroup" aria-label="Color">
+          <button type="button" role="radio" aria-checked="true" data-color="" style="--c:var(--icon)" aria-label="Default"></button><button type="button" role="radio" aria-checked="false" data-color="#ee4822" style="--c:#ee4822" aria-label="Orange"></button><button type="button" role="radio" aria-checked="false" data-color="#2563eb" style="--c:#2563eb" aria-label="Blue"></button><button type="button" role="radio" aria-checked="false" data-color="#16a34a" style="--c:#16a34a" aria-label="Green"></button><button type="button" role="radio" aria-checked="false" data-color="#9333ea" style="--c:#9333ea" aria-label="Purple"></button>
+        </div></div>
+        <p class="ctl-note">Stroke and color apply to every icon on the page and to the code you copy.</p>
+      </div>
+      <div class="snippet"><code id="st-code">&lt;Trash2 size={112} /&gt;</code><button class="iconbtn copyable" type="button" id="st-copy" aria-label="Copy code">{{I:copy:16:base}}{{I:check:16:ok}}</button></div>
+    </div>
   </section>
 
-  <div class="hint"><span class="count" id="count">{{COUNT}} icons</span><button class="hintbtn" type="button" id="q-open"><kbd id="mod">⌘</kbd><kbd>F</kbd>&nbsp;for the search</button></div>
-  <div class="grid" id="grid">
-{{CARDS}}
-    {{TOOLS}}
-    <p class="empty">No icon matches. <a href="{{REPO}}/issues/new?title=Icon%20request">Ask for one</a> or make it with the skill.</p>
-  </div>
+  <section class="icons" id="icons" aria-label="All icons">
+    <div class="bar">
+      <div class="wrap bar-in">
+        <label class="search">{{I:search-sparkles:18}}<input id="q" type="search" placeholder="Search {{COUNT}} icons" autocomplete="off" spellcheck="false" aria-label="Search icons"><kbd id="kbd">⌘K</kbd></label>
+        <div class="chips" id="chips" role="toolbar" aria-label="Groups">{{CHIPS}}</div>
+      </div>
+    </div>
+    <div class="wrap" id="groups">
+{{GROUPS}}
+      <p class="empty" id="empty">No icon matches. <a href="{{REPO}}/issues/new?title=Icon%20request">Ask for one</a>, or make it yourself with the <a href="{{SKILL}}">motion-icon skill</a>.</p>
+    </div>
+  </section>
+
+  <section class="wrap skill" aria-labelledby="skill-h">
+    <div class="skill-text">
+      <span class="skill-mark">{{I:wand-sparkles:20}}</span>
+      <h2 id="skill-h">Missing an icon? Let your agent make it.</h2>
+      <p>The <strong>motion-icon</strong> skill lets Claude Code, Codex and other agents animate any icon from Lucide, Tabler, Heroicons, Iconoir or Feather — and checks it against the same rules as every icon here.</p>
+      <a class="btn primary" href="{{SKILL}}">Get the skill</a>
+    </div>
+    <div class="skill-code">
+      <pre><code><span class="dim"># Claude Code</span>
+git clone https://github.com/patton174/vulpes-icons-skill
+cp -r vulpes-icons-skill/motion-icon ~/.claude/skills/
+
+<span class="dim"># then ask</span>
+"animate lucide:anchor — it should drop and swing"</code></pre>
+    </div>
+  </section>
 </main>
 
-<footer>
-  <p id="measured"><span class="ast">*</span> Measured, not eyeballed: every icon moves for at least 20 frames on hover and 40 on click, never stops dead, takes over smoothly when you click mid-hover, and rests exactly on the original drawing.</p>
-  <p>Built by <a href="https://github.com/patton174">patton174</a> · Drawings from <a href="https://lucide.dev/license">Lucide (ISC)</a> and <a href="https://github.com/tabler/tabler-icons/blob/main/LICENSE">Tabler Icons (MIT)</a> · Layout after <a href="https://github.com/pqoqubbw/icons">lucide-animated (MIT)</a> · <a href="{{REPO}}">Source on GitHub</a></p>
+<footer class="wrap foot">
+  <div class="foot-brand">
+    <a class="brand" href="./">{{I:sparkles:20}}<span>vulpes-icons</span></a>
+    <p id="measured">Measured, not eyeballed: every icon moves for at least 20 frames on hover and 40 on click, never stops dead, takes over smoothly when you click mid-hover, and rests exactly on the original drawing.</p>
+  </div>
+  <div class="foot-col"><h3>Library</h3><a href="{{REPO}}#readme">Docs</a><a href="{{REPO}}/blob/main/ICONS.md">Icon list</a><a href="{{REPO}}/issues">Issues</a></div>
+  <div class="foot-col"><h3>Make your own</h3><a href="{{SKILL}}">motion-icon skill</a><a href="{{SKILL}}/blob/main/motion-icon/reference/format.md">Icon format</a></div>
+  <div class="foot-col"><h3>Credits</h3><a href="https://lucide.dev/license">Lucide (ISC)</a><a href="https://github.com/tabler/tabler-icons/blob/main/LICENSE">Tabler Icons (MIT)</a><a href="https://vercel.com/font">Geist (OFL)</a><a href="https://github.com/pqoqubbw/icons">Style after lucide-animated (MIT)</a></div>
+  <p class="foot-legal">MIT License · Built by <a href="https://github.com/patton174">patton174</a></p>
 </footer>
+
+<aside class="dock" id="dock" aria-label="Icon details" hidden>
+  <button class="dock-preview" id="d-icon" type="button" aria-label="Play the icon"></button>
+  <div class="dock-info">
+    <p class="dock-name" id="d-name"></p>
+    <p class="dock-sub" id="d-sub"></p>
+    <div class="dock-actions">
+      <button class="btn sm copyable" type="button" id="d-svg">{{I:copy:16:base}}{{I:check:16:ok}}<span>Copy SVG</span></button>
+      <button class="btn sm" type="button" id="d-try">{{I:arrow-up:16}}<span>Try it above</span></button>
+      <a class="btn sm" id="d-json" target="_blank" rel="noopener">{{I:external-link:16}}<span>Motion data</span></a>
+    </div>
+  </div>
+  <div class="dock-code">
+    <div class="tabs sm" role="tablist" aria-label="Code for">
+      <button class="tab" role="tab" aria-selected="true" data-fw="react">React</button><button class="tab" role="tab" aria-selected="false" data-fw="vue">Vue</button><button class="tab" role="tab" aria-selected="false" data-fw="web">Web</button><button class="tab" role="tab" aria-selected="false" data-fw="svg">SVG</button>
+    </div>
+    <div class="code-box"><pre><code id="d-code"></code></pre><button class="iconbtn copyable" type="button" id="d-copy" aria-label="Copy code">{{I:copy:16:base}}{{I:check:16:ok}}</button></div>
+  </div>
+  <button class="iconbtn dock-close" type="button" id="d-close" aria-label="Close details">{{I:x:18}}</button>
+</aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script type="module" src="app.js?v={{HASH}}"></script>
 </body>

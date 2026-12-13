@@ -1,24 +1,29 @@
-// vulpes-icons site: the cards and every small icon on the page are server-rendered by scripts/site.mjs;
-// this script brings them to life (attachIcon), and runs search, copy, the install box and the theme.
+// vulpes-icons site: the tiles and every small icon are server-rendered by scripts/site.mjs; this script brings them
+// to life (attachIcon) and runs the playground, the global stroke / colour, search and groups, and the details dock.
 import { attachIcon, playIcon, renderIcon } from '../../packages/core/dist/index.js'
 import { icons as lucide } from '../../packages/core/dist/icons/lucide.js'
 import { icons as tabler } from '../../packages/core/dist/icons/tabler.js'
 
 const LIBS = { lucide, tabler }
+const LIB_TITLE = { lucide: 'Lucide (ISC)', tabler: 'Tabler Icons (MIT)' }
 const $ = (s, el = document) => el.querySelector(s)
 const $$ = (s, el = document) => [...el.querySelectorAll(s)]
-const def = (key) => {
-  const [lib, name] = key.split(':')
-  return LIBS[lib]?.[name]
-}
+const def = (lib, name) => LIBS[lib]?.[name]
+const pascal = (n) => n.replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase())
+const exportName = (lib, name) => (lib === 'tabler' ? 'Icon' : '') + pascal(name)
+const REPO = document.body.dataset.repo
 
-// —— every icon on the page plays: cards, buttons, the logo ——
+// —— every server-rendered icon plays: tiles, buttons, the logo ——
 for (const svg of $$('svg[data-vi]')) {
-  const d = def(svg.dataset.vi)
+  const [lib, name] = svg.dataset.vi.split(':')
+  const d = def(lib, name)
   if (d) attachIcon(svg, d)
 }
 
-// —— toast ——
+/** what the visitor has chosen: playground size, stroke and colour for every icon, the code tab */
+const state = { size: 112, sw: 2, color: '', stage: { lib: 'lucide', name: 'trash-2' }, sel: null, fw: 'react' }
+
+// —— copying ——
 const toast = $('#toast')
 let toastTimer
 function say(text) {
@@ -27,7 +32,7 @@ function say(text) {
   clearTimeout(toastTimer)
   toastTimer = setTimeout(() => toast.classList.remove('show'), 1600)
 }
-async function copy(text) {
+async function copy(text, btn, message) {
   try {
     await navigator.clipboard.writeText(text)
   } catch {
@@ -37,9 +42,9 @@ async function copy(text) {
     document.execCommand('copy')
     t.remove()
   }
-}
-// a copy button shows its check icon for a moment, and the check plays its story
-function done(btn) {
+  say(message)
+  if (!btn) return
+  // the button shows its check icon for a moment, and the check plays its story
   btn.classList.add('done')
   const ok = $('svg[data-role="ok"]', btn)
   if (ok) requestAnimationFrame(() => playIcon(ok, 'click'))
@@ -47,138 +52,197 @@ function done(btn) {
   btn._t = setTimeout(() => btn.classList.remove('done'), 1400)
 }
 
-// —— cards: one toolbar, moved into the card under the pointer or keyboard focus ——
-const REPO = document.body.dataset.repo
-const tools = $('#tools')
-tools.hidden = true
-function moveTools(card) {
-  if (!card || tools.parentElement === card) return
-  card.append(tools)
-  tools.hidden = false
-  const { lib, name } = card.dataset
-  $('[data-do="source"]', tools).href = `${REPO}/blob/main/icons/${lib}/${name}.json`
-  for (const b of $$('.tool', tools)) {
-    b.classList.remove('done')
-    b.setAttribute('aria-label', `${b.title}: ${name}`)
+// —— code for an icon with the chosen size / stroke / colour ——
+function props(lib, size, fw) {
+  const { sw, color } = state
+  const strokeName = lib === 'tabler' ? 'stroke' : fw === 'react' ? 'strokeWidth' : 'stroke-width'
+  const p = []
+  if (fw === 'react') {
+    if (size !== 24) p.push(`size={${size}}`)
+    if (sw !== 2) p.push(`${strokeName}={${sw}}`)
+    if (color) p.push(`color="${color}"`)
+  } else if (fw === 'vue') {
+    if (size !== 24) p.push(`:size="${size}"`)
+    if (sw !== 2) p.push(`:${strokeName}="${sw}"`)
+    if (color) p.push(`color="${color}"`)
+  } else {
+    if (size !== 24) p.push(`size="${size}"`)
+    if (sw !== 2) p.push(`stroke-width="${sw}"`)
+    if (color) p.push(`color="${color}"`)
   }
+  return p.length ? ' ' + p.join(' ') : ''
 }
-$('#grid').addEventListener('pointerover', (e) => moveTools(e.target.closest('.card')))
-$('#grid').addEventListener('focusin', (e) => moveTools(e.target.closest('.card')))
-// copy the import, copy the SVG (the source link just opens)
-$('#grid').addEventListener('click', async (e) => {
-  const btn = e.target.closest('.tool')
-  if (!btn) return
-  const card = btn.closest('.card')
-  const { lib, name, export: exp } = card.dataset
-  const fw = lib === 'lucide' ? '' : '/' + lib
-  if (btn.dataset.do === 'import') {
-    await copy(`import { ${exp} } from 'vulpes-icons-react${fw}'`)
-    say(`Copied import { ${exp} }`)
-  } else if (btn.dataset.do === 'svg') {
-    await copy(renderIcon(def(lib + ':' + name), { size: 24 }))
-    say(`Copied ${name}.svg`)
-  } else return
-  done(btn)
-  playIcon($('svg[data-vi]', card), 'click')
+function code(fw, { lib, name }) {
+  const exp = exportName(lib, name)
+  const sub = lib === 'lucide' ? '' : '/' + lib
+  if (fw === 'react') return `import { ${exp} } from 'vulpes-icons-react${sub}'\n\n<${exp}${props(lib, 24, 'react')} />`
+  if (fw === 'vue') return `<script setup>\nimport { ${exp} } from 'vulpes-icons-vue${sub}'\n</script>\n\n<template>\n  <${exp}${props(lib, 24, 'vue')} />\n</template>`
+  if (fw === 'web') return `<script type="module">\n  import { defineIconElement, registerIcons } from 'vulpes-icons'\n  import { icons } from 'vulpes-icons/${lib}'\n  registerIcons(icons)\n  defineIconElement()\n</script>\n\n<vulpes-icon name="${name}"${props(lib, 24, 'web')}></vulpes-icon>`
+  return renderIcon(def(lib, name), { size: 24, strokeWidth: state.sw, color: state.color || undefined })
+}
+
+// —— playground ——
+const stIcon = $('#st-icon')
+let stOff
+function renderStage(play) {
+  const { lib, name } = state.stage
+  const d = def(lib, name)
+  stOff?.()
+  stIcon.innerHTML = renderIcon(d, { size: state.size, strokeWidth: state.sw, uid: 'stage' })
+  const svg = $('svg', stIcon)
+  stOff = attachIcon(svg, d)
+  $('#st-name').textContent = lib === 'lucide' ? name : `${name} · ${lib}`
+  $('#st-code').textContent = `<${exportName(lib, name)}${props(lib, state.size, 'react')} />`
+  for (const p of $$('.pick')) p.setAttribute('aria-pressed', String(lib === 'lucide' && p.dataset.name === name))
+  if (play) requestAnimationFrame(() => playIcon(svg, 'click'))
+}
+for (const p of $$('.pick')) {
+  p.addEventListener('click', () => {
+    state.stage = { lib: 'lucide', name: p.dataset.name }
+    renderStage(true)
+  })
+}
+$('#c-size').addEventListener('input', (e) => {
+  state.size = +e.target.value
+  $('#o-size').textContent = state.size
+  renderStage(false)
+})
+$('#c-sw').addEventListener('input', (e) => {
+  state.sw = +e.target.value
+  $('#o-sw').textContent = state.sw
+  // the stroke is the same on every icon on the page
+  for (const svg of $$('.tile svg, .dock-preview svg')) svg.setAttribute('stroke-width', String(state.sw))
+  renderStage(false)
+  renderCode()
+})
+for (const b of $$('.swatches button')) {
+  b.addEventListener('click', () => {
+    state.color = b.dataset.color
+    for (const x of $$('.swatches button')) x.setAttribute('aria-checked', String(x === b))
+    if (state.color) document.documentElement.style.setProperty('--tint', state.color)
+    else document.documentElement.style.removeProperty('--tint')
+    renderStage(false)
+    renderCode()
+  })
+}
+$('#st-copy').addEventListener('click', (e) => copy($('#st-code').textContent, e.currentTarget, 'Copied the component'))
+renderStage(false)
+setTimeout(() => playIcon($('svg', stIcon), 'click'), 700)
+
+// —— details dock ——
+const dock = $('#dock')
+let dockOff
+function renderCode() {
+  if (state.sel) $('#d-code').textContent = code(state.fw, state.sel)
+}
+function openDock(tile) {
+  const { lib, name } = tile.dataset
+  state.sel = { lib, name }
+  for (const t of $$('.tile[aria-current]')) t.removeAttribute('aria-current')
+  tile.setAttribute('aria-current', 'true')
+  const d = def(lib, name)
+  dockOff?.()
+  $('#d-icon').innerHTML = renderIcon(d, { size: 64, strokeWidth: state.sw, uid: 'dock' })
+  const svg = $('svg', $('#d-icon'))
+  dockOff = attachIcon(svg, d)
+  $('#d-name').textContent = name
+  $('#d-sub').textContent = `${exportName(lib, name)} · ${LIB_TITLE[lib]}`
+  $('#d-json').href = `${REPO}/blob/main/icons/${lib}/${name}.json`
+  renderCode()
+  dock.hidden = false
+  document.body.classList.add('docked')
+  requestAnimationFrame(() => playIcon(svg, 'click'))
+}
+function closeDock() {
+  dock.hidden = true
+  document.body.classList.remove('docked')
+  for (const t of $$('.tile[aria-current]')) t.removeAttribute('aria-current')
+  state.sel = null
+}
+$('#groups').addEventListener('click', (e) => {
+  const tile = e.target.closest('.tile')
+  if (tile) openDock(tile)
+})
+$('#d-close').addEventListener('click', closeDock)
+for (const t of $$('.tabs.sm .tab')) {
+  t.addEventListener('click', () => {
+    state.fw = t.dataset.fw
+    for (const x of $$('.tabs.sm .tab')) x.setAttribute('aria-selected', String(x === t))
+    renderCode()
+  })
+}
+$('#d-copy').addEventListener('click', (e) => copy($('#d-code').textContent, e.currentTarget, `Copied ${e.currentTarget.closest('.dock').querySelector('.tabs.sm [aria-selected="true"]').textContent} code`))
+$('#d-svg').addEventListener('click', (e) => copy(code('svg', state.sel), e.currentTarget, `Copied ${state.sel.name}.svg`))
+$('#d-try').addEventListener('click', () => {
+  state.stage = { ...state.sel }
+  renderStage(true)
+  $('#stage').scrollIntoView({ behavior: 'smooth', block: 'center' })
 })
 
-// —— search (⌘F / Ctrl+F / "/") ——
-const top = $('.top')
+// —— search and groups ——
 const q = $('#q')
-const cards = $$('.card')
-const grid = $('#grid')
-const count = $('#count')
-const total = cards.length
-function filter(text) {
-  const words = text.trim().toLowerCase().split(/\s+/).filter(Boolean)
-  let shown = 0
-  for (const c of cards) {
-    const hit = words.every((w) => c.dataset.search.includes(w))
-    c.hidden = !hit
-    if (hit) shown++
+const groups = $$('.group')
+let only = ''
+function filter() {
+  const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean)
+  let total = 0
+  for (const g of groups) {
+    const inGroup = !only || g.dataset.group === only
+    let shown = 0
+    for (const t of $$('.tile', g)) {
+      const hit = inGroup && words.every((w) => t.dataset.search.includes(w))
+      t.hidden = !hit
+      if (hit) shown++
+    }
+    g.hidden = shown === 0
+    total += shown
   }
-  grid.classList.toggle('none', shown === 0)
-  count.textContent = words.length ? `${shown} of ${total} icons` : `${total} icons`
+  $('#groups').classList.toggle('none', total === 0)
 }
-function openSearch() {
-  top.classList.add('searching')
-  q.focus()
-  q.select()
+q.addEventListener('input', filter)
+for (const c of $$('.fchip')) {
+  c.addEventListener('click', () => {
+    only = c.dataset.g
+    for (const x of $$('.fchip')) x.setAttribute('aria-pressed', String(x === c))
+    filter()
+    const icons = $('#icons')
+    if (scrollY > icons.offsetTop) icons.scrollIntoView()
+  })
 }
-function closeSearch() {
-  top.classList.remove('searching')
-  q.value = ''
-  filter('')
-}
-q.addEventListener('input', () => filter(q.value))
-$('#q-open').addEventListener('click', openSearch)
-$('#q-close').addEventListener('click', closeSearch)
 const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)
-if (!isMac) $('#mod').textContent = 'Ctrl'
+if (!isMac) $('#kbd').textContent = 'Ctrl K'
 addEventListener('keydown', (e) => {
   const typing = e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement
-  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'f') {
+  if (((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && !typing)) {
     e.preventDefault()
-    openSearch()
-  } else if (e.key === '/' && !typing) {
-    e.preventDefault()
-    openSearch()
-  } else if (e.key === 'Escape' && top.classList.contains('searching')) {
-    closeSearch()
+    q.focus()
+    q.select()
+    if (q.getBoundingClientRect().top < 0 || q.getBoundingClientRect().top > innerHeight) $('#icons').scrollIntoView()
+  } else if (e.key === 'Escape') {
+    if (!dock.hidden) closeDock()
+    else if (document.activeElement === q && q.value) {
+      q.value = ''
+      filter()
+    }
   }
 })
 
-// —— install box: package manager tabs, a cycling icon name with its live icon ——
+// —— install box ——
 const CMD = { pnpm: 'pnpm add', npm: 'npm i', yarn: 'yarn add', bun: 'bun add' }
 const cmd = $('#cmd')
-let pm = localStorage.getItem('pm') in CMD ? localStorage.getItem('pm') : 'pnpm'
-function setPm(next) {
-  pm = next
-  for (const t of $$('.tab')) t.setAttribute('aria-selected', String(t.dataset.pm === pm))
+function setPm(pm) {
+  for (const t of $$('.install .tab')) t.setAttribute('aria-selected', String(t.dataset.pm === pm))
   cmd.textContent = `${CMD[pm]} vulpes-icons-react`
   try {
     localStorage.setItem('pm', pm)
   } catch {}
 }
-for (const t of $$('.tab')) t.addEventListener('click', () => setPm(t.dataset.pm))
-setPm(pm)
-$('#copy-cmd').addEventListener('click', async (e) => {
-  await copy(cmd.textContent)
-  say('Copied install command')
-  done(e.currentTarget)
-})
-
-const DEMO = ['bell', 'trash-2', 'send', 'settings', 'heart', 'rocket', 'download', 'lock', 'mail', 'sparkles']
-const demoName = $('#demo-name')
-const demoIcon = $('#demo-icon')
-const pascal = (n) => n.replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase())
-const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-let demo = 0
-function showDemo(i) {
-  const name = DEMO[i % DEMO.length]
-  demoIcon.innerHTML = renderIcon(lucide[name], { size: 20, uid: 'demo' })
-  const svg = $('svg', demoIcon)
-  attachIcon(svg, lucide[name], { trigger: 'none' })
-  return { name, svg }
-}
-async function type(text) {
-  if (reduced.matches) return void (demoName.textContent = text)
-  for (let n = demoName.textContent.length; n > 0; n--) {
-    demoName.textContent = demoName.textContent.slice(0, -1)
-    await new Promise((r) => setTimeout(r, 28))
-  }
-  for (let n = 1; n <= text.length; n++) {
-    demoName.textContent = text.slice(0, n)
-    await new Promise((r) => setTimeout(r, 45))
-  }
-}
-showDemo(0)
-setInterval(async () => {
-  if (document.hidden) return
-  const { name, svg } = showDemo(++demo)
-  await type(pascal(name))
-  playIcon(svg, 'click')
-}, 3200)
+for (const t of $$('.install .tab')) t.addEventListener('click', () => setPm(t.dataset.pm))
+try {
+  const saved = localStorage.getItem('pm')
+  if (saved in CMD) setPm(saved)
+} catch {}
+$('#copy-cmd').addEventListener('click', (e) => copy(cmd.textContent, e.currentTarget, 'Copied install command'))
 
 // —— theme ——
 $('.theme').addEventListener('click', () => {
