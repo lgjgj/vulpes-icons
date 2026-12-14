@@ -1,0 +1,1390 @@
+/* vulpes-icons site. Greys after lucide-animated (MIT), black and gold after the README's logo and badges;
+   layout: a playground first, then the icons by group, the skill, and Vulpes. */
+@font-face {
+  font-family: 'Geist';
+  src: url('fonts/Geist-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist';
+  src: url('fonts/Geist-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('fonts/GeistMono-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --bg: #f2f2f2;
+  --card: #fff;
+  --ink: #0a0a0a;
+  --icon: #262626;
+  --sub: #3f3f47;
+  --muted: #8b8b95;
+  /* gold: the one accent. --gold for lines, rings and large type; --gold-ink for small text on light paper;
+     a primary button is black with gold on a light page and gold with black on a dark one */
+  --gold: #b07a17;
+  --gold-ink: #8a5d0f;
+  --gold-text: linear-gradient(100deg, #c99a3a 0%, #a8741a 45%, #8a5d0f 100%);
+  --accent: var(--gold);
+  --primary-bg: #18181b;
+  --primary-bg-hover: #2a2a2e;
+  --primary-ink: #ecc062;
+  --primary-ring: rgb(236 192 98 / 0.28);
+  --settle: cubic-bezier(0.32, 1.18, 0.52, 1);
+  --line: rgb(0 0 0 / 0.08);
+  --kbd: #e4e4e7;
+  --kbd-ink: #737373;
+  --tool: rgb(0 0 0 / 0.045);
+  --tool-hover: rgb(0 0 0 / 0.08);
+  --dots: rgb(0 0 0 / 0.09);
+  --code-bg: #18181b;
+  --code-ink: #e4e4e7;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 12px 40px -8px rgb(0 0 0 / 0.18);
+  --mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: light;
+}
+:root.dark {
+  --bg: #0a0a0a;
+  --card: #161616;
+  --ink: #fafafa;
+  --icon: #e5e5e5;
+  --sub: #a1a1aa;
+  --muted: #71717a;
+  --line: rgb(255 255 255 / 0.09);
+  --kbd: #27272a;
+  --kbd-ink: #a1a1aa;
+  --tool: rgb(255 255 255 / 0.05);
+  --tool-hover: rgb(255 255 255 / 0.1);
+  --dots: rgb(255 255 255 / 0.1);
+  --code-bg: #000;
+  --shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 12px 40px -8px rgb(0 0 0 / 0.7);
+  --gold: #ecc062;
+  --gold-ink: #e2b95a;
+  --gold-text: linear-gradient(100deg, #fbeab0 0%, #e8bf5e 45%, #c9973a 100%);
+  --primary-bg: linear-gradient(180deg, #f3d27e, #dcae4c);
+  --primary-bg-hover: linear-gradient(180deg, #f7dc93, #e3b85a);
+  --primary-ink: #1c1609;
+  --primary-ring: rgb(0 0 0 / 0.35);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+:root:lang(zh) {
+  --sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+}
+:lang(zh) h1,
+:lang(zh) h2 {
+  letter-spacing: 0;
+}
+:lang(zh) h1 {
+  line-height: 1.18;
+}
+[hidden] {
+  display: none !important;
+}
+html {
+  background: var(--bg);
+  scroll-padding-top: 72px;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/24px var(--sans);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+body.docked {
+  padding-bottom: 240px;
+}
+a {
+  color: inherit;
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 1.5px solid var(--accent);
+  outline-offset: 2px;
+}
+.wrap {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: var(--kbd);
+  color: var(--kbd-ink);
+  font: 11px/20px var(--sans);
+}
+.iconbtn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  cursor: pointer;
+}
+.iconbtn:hover {
+  background: var(--tool);
+}
+/* copy buttons: the copy icon, then a check for a moment */
+.copyable [data-role='ok'],
+.copyable.done [data-role='base'] {
+  display: none;
+}
+.copyable.done [data-role='ok'] {
+  display: block;
+}
+.copyable.done {
+  color: var(--accent);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--card);
+  font-size: 14px;
+  line-height: 20px;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.btn:hover {
+  background: color-mix(in srgb, var(--card) 92%, var(--ink));
+}
+.btn.primary {
+  background: var(--primary-bg);
+  color: var(--primary-ink);
+  box-shadow: inset 0 0 0 1px var(--primary-ring), 0 1px 2px rgb(0 0 0 / 0.12);
+  font-weight: 500;
+}
+.btn.primary:hover {
+  background: var(--primary-bg-hover);
+}
+.btn svg {
+  flex: none;
+}
+.btn.sm {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: var(--tool);
+  font-size: 13px;
+}
+.btn.sm:hover {
+  background: var(--tool-hover);
+}
+
+/* —— the mark: two rings of dots round one gold icon (app.js turns the rings and plays the icons in turn) —— */
+.mark {
+  flex: none;
+  color: var(--ink);
+  overflow: visible;
+}
+.mark .mark-r0,
+.mark .mark-r1 {
+  transform-box: view-box;
+  transform-origin: 16px 16px;
+  animation: mark-spin 48s linear infinite;
+}
+.mark .mark-r0 {
+  opacity: 0.7;
+}
+.mark .mark-r1 {
+  opacity: 0.26;
+  animation-duration: 72s;
+  animation-direction: reverse;
+}
+.mark svg {
+  color: var(--gold);
+  overflow: visible;
+}
+@keyframes mark-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mark .mark-r0,
+  .mark .mark-r1 {
+    animation: none;
+  }
+}
+
+/* —— header —— */
+.top-in {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav {
+  display: flex;
+  gap: 24px;
+  font-size: 14px;
+  color: var(--sub);
+}
+.nav a {
+  text-decoration: none;
+}
+.nav a:hover {
+  color: var(--ink);
+}
+.actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.square {
+  height: 36px;
+  min-width: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: var(--card);
+  cursor: pointer;
+  text-decoration: none;
+}
+.square.wide {
+  padding: 0 12px;
+  font-size: 14px;
+}
+.square [data-role='star'] {
+  color: var(--muted);
+}
+.theme [data-role='sun'],
+:root.dark .theme [data-role='moon'] {
+  display: none;
+}
+:root.dark .theme [data-role='sun'] {
+  display: block;
+}
+
+/* —— hero: intro + playground —— */
+.hero {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 56px;
+  align-items: center;
+}
+.meta {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  font: 12px/20px var(--mono);
+  color: var(--muted);
+}
+.meta span + span::before {
+  content: '·';
+  margin-right: 10px;
+}
+h1,
+h2 {
+  text-wrap: balance;
+}
+/* no single word (or character) left alone on a paragraph's last line */
+.desc,
+.skill-text p,
+.born-p,
+.foot-brand p {
+  text-wrap: pretty;
+}
+h1 {
+  margin: 16px 0 0;
+  font-size: clamp(34px, 4.6vw, 52px);
+  line-height: 1.08;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+/* "act out" in gold leaf: a gradient through the letters, with one slow sheen when the page opens */
+h1 em {
+  font-style: normal;
+  white-space: nowrap;
+  color: var(--gold);
+  background: linear-gradient(100deg, transparent 35%, rgb(255 255 255 / 0.55) 50%, transparent 65%) 160% 0 / 250% 100% no-repeat, var(--gold-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: sheen 1.8s cubic-bezier(0.4, 0, 0.2, 1) 0.5s both;
+}
+@keyframes sheen {
+  from {
+    background-position: 160% 0, 0 0;
+  }
+  to {
+    background-position: -60% 0, 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  h1 em {
+    animation: none;
+  }
+}
+.desc {
+  margin: 20px 0 0;
+  max-width: 500px;
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--sub);
+}
+.desc a {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+.desc a:hover {
+  text-decoration-color: var(--accent);
+}
+.install {
+  margin-top: 28px;
+  max-width: 460px;
+}
+.tabs {
+  display: flex;
+  gap: 2px;
+}
+.tab {
+  padding: 4px 14px;
+  border: 0;
+  border-radius: 10px 10px 0 0;
+  background: none;
+  color: var(--muted);
+  font: 13px/20px var(--mono);
+  cursor: pointer;
+}
+.tab:hover {
+  color: var(--ink);
+}
+.tab[aria-selected='true'] {
+  background: var(--card);
+  color: var(--ink);
+}
+.code {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 6px 0 14px;
+  border-radius: 0 12px 12px 12px;
+  background: var(--card);
+  font: 14px/24px var(--mono);
+}
+.code .prompt {
+  color: var(--accent);
+}
+.code .lines {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 0;
+  overflow-x: auto;
+  white-space: pre;
+  scrollbar-width: none;
+}
+.cta {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stage {
+  /* everything inside sits 16 px in from the 28 px corners, so its own corners are 28 − 16 = 12 px (concentric);
+     text inside boxes and the heading share one 14 px inset */
+  --r: 12px;
+  --inset: 14px;
+  container: stage / inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 28px;
+  background: var(--card);
+}
+/* the hint goes when the card is too narrow for it and the name on one line */
+@container stage (max-width: 440px) {
+  .stage-hint {
+    display: none;
+  }
+}
+.stage-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 var(--inset);
+  font: 12px/20px var(--mono);
+  color: var(--muted);
+}
+#st-name {
+  color: var(--ink);
+}
+.stage-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 240px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r);
+  background-color: color-mix(in srgb, var(--bg) 55%, var(--card));
+  /* a dot sits exactly under the icon's centre */
+  background-image: radial-gradient(var(--dots) 1px, transparent 1px);
+  background-size: 16px 16px;
+  background-position: center;
+  cursor: pointer;
+}
+.stage-layer {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+}
+/* the hint sits under the icon, inside the stage */
+.stage-icon .stage-hint {
+  position: absolute;
+  inset: auto 0 10px;
+  font: 12px/20px var(--mono);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+/* —— credits: the maker's GitHub avatar and login, the agent's logo and name —— */
+.by {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font: 12px/20px var(--mono);
+  color: var(--muted);
+  text-decoration: none;
+}
+.by:hover .login {
+  color: var(--ink);
+}
+.by .login {
+  transition: color 0.15s;
+}
+.avatar {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--tool);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.by .agent {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  white-space: nowrap;
+}
+.by .agent::before {
+  content: '·';
+  margin-right: 1px;
+}
+.agent-logo {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+/* a logo drawn in currentColor follows the text; the coloured ones keep their colours */
+.by .agent-logo {
+  color: var(--sub);
+}
+.st-by {
+  min-width: 0;
+  display: flex;
+  justify-content: flex-end;
+}
+.dock-by {
+  margin: 8px 0 0;
+}
+@container stage (max-width: 440px) {
+  .st-by .agent > span {
+    display: none;
+  }
+}
+.stage-icon svg,
+.tile svg,
+.dock-preview svg {
+  color: var(--icon);
+  transition: color 0.45s ease;
+}
+/* an icon turns gold while it acts out its story (app.js sets .lit for as long as the story runs) */
+.lit svg[data-vi],
+.lit .stage-layer svg {
+  color: var(--gold);
+  transition-duration: 0.12s;
+}
+
+/* the picks: one tray, the chosen one lifted on a pill that slides between them */
+.picks {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  padding: 4px;
+  border-radius: var(--r);
+  background: var(--tool);
+}
+.pick {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.pick:hover {
+  color: var(--ink);
+}
+.pick[aria-pressed='true'] {
+  color: var(--accent);
+}
+.pick:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.pill {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: var(--w, 0);
+  height: 36px;
+  border-radius: 8px;
+  background: var(--card);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 2px 8px -2px rgb(0 0 0 / 0.12);
+  transform: translateX(var(--x, 0));
+  transition: transform 0.5s var(--settle), width 0.5s var(--settle);
+}
+:root.dark .pill {
+  background: rgb(255 255 255 / 0.1);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+/* the tour's clock: a short line under the chosen pick fills up, then the next pick comes on */
+.tour-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 12px;
+  height: 2px;
+  margin-left: -6px;
+  border-radius: 1px;
+  background: var(--accent);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.picks[data-tour] .tour-bar {
+  opacity: 0.55;
+  animation: tour 3.2s linear forwards;
+}
+.picks[data-tour='paused'] .tour-bar {
+  animation-play-state: paused;
+}
+@keyframes tour {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.snippet {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px 0 var(--inset);
+  border-radius: var(--r);
+  background: var(--tool);
+  font: 13px/24px var(--mono);
+}
+.snippet code {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 0;
+  overflow-x: auto;
+  white-space: pre;
+  scrollbar-width: none;
+}
+.snippet .iconbtn {
+  border-radius: 8px;
+}
+
+/* a word that rolls over to the next (app.js roll()); the leaving word is lifted out of the flow */
+.roll {
+  position: relative;
+  display: inline-block;
+  vertical-align: top;
+  white-space: pre;
+}
+.roll > .out {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+/* a box that eases its width clips sideways, so neither word spills over the text after it */
+.roll.w {
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+/* —— icons: sticky search + groups —— */
+.icons {
+  margin-top: 88px;
+}
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: 12px 0;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.bar-in {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.search {
+  flex: none;
+  width: 280px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px 0 12px;
+  border-radius: 12px;
+  background: var(--card);
+}
+.search svg {
+  flex: none;
+  color: var(--muted);
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 14px/20px var(--sans);
+  outline: none;
+}
+.search input::-webkit-search-cancel-button {
+  appearance: none;
+}
+.search input::placeholder {
+  color: var(--muted);
+}
+.search:focus-within {
+  box-shadow: 0 0 0 1.5px var(--accent);
+}
+/* the groups scroll sideways when they do not fit; the edge with more behind it fades (app.js sets --l / --r) */
+.chips-wrap {
+  flex: 1;
+  min-width: 0;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--l, 0px), #000 calc(100% - var(--r, 0px)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--l, 0px), #000 calc(100% - var(--r, 0px)), transparent);
+}
+.chips {
+  min-width: 0;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.fchip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: none;
+  font-size: 13px;
+  color: var(--sub);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.fchip span {
+  font: 11px/16px var(--mono);
+  color: var(--muted);
+}
+.fchip:hover {
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--ink) 20%, transparent);
+}
+.fchip[aria-pressed='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+.fchip[aria-pressed='true'] span {
+  color: var(--primary-ink);
+}
+:root.dark .fchip[aria-pressed='true'] span {
+  color: #8a5d0f;
+}
+.group {
+  margin-top: 28px;
+}
+.group h2 {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--sub);
+}
+.group h2 .n {
+  margin-left: 4px;
+  font: 12px/20px var(--mono);
+  color: var(--muted);
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 8px;
+}
+.tile {
+  position: relative;
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 18px 8px 0;
+  border: 0;
+  border-radius: 18px;
+  background: var(--card);
+  cursor: pointer;
+}
+.tile:hover {
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.tile[aria-current='true'] {
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+.tile .name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 11px/16px var(--mono);
+  color: var(--muted);
+}
+.tile .lib {
+  color: var(--gold-ink);
+}
+.empty {
+  display: none;
+  padding: 72px 16px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+}
+.empty a {
+  color: var(--ink);
+}
+#groups.none .empty {
+  display: block;
+}
+
+/* —— skill band —— */
+.skill {
+  margin-top: 96px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 40px;
+  align-items: center;
+}
+.skill h2 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.skill-text p {
+  margin: 12px 0 20px;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--sub);
+}
+.skill .makers-intro {
+  margin: 28px 0 10px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--muted);
+}
+.makers-intro a {
+  color: var(--sub);
+}
+.makers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.maker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px 4px 4px;
+  border-radius: 999px;
+  background: var(--tool);
+  font: 12px/24px var(--mono);
+  color: var(--sub);
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+.maker:hover {
+  background: var(--tool-hover);
+}
+.maker .avatar {
+  width: 24px;
+  height: 24px;
+}
+.maker .n {
+  color: var(--muted);
+}
+.skill .skill-terms {
+  margin: -8px 0 20px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--muted);
+}
+/* the skill at work: a terminal (always dark) where the ask is typed, the skill's report comes in line by line,
+   and the bell it made rings in gold (app.js runs it once when it comes into view, then the bell rings now and then) */
+.term {
+  container: term / inline-size;
+  min-width: 0;
+  margin: 0;
+  border-radius: 20px;
+  background: #111113;
+  color: #e4e4e7;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06), var(--shadow);
+  overflow: hidden;
+}
+.term-bar {
+  display: flex;
+  gap: 6px;
+  padding: 14px 18px;
+  border-bottom: 1px solid #26262b;
+}
+.term-bar i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #3a3a40;
+}
+.term-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 88px;
+  gap: 12px;
+  align-items: center;
+  padding: 18px 22px 22px;
+}
+.term-lines p {
+  margin: 0;
+  font: 12.5px/22px var(--mono);
+}
+.term-lines p + p {
+  margin-top: 4px;
+}
+.t-dim {
+  color: #71717a;
+}
+.t-pr {
+  color: #ecc062;
+}
+.t-ask {
+  color: #fafafa;
+}
+.t-caret {
+  display: inline-block;
+  width: 7px;
+  height: 14px;
+  margin-left: 2px;
+  vertical-align: -2px;
+  background: #ecc062;
+  opacity: 0;
+}
+.t-row {
+  display: grid;
+  grid-template-columns: 4.2em minmax(0, 1fr);
+  gap: 8px;
+  color: #d4d4d8;
+}
+.t-k {
+  color: #71717a;
+}
+.t-ok {
+  font-weight: 400;
+  color: #4ade80;
+}
+.t-files {
+  display: block;
+  color: #a1a1aa;
+}
+.term-bell {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  font: 11px/16px var(--mono);
+  text-align: center;
+}
+.term-bell svg {
+  color: #a1a1aa;
+  transition: color 0.5s ease;
+}
+.term-bell.lit svg {
+  color: #ecc062;
+  transition-duration: 0.12s;
+}
+/* while it runs (app.js adds .js-term first, so without a script everything simply shows) */
+.js-term .term .t-row {
+  opacity: 0;
+  translate: 0 6px;
+}
+.js-term .term.typing .t-caret {
+  opacity: 1;
+  animation: caret 0.9s steps(1) infinite;
+}
+.js-term .term.done .t-row {
+  opacity: 1;
+  translate: 0 0;
+  transition: opacity 0.45s ease, translate 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(var(--i) * 0.42s);
+}
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+@container term (max-width: 520px) {
+  .term-in {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .term-bell {
+    grid-auto-flow: column;
+    justify-content: start;
+    align-items: center;
+  }
+  .term-bell svg {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* —— born in Vulpes —— */
+.born {
+  margin-top: 128px;
+}
+/* the heading on the left, what Vulpes is on the right; under both the banner, which carries its own download button
+   and the whole of it is the link */
+.born-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  grid-template-areas: 'kicker p' 'h p';
+  grid-template-rows: auto 1fr;
+  column-gap: 56px;
+  align-items: start;
+}
+.kicker {
+  grid-area: kicker;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 12px/20px var(--mono);
+  letter-spacing: 0.04em;
+  color: var(--gold-ink);
+}
+.born h2 {
+  grid-area: h;
+  margin: 12px 0 0;
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.18;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.born-p {
+  grid-area: p;
+  margin: 0;
+  font-size: 15px;
+  line-height: 25px;
+  color: var(--sub);
+}
+.born-p a,
+.foot-legal a {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+.born-p a:hover {
+  text-decoration-color: var(--gold);
+}
+.born-shot {
+  display: block;
+  margin-top: 36px;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--line), 0 24px 60px -28px rgb(0 0 0 / 0.35);
+  transition: translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.5s;
+}
+.born-shot:hover {
+  translate: 0 -3px;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 45%, transparent), 0 30px 70px -28px rgb(0 0 0 / 0.4);
+}
+.born-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.only-dark,
+:root.dark .only-light {
+  display: none !important;
+}
+:root.dark .only-dark {
+  display: block !important;
+}
+
+/* —— footer —— */
+.foot {
+  margin-top: 96px;
+  margin-bottom: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--sub);
+}
+.foot-brand .brand {
+  font-size: 17px;
+}
+.foot-brand p {
+  margin: 14px 0 0;
+  max-width: 380px;
+  color: var(--muted);
+}
+.foot-col h3 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.foot-col a {
+  display: block;
+  padding: 3px 0;
+  text-decoration: none;
+}
+.foot-col a:hover {
+  color: var(--ink);
+}
+.foot-legal {
+  grid-column: 1 / -1;
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.foot-legal a:hover {
+  color: var(--ink);
+  text-decoration-color: var(--gold);
+}
+
+/* —— details dock —— */
+.dock {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  z-index: 20;
+  width: min(1080px, calc(100% - 32px));
+  display: grid;
+  /* the info column is as wide as its text; the code takes the rest and is as tall as the preview */
+  grid-template-columns: 128px fit-content(340px) minmax(0, 1fr);
+  column-gap: 28px;
+  row-gap: 16px;
+  align-items: stretch;
+  padding: 16px 52px 16px 16px;
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  translate: -50% 0;
+  animation: dock-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes dock-in {
+  from {
+    opacity: 0;
+    translate: -50% 24px;
+  }
+}
+.dock-preview {
+  width: 128px;
+  height: 128px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 18px;
+  background-color: color-mix(in srgb, var(--bg) 55%, var(--card));
+  background-image: radial-gradient(var(--dots) 1px, transparent 1px);
+  background-size: 12px 12px;
+  background-position: center;
+  cursor: pointer;
+}
+.dock-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.dock-name {
+  margin: 0;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.dock-sub {
+  margin: 2px 0 0;
+  font: 12px/18px var(--mono);
+  color: var(--muted);
+}
+/* the buttons sit on the preview's bottom edge */
+.dock-actions {
+  margin-top: auto;
+  padding-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+/* contain: size — the code never makes the dock taller; it fills the row and scrolls */
+.dock-code {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  contain: size;
+}
+.dock-code .code-box {
+  flex: 1;
+  min-height: 0;
+  align-items: stretch;
+}
+.dock-code .code-box .iconbtn {
+  align-self: flex-start;
+}
+.tabs.sm .tab {
+  padding: 3px 12px;
+  font-size: 12px;
+}
+.tabs.sm .tab[aria-selected='true'] {
+  background: var(--tool);
+}
+.code-box {
+  display: flex;
+  align-items: flex-start;
+  border-radius: 0 12px 12px 12px;
+  background: var(--tool);
+}
+.code-box pre {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 12px 8px 12px 14px;
+  overflow: auto;
+  font: 12.5px/20px var(--mono);
+  white-space: pre;
+}
+.code-box .iconbtn {
+  margin: 6px 6px 0 0;
+}
+.dock-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  top: 20px;
+  z-index: 30;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--bg);
+  font: 13px/20px var(--mono);
+  opacity: 0;
+  translate: -50% -8px;
+  pointer-events: none;
+  transition: opacity 0.18s, translate 0.18s;
+}
+.toast.show {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+@media (max-width: 900px) {
+  .hero,
+  .skill {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .born-head {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'kicker' 'h' 'p';
+    grid-template-rows: none;
+  }
+  .born-p {
+    margin-top: 16px;
+  }
+  .born-shot {
+    border-radius: 16px;
+  }
+  .foot {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .foot-brand {
+    grid-column: 1 / -1;
+  }
+  .dock {
+    grid-template-columns: 88px minmax(0, 1fr);
+    column-gap: 16px;
+    padding-right: 16px;
+  }
+  .dock-preview {
+    width: 88px;
+    height: 88px;
+  }
+  .dock-code {
+    grid-column: 1 / -1;
+    contain: none;
+  }
+  .dock-code .code-box pre {
+    max-height: 148px;
+  }
+  .dock-info {
+    padding-right: 32px;
+  }
+}
+@media (max-width: 640px) {
+  .wrap {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .nav {
+    display: none;
+  }
+  .hero {
+    margin-top: 24px;
+  }
+  .bar-in {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .search {
+    width: 100%;
+  }
+  #kbd {
+    display: none;
+  }
+  .tiles {
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  }
+  .stage-hint {
+    display: none;
+  }
+  .foot {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* on a phone the buttons get a row of their own under the preview, sharing its width */
+  .dock {
+    grid-template-areas: 'preview name' 'preview sub' 'preview by' 'actions actions' 'code code';
+    grid-template-rows: auto auto 1fr auto auto;
+    row-gap: 0;
+  }
+  .dock-info {
+    display: contents;
+  }
+  .dock-preview {
+    grid-area: preview;
+  }
+  .dock-name {
+    grid-area: name;
+    padding-right: 32px;
+  }
+  .dock-sub {
+    grid-area: sub;
+  }
+  .dock-by {
+    grid-area: by;
+    align-self: start;
+  }
+  .dock-actions {
+    grid-area: actions;
+    flex-wrap: nowrap;
+  }
+  .dock-actions .btn {
+    flex: 1;
+    justify-content: center;
+    padding: 0 10px;
+  }
+  .dock-code {
+    grid-area: code;
+    margin-top: 16px;
+  }
+}
