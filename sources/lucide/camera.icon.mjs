@@ -6,6 +6,7 @@ import { svg } from 'vulpes-icons/kit'
 export default {
   name: 'camera',
   source: { library: 'lucide', name: 'camera' },
+  credit: { github: 'patton174', agent: 'Claude Code' },
   svg: svg([
     {
       p: 'body',

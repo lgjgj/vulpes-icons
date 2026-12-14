@@ -1,29 +1,51 @@
+<div align="center">
+
 # vulpes-icons
 
-**[Browse and try every icon →](https://patton174.github.io/vulpes-icons/)**
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/images/hero-dark.svg">
+  <img src="./docs/images/hero-light.svg" alt="Nine of the icons playing their click stories: wand, search, bell, settings, layers, heart, download, sun, rocket" width="732">
+</picture>
 
-Animated line icons. At rest each icon is **exactly** the icon you already know from Lucide, Tabler, Heroicons, Iconoir
-or Feather. On hover (or keyboard focus) it plays a short preview, and on click it acts out a small story about what the
-button does: the trash lid swings open and something drops in, the send arrow shoots off the top and comes back from
-below, the gear twists and whips round.
+**Line icons that act out what they do.**
 
-- **Drop-in:** the same names, props and `<svg>` attributes as `lucide-react` / `@tabler/icons-react` /
-  `@heroicons/react` / `iconoir-react` / `react-feather`. Switching usually means changing an import path.
-- **React, Vue, and everything else:** components for React and Vue, plus a `<vulpes-icon>` web component and plain
-  functions for any other framework.
-- **No dependencies:** the Web Animations API does the playing. The runtime is about 5 KB gzipped, each icon about
-  0.5–2 KB, and unused icons tree-shake away.
-- **Measured, not eyeballed:** every icon passes the same checks (`npm run check`, part of `npm test`). Hover lasts at least 20 frames and moves at
-  least 2.5 grid units; click lasts at least 40 frames and moves at least 5 units. There are no hard stops or starts.
-  Clicking in the middle of a hover blends smoothly, because position and velocity carry over. The still picture
-  equals the original drawing (to within 0.05 units).
-- **Polite:** a playing motion is never restarted, the icon shrinks slightly while pressed, and nothing moves under
+[Website](https://patton174.github.io/vulpes-icons/) · [All icons](./ICONS.md) · [Make your own](https://github.com/patton174/vulpes-icons-skill) · [Contribute](./CONTRIBUTING.md) · [中文](./README.zh-CN.md)
+
+[![npm](https://img.shields.io/npm/v/vulpes-icons-react?label=vulpes-icons-react)](https://www.npmjs.com/package/vulpes-icons-react)
+[![npm](https://img.shields.io/npm/v/vulpes-icons-vue?label=vulpes-icons-vue)](https://www.npmjs.com/package/vulpes-icons-vue)
+[![npm](https://img.shields.io/npm/v/vulpes-icons?label=vulpes-icons)](https://www.npmjs.com/package/vulpes-icons)
+[![licence](https://img.shields.io/badge/licence-MIT-blue)](./LICENSE)
+
+</div>
+
+At rest each icon is **exactly** the icon you already know from Lucide, Tabler, Heroicons, Iconoir or Feather. On hover
+(or keyboard focus) it plays a short preview; on click it acts out a small story about what the button does: the trash
+lid swings open and something drops in, the send arrow shoots off the top and comes back from below, the gear twists
+and whips round.
+
+- **Drop-in.** The same names, props and `<svg>` attributes as `lucide-react`, `@tabler/icons-react`,
+  `@heroicons/react`, `iconoir-react` and `react-feather`. Switching is usually an import path.
+- **React, Vue and everything else.** Components for React and Vue, a `<vulpes-icon>` web component and plain
+  functions for the rest.
+- **No dependencies.** The Web Animations API does the playing. The runtime is about 5 KB gzipped, each icon 0.5–2 KB,
+  and unused icons tree-shake away.
+- **Measured, not eyeballed.** Every icon passes the same checks: hover lasts at least 20 frames and moves at least 2.5
+  grid units, click at least 40 frames and 5 units, with no hard stops or starts. A click in the middle of a hover
+  blends on, because position and velocity carry over. The still picture equals the original drawing to within 0.05
+  units.
+- **Polite.** A playing motion is never restarted, the icon shrinks slightly while pressed, and nothing moves under
   `prefers-reduced-motion`.
+- **Signed.** Every icon names the person who made it and the agent they used. [Add yours.](#make-your-own-and-send-it-in)
 
-See [ICONS.md](./ICONS.md) for the full list. To make your own, use the
-[motion-icon skill](https://github.com/patton174/vulpes-icons-skill), which lets an AI agent animate any icon from these
-libraries against the same checks. The skill is free to use but not to sell (MIT with the Commons Clause); the icons
-you make with it are yours, commercial use included.
+## Contents
+
+- [Install](#install)
+- [React](#react) · [Vue](#vue) · [Anything else](#anything-else)
+- [Props](#props)
+- [Using your own icons](#using-your-own-icons)
+- [Make your own and send it in](#make-your-own-and-send-it-in)
+- [Who made the icons](#who-made-the-icons)
+- [Licence](#licence)
 
 ## Install
 
@@ -126,19 +148,39 @@ The format is documented in the skill's
 [reference/format.md](https://github.com/patton174/vulpes-icons-skill/blob/main/skills/motion-icon/reference/format.md).
 `vulpes-icons/qa` exports the same checker that CI runs (`checkIcon`).
 
-## Contributing an icon
+## Make your own and send it in
 
-1. Make it with the [motion-icon skill](https://github.com/patton174/vulpes-icons-skill), or by hand, and put the
-   source in `sources/<library>/<name>.icon.mjs` and the original SVG in `prototypes/<library>/<name>.svg`.
-2. Keep families consistent. A different direction or mirror image of an existing icon is not animated again: put
-   `{ "name", "source", "derive": { "from": "arrow-up", "rotate": -90 } }` in `icons/<library>/<name>.json`
-   (`mirror: "x"` or `"y"` for mirror images). Siblings such as user and users, lock-open and lock, or the same icon
-   in two libraries reuse each other's tracks: see `sources/lucide/minus.icon.mjs`.
-3. Run `npm run build && npm run check && npm test`, then look at it with `npm run gallery`. The gallery page can also
-   check the browser's numbers against Node's.
+Missing an icon? The [motion-icon skill](https://github.com/patton174/vulpes-icons-skill) lets Claude Code, Codex,
+Cursor, Gemini CLI and 70-odd other agents animate any icon from these five libraries, against the same checks as every
+icon here:
+
+```bash
+npx vulpes-icons-skill
+# then ask your agent: "animate lucide:anchor — it's the button that pins a note"
+```
+
+When you like it, ask the agent to contribute it. It opens a pull request with two files (the icon as plain JSON and
+the original drawing), credited to your GitHub account and the agent. A review bot checks that the data is safe, that
+the picture at rest is the library's real drawing, and the quality bar, then comments with a looping preview. A
+maintainer watches the story and merges. The details are in [CONTRIBUTING.md](./CONTRIBUTING.md).
+
+The skill is free to use but not to sell (MIT with the Commons Clause); the icons you make with it are yours,
+commercial use included.
+
+## Who made the icons
+
+Every icon carries a credit: a GitHub login, and the agent used to make it.
+
+```json
+"credit": { "github": "patton174", "agent": "Claude Code" }
+```
+
+The website shows the maker's avatar and the agent's logo with each icon, and [ICONS.md](./ICONS.md) lists them in its
+"by" column. The credit stays in this repository: the npm packages do not ship it.
 
 ## Licence
 
 The code and animation data are MIT. The still drawings come from their libraries and keep those libraries' licences
 (ISC for Lucide; MIT for Tabler, Heroicons, Iconoir and Feather). The notices are in
-[THIRD-PARTY.md](./THIRD-PARTY.md) and ship in every package.
+[THIRD-PARTY.md](./THIRD-PARTY.md) and ship in every package. The agent logos on the website are from
+[LobeHub Icons](https://github.com/lobehub/lobe-icons) (MIT); the marks belong to their makers.

@@ -6,6 +6,7 @@ import { svg } from 'vulpes-icons/kit'
 export default {
   name: 'pencil',
   source: { library: 'lucide', name: 'pencil' },
+  credit: { github: 'patton174', agent: 'Claude Code' },
   svg: svg([
     {
       p: 'pencil',

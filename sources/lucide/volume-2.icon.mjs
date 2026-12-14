@@ -9,6 +9,7 @@ const REDRAW = [[0, 100], [17, 100], [18, 0], [22, 0], [34, 100]]
 export default {
   name: 'volume-2',
   source: { library: 'lucide', name: 'volume-2' },
+  credit: { github: 'patton174', agent: 'Claude Code' },
   svg: svg([
     {
       p: 'spk',

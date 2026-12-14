@@ -5,6 +5,7 @@ import { svg } from 'vulpes-icons/kit'
 export default {
   name: 'thumbs-up',
   source: { library: 'lucide', name: 'thumbs-up' },
+  credit: { github: 'patton174', agent: 'Claude Code' },
   svg: svg([
     {
       p: 'hand',

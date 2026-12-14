@@ -1,0 +1,34 @@
+name: Icon review
+# Comments on a pull request that adds or changes icons: checks, credit, the official drawing, looping previews.
+# It runs with a token that can write, so it only ever runs the main branch's code: scripts/pr-review.mjs reads
+# the pull request's changed files through the API, as data, and never checks out or runs anything from it.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths: ['icons/**', 'prototypes/**']
+permissions:
+  contents: write # the previews branch
+  pull-requests: write # the review comment
+  issues: write
+concurrency:
+  group: icon-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # the default for pull_request_target: the main branch, not the pull request
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: node scripts/pr-review.mjs --pr "$PR"
+        env:
+          PR: ${{ github.event.pull_request.number }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

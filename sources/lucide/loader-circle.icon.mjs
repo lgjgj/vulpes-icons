@@ -6,6 +6,7 @@ import { svg, herm } from 'vulpes-icons/kit'
 export default {
   name: 'loader-circle',
   source: { library: 'lucide', name: 'loader-circle' },
+  credit: { github: 'patton174', agent: 'Claude Code' },
   svg: svg([{ p: 'spin', o: [12, 12], kids: [{ p: 'arc', path: 'M21 12a9 9 0 1 1-6.219-8.56', len: true }] }]),
   sym: { spin: 360 },
   // the same hover as rotate-cw: a wind-back, a short turn forward, back to rest

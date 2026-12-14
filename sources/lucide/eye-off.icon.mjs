@@ -6,6 +6,7 @@ import eye from '../../icons/lucide/eye.json' with { type: 'json' }
 export default {
   name: 'eye-off',
   source: { library: 'lucide', name: 'eye-off' },
+  credit: { github: 'patton174', agent: 'Claude Code' },
   svg: svg([
     {
       p: 'eye',

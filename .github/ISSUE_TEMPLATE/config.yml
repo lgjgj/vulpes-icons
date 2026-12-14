@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Make the icon yourself
+    url: https://github.com/patton174/vulpes-icons-skill
+    about: The motion-icon skill lets your agent animate any Lucide, Tabler, Heroicons, Iconoir or Feather icon and send it here.
+  - name: Report a security problem
+    url: https://github.com/patton174/vulpes-icons/security/advisories/new
+    about: Please report security problems privately, not as an issue.

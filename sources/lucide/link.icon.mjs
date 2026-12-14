@@ -10,6 +10,7 @@ const BAR = (s) => `M${12 - 3 * s} ${12 + 3 * s}L${12 + 3 * s} ${12 - 3 * s}`
 export default {
   name: 'link',
   source: { library: 'lucide', name: 'link' },
+  credit: { github: 'patton174', agent: 'Claude Code' },
   svg: svg([
     { p: 'a', o: [16, 8], el: '<path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"/>' },
     { p: 'b', o: [8, 16], el: '<path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"/>' },

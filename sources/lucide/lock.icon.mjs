@@ -9,6 +9,7 @@ export const BODY_CLICK = [[0, [1, 1]], [30, [1, 1], 'lin'], [32, [1.05, 0.92]],
 export default {
   name: 'lock',
   source: { library: 'lucide', name: 'lock' },
+  credit: { github: 'patton174', agent: 'Claude Code' },
   svg: svg([
     { p: 'shackle', o: [12, 11], el: '<path d="M7 11V7a5 5 0 0 1 10 0v4"/>' },
     { p: 'body', o: [12, 22], el: '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>' }

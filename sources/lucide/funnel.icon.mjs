@@ -6,6 +6,7 @@ import { svg } from 'vulpes-icons/kit'
 export default {
   name: 'funnel',
   source: { library: 'lucide', name: 'funnel' },
+  credit: { github: 'patton174', agent: 'Claude Code' },
   svg: svg([
     {
       p: 'funnel',

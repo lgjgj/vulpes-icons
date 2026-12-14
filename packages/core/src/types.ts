@@ -27,6 +27,11 @@ export interface IconSource {
   /** set when the still drawing deliberately differs from the original (what changed) */
   modified?: string
 }
+/** Who made the motion: a GitHub login, and the agent they made it with (if any). Shown on the website and in ICONS.md. */
+export interface IconCredit {
+  github: string
+  agent?: string
+}
 export interface IconDef {
   /** kebab-case name, same as the prototype's name in its library */
   name: string
@@ -53,5 +58,7 @@ export interface IconDef {
    * and the checks measure motion at this size.
    */
   optical?: { s: number; dx: number; dy: number }
+  /** who made it (library data; the packages leave it out) */
+  credit?: IconCredit
 }
 export type Motion = 'hover' | 'click'

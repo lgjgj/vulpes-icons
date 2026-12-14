@@ -6,6 +6,7 @@ import { svg } from 'vulpes-icons/kit'
 export default {
   name: 'map-pin',
   source: { library: 'lucide', name: 'map-pin' },
+  credit: { github: 'patton174', agent: 'Claude Code' },
   svg: svg([
     {
       p: 'pin',

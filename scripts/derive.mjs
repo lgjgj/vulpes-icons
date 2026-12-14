@@ -23,7 +23,7 @@ function turnVec([x, y], { rotate = 0, mirror }) {
 export function deriveIcon(base, def) {
   const how = def.derive
   if (base.derive) throw new Error(`${def.name}: derive from ${base.name}, which is itself derived — use its base`)
-  const out = { ...base, name: def.name, source: def.source ?? { library: base.source?.library, name: def.name }, svg: `<g transform="${transformOf(how)}">${base.svg}</g>`, derivedFrom: { name: base.name, ...how } }
+  const out = { ...base, name: def.name, source: def.source ?? { library: base.source?.library, name: def.name }, svg: `<g transform="${transformOf(how)}">${base.svg}</g>`, credit: def.credit ?? base.credit, derivedFrom: { name: base.name, ...how } }
   if (base.optical) {
     const [dx, dy] = turnVec([base.optical.dx, base.optical.dy], how)
     out.optical = { ...base.optical, dx, dy }

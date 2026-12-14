@@ -6,7 +6,10 @@
 import { FRAME_MS, carryKeys, makeCarry, planRelay, planTracks, spanOf, type Css, type Effect, type Pin } from './plan.js'
 import { absolutize, parsePath } from './path.js'
 import { draw, nodes, parseSvg, pt, shrink, stylesAt, unclipped, type Drawn, type SvgNode, type Styles } from './sim.js'
+import { checkData } from './safe.js'
 import type { IconDef, Motion, Track } from './types.js'
+
+export { checkData, checkMarkup, GITHUB_LOGIN, AGENT_NAME } from './safe.js'
 
 export const QUALITY = {
   hover: { minFrames: 20, minPeak: 2.5 },
@@ -373,6 +376,12 @@ export interface CheckOptions {
   quick?: boolean
 }
 export function checkIcon(def: IconDef, o: CheckOptions = {}): Report {
+  // data that is not a plain drawing is refused before anything is simulated
+  const unsafe = checkData(def)
+  if (unsafe.length) {
+    const none: MotionReport = { frames: 0, peak: 0, at: 0, steps: [], jerks: [] }
+    return { name: String(def?.name ?? '?'), ok: false, hover: none, click: none, relay: [], still: null, end: 0, lint: unsafe, problems: unsafe }
+  }
   const lintIssues = lint(def)
   const root = parseSvg(def.svg)
   const hover = measure(def, root, 'hover')

@@ -8,6 +8,7 @@ const longer = (t) => ({ ...t, k: [...t.k.slice(0, -1), [37, t.prop === 'scale' 
 export default {
   name: 'message-circle',
   source: { library: 'lucide', name: 'message-circle' },
+  credit: { github: 'patton174', agent: 'Claude Code' },
   svg: svg([
     {
       p: 'bub',

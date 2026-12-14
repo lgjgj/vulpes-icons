@@ -6,129 +6,129 @@
 
 Import from 'vulpes-icons-react' (or '/lucide'); Vue: the same path under vulpes-icons-vue; data: vulpes-icons.
 
-| icon | export | hover | click |
-|---|---|---|---|
-| activity | `Activity` | 24 f | 45 f |
-| archive | `Archive` | 22 f | 44 f |
-| arrow-down | `ArrowDown` | 20 f | 50 f |
-| arrow-left | `ArrowLeft` | 20 f | 50 f |
-| arrow-right | `ArrowRight` | 20 f | 50 f |
-| arrow-up | `ArrowUp` | 20 f | 50 f |
-| bell | `Bell` | 25 f | 47 f |
-| book-marked | `BookMarked` | 24 f | 48 f |
-| book-open | `BookOpen` | 22 f | 40 f |
-| bookmark | `Bookmark` | 24 f | 42 f |
-| bot | `Bot` | 26 f | 49 f |
-| box | `Box` | 23 f | 52 f |
-| calendar-clock | `CalendarClock` | 24 f | 45 f |
-| calendar | `Calendar` | 24 f | 46 f |
-| camera | `Camera` | 25 f | 46 f |
-| chart-column | `ChartColumn` | 24 f | 52 f |
-| check | `Check` | 24 f | 42 f |
-| chevron-down | `ChevronDown` | 24 f | 40 f |
-| chevron-left | `ChevronLeft` | 24 f | 40 f |
-| chevron-right | `ChevronRight` | 24 f | 40 f |
-| chevron-up | `ChevronUp` | 24 f | 40 f |
-| chevrons-down | `ChevronsDown` | 27 f | 48 f |
-| chevrons-left | `ChevronsLeft` | 27 f | 48 f |
-| chevrons-right | `ChevronsRight` | 27 f | 48 f |
-| chevrons-up | `ChevronsUp` | 27 f | 48 f |
-| circle-check | `CircleCheck` | 26 f | 42 f |
-| circle-exclamation-point | `CircleExclamationPoint` | 22 f | 54 f |
-| circle-help | `CircleHelp` | 24 f | 41 f |
-| circle-slash | `CircleSlash` | 24 f | 41 f |
-| circle-x | `CircleX` | 22 f | 51 f |
-| clock | `Clock` | 24 f | 42 f |
-| columns-2 | `Columns2` | 21 f | 44 f |
-| copy | `Copy` | 24 f | 46 f |
-| download | `Download` | 22 f | 58 f |
-| earth | `Earth` | 22 f | 46 f |
-| ellipsis | `Ellipsis` | 22 f | 40 f |
-| external-link | `ExternalLink` | 22 f | 50 f |
-| eye-off | `EyeOff` | 21 f | 58 f |
-| eye | `Eye` | 21 f | 58 f |
-| file-diff | `FileDiff` | 24 f | 50 f |
-| file-plus | `FilePlus` | 24 f | 48 f |
-| file-text | `FileText` | 25 f | 55 f |
-| files | `Files` | 25 f | 46 f |
-| folder-open | `FolderOpen` | 24 f | 42 f |
-| funnel | `Funnel` | 24 f | 41 f |
-| globe | `Globe` | 22 f | 50 f |
-| graph-ring | `GraphRing` | 24 f | 52 f |
-| hand | `Hand` | 24 f | 48 f |
-| heart-pulse | `HeartPulse` | 24 f | 45 f |
-| heart | `Heart` | 24 f | 44 f |
-| house | `House` | 23 f | 42 f |
-| image | `Image` | 23 f | 44 f |
-| info | `Info` | 24 f | 41 f |
-| key-round | `KeyRound` | 22 f | 56 f |
-| keyboard | `Keyboard` | 24 f | 40 f |
-| layers | `Layers` | 22 f | 44 f |
-| library-big | `LibraryBig` | 24 f | 51 f |
-| link | `Link` | 24 f | 43 f |
-| list-checks | `ListChecks` | 25 f | 45 f |
-| list-filter | `ListFilter` | 26 f | 48 f |
-| list-tree | `ListTree` | 27 f | 46 f |
-| loader-circle | `LoaderCircle` | 26 f | 58 f |
-| lock-open | `LockOpen` | 23 f | 42 f |
-| lock | `Lock` | 23 f | 42 f |
-| log-out | `LogOut` | 23 f | 40 f |
-| mail | `Mail` | 24 f | 45 f |
-| map-pin | `MapPin` | 23 f | 42 f |
-| menu | `Menu` | 24 f | 50 f |
-| message-circle-more | `MessageCircleMore` | 24 f | 46 f |
-| message-circle | `MessageCircle` | 23 f | 42 f |
-| mic | `Mic` | 24 f | 40 f |
-| minus | `Minus` | 24 f | 48 f |
-| monitor | `Monitor` | 22 f | 47 f |
-| moon | `Moon` | 24 f | 54 f |
-| notebook-pen | `NotebookPen` | 26 f | 57 f |
-| notebook-text | `NotebookText` | 22 f | 46 f |
-| panel-left | `PanelLeft` | 22 f | 48 f |
-| panel-right | `PanelRight` | 22 f | 48 f |
-| paperclip | `Paperclip` | 24 f | 40 f |
-| pause | `Pause` | 24 f | 44 f |
-| pen-line | `PenLine` | 24 f | 47 f |
-| pencil | `Pencil` | 24 f | 50 f |
-| phone | `Phone` | 23 f | 47 f |
-| pin | `Pin` | 24 f | 42 f |
-| play | `Play` | 24 f | 42 f |
-| plug | `Plug` | 22 f | 49 f |
-| plus | `Plus` | 24 f | 48 f |
-| redo-2 | `Redo2` | 24 f | 42 f |
-| refresh-ccw | `RefreshCcw` | 26 f | 51 f |
-| refresh-cw | `RefreshCw` | 26 f | 51 f |
-| rocket | `Rocket` | 24 f | 46 f |
-| rotate-ccw | `RotateCcw` | 26 f | 51 f |
-| rotate-cw | `RotateCw` | 26 f | 51 f |
-| search-sparkles | `SearchSparkles` | 22 f | 59 f |
-| send | `Send` | 24 f | 46 f |
-| settings | `Settings` | 27 f | 54 f |
-| share-2 | `Share2` | 23 f | 45 f |
-| sliders-horizontal | `SlidersHorizontal` | 23 f | 49 f |
-| sparkles | `Sparkles` | 26 f | 49 f |
-| square | `Square` | 24 f | 47 f |
-| star | `Star` | 25 f | 51 f |
-| stethoscope | `Stethoscope` | 24 f | 57 f |
-| sun | `Sun` | 20 f | 52 f |
-| terminal | `Terminal` | 23 f | 48 f |
-| thumbs-up | `ThumbsUp` | 24 f | 46 f |
-| trash-2 | `Trash2` | 21 f | 52 f |
-| triangle-exclamation-point | `TriangleExclamationPoint` | 21 f | 42 f |
-| undo-2 | `Undo2` | 24 f | 42 f |
-| upload | `Upload` | 22 f | 58 f |
-| user | `User` | 24 f | 42 f |
-| users-round | `UsersRound` | 27 f | 47 f |
-| users | `Users` | 27 f | 47 f |
-| volume-2 | `Volume2` | 23 f | 42 f |
-| wand-sparkles | `WandSparkles` | 26 f | 42 f |
-| wrench | `Wrench` | 21 f | 54 f |
-| x | `X` | 24 f | 44 f |
+| icon | export | hover | click | by |
+|---|---|---|---|---|
+| activity | `Activity` | 24 f | 45 f | [@patton174](https://github.com/patton174) · Claude Code |
+| archive | `Archive` | 22 f | 44 f | [@patton174](https://github.com/patton174) · Claude Code |
+| arrow-down | `ArrowDown` | 20 f | 50 f | [@patton174](https://github.com/patton174) · Claude Code |
+| arrow-left | `ArrowLeft` | 20 f | 50 f | [@patton174](https://github.com/patton174) · Claude Code |
+| arrow-right | `ArrowRight` | 20 f | 50 f | [@patton174](https://github.com/patton174) · Claude Code |
+| arrow-up | `ArrowUp` | 20 f | 50 f | [@patton174](https://github.com/patton174) · Claude Code |
+| bell | `Bell` | 25 f | 47 f | [@patton174](https://github.com/patton174) · Claude Code |
+| book-marked | `BookMarked` | 24 f | 48 f | [@patton174](https://github.com/patton174) · Claude Code |
+| book-open | `BookOpen` | 22 f | 40 f | [@patton174](https://github.com/patton174) · Claude Code |
+| bookmark | `Bookmark` | 24 f | 42 f | [@patton174](https://github.com/patton174) · Claude Code |
+| bot | `Bot` | 26 f | 49 f | [@patton174](https://github.com/patton174) · Claude Code |
+| box | `Box` | 23 f | 52 f | [@patton174](https://github.com/patton174) · Claude Code |
+| calendar-clock | `CalendarClock` | 24 f | 45 f | [@patton174](https://github.com/patton174) · Claude Code |
+| calendar | `Calendar` | 24 f | 46 f | [@patton174](https://github.com/patton174) · Claude Code |
+| camera | `Camera` | 25 f | 46 f | [@patton174](https://github.com/patton174) · Claude Code |
+| chart-column | `ChartColumn` | 24 f | 52 f | [@patton174](https://github.com/patton174) · Claude Code |
+| check | `Check` | 24 f | 42 f | [@patton174](https://github.com/patton174) · Claude Code |
+| chevron-down | `ChevronDown` | 24 f | 40 f | [@patton174](https://github.com/patton174) · Claude Code |
+| chevron-left | `ChevronLeft` | 24 f | 40 f | [@patton174](https://github.com/patton174) · Claude Code |
+| chevron-right | `ChevronRight` | 24 f | 40 f | [@patton174](https://github.com/patton174) · Claude Code |
+| chevron-up | `ChevronUp` | 24 f | 40 f | [@patton174](https://github.com/patton174) · Claude Code |
+| chevrons-down | `ChevronsDown` | 27 f | 48 f | [@patton174](https://github.com/patton174) · Claude Code |
+| chevrons-left | `ChevronsLeft` | 27 f | 48 f | [@patton174](https://github.com/patton174) · Claude Code |
+| chevrons-right | `ChevronsRight` | 27 f | 48 f | [@patton174](https://github.com/patton174) · Claude Code |
+| chevrons-up | `ChevronsUp` | 27 f | 48 f | [@patton174](https://github.com/patton174) · Claude Code |
+| circle-check | `CircleCheck` | 26 f | 42 f | [@patton174](https://github.com/patton174) · Claude Code |
+| circle-exclamation-point | `CircleExclamationPoint` | 22 f | 54 f | [@patton174](https://github.com/patton174) · Claude Code |
+| circle-help | `CircleHelp` | 24 f | 41 f | [@patton174](https://github.com/patton174) · Claude Code |
+| circle-slash | `CircleSlash` | 24 f | 41 f | [@patton174](https://github.com/patton174) · Claude Code |
+| circle-x | `CircleX` | 22 f | 51 f | [@patton174](https://github.com/patton174) · Claude Code |
+| clock | `Clock` | 24 f | 42 f | [@patton174](https://github.com/patton174) · Claude Code |
+| columns-2 | `Columns2` | 21 f | 44 f | [@patton174](https://github.com/patton174) · Claude Code |
+| copy | `Copy` | 24 f | 46 f | [@patton174](https://github.com/patton174) · Claude Code |
+| download | `Download` | 22 f | 58 f | [@patton174](https://github.com/patton174) · Claude Code |
+| earth | `Earth` | 22 f | 46 f | [@patton174](https://github.com/patton174) · Claude Code |
+| ellipsis | `Ellipsis` | 22 f | 40 f | [@patton174](https://github.com/patton174) · Claude Code |
+| external-link | `ExternalLink` | 22 f | 50 f | [@patton174](https://github.com/patton174) · Claude Code |
+| eye-off | `EyeOff` | 21 f | 58 f | [@patton174](https://github.com/patton174) · Claude Code |
+| eye | `Eye` | 21 f | 58 f | [@patton174](https://github.com/patton174) · Claude Code |
+| file-diff | `FileDiff` | 24 f | 50 f | [@patton174](https://github.com/patton174) · Claude Code |
+| file-plus | `FilePlus` | 24 f | 48 f | [@patton174](https://github.com/patton174) · Claude Code |
+| file-text | `FileText` | 25 f | 55 f | [@patton174](https://github.com/patton174) · Claude Code |
+| files | `Files` | 25 f | 46 f | [@patton174](https://github.com/patton174) · Claude Code |
+| folder-open | `FolderOpen` | 24 f | 42 f | [@patton174](https://github.com/patton174) · Claude Code |
+| funnel | `Funnel` | 24 f | 41 f | [@patton174](https://github.com/patton174) · Claude Code |
+| globe | `Globe` | 22 f | 50 f | [@patton174](https://github.com/patton174) · Claude Code |
+| graph-ring | `GraphRing` | 24 f | 52 f | [@patton174](https://github.com/patton174) · Claude Code |
+| hand | `Hand` | 24 f | 48 f | [@patton174](https://github.com/patton174) · Claude Code |
+| heart-pulse | `HeartPulse` | 24 f | 45 f | [@patton174](https://github.com/patton174) · Claude Code |
+| heart | `Heart` | 24 f | 44 f | [@patton174](https://github.com/patton174) · Claude Code |
+| house | `House` | 23 f | 42 f | [@patton174](https://github.com/patton174) · Claude Code |
+| image | `Image` | 23 f | 44 f | [@patton174](https://github.com/patton174) · Claude Code |
+| info | `Info` | 24 f | 41 f | [@patton174](https://github.com/patton174) · Claude Code |
+| key-round | `KeyRound` | 22 f | 56 f | [@patton174](https://github.com/patton174) · Claude Code |
+| keyboard | `Keyboard` | 24 f | 40 f | [@patton174](https://github.com/patton174) · Claude Code |
+| layers | `Layers` | 22 f | 44 f | [@patton174](https://github.com/patton174) · Claude Code |
+| library-big | `LibraryBig` | 24 f | 51 f | [@patton174](https://github.com/patton174) · Claude Code |
+| link | `Link` | 24 f | 43 f | [@patton174](https://github.com/patton174) · Claude Code |
+| list-checks | `ListChecks` | 25 f | 45 f | [@patton174](https://github.com/patton174) · Claude Code |
+| list-filter | `ListFilter` | 26 f | 48 f | [@patton174](https://github.com/patton174) · Claude Code |
+| list-tree | `ListTree` | 27 f | 46 f | [@patton174](https://github.com/patton174) · Claude Code |
+| loader-circle | `LoaderCircle` | 26 f | 58 f | [@patton174](https://github.com/patton174) · Claude Code |
+| lock-open | `LockOpen` | 23 f | 42 f | [@patton174](https://github.com/patton174) · Claude Code |
+| lock | `Lock` | 23 f | 42 f | [@patton174](https://github.com/patton174) · Claude Code |
+| log-out | `LogOut` | 23 f | 40 f | [@patton174](https://github.com/patton174) · Claude Code |
+| mail | `Mail` | 24 f | 45 f | [@patton174](https://github.com/patton174) · Claude Code |
+| map-pin | `MapPin` | 23 f | 42 f | [@patton174](https://github.com/patton174) · Claude Code |
+| menu | `Menu` | 24 f | 50 f | [@patton174](https://github.com/patton174) · Claude Code |
+| message-circle-more | `MessageCircleMore` | 24 f | 46 f | [@patton174](https://github.com/patton174) · Claude Code |
+| message-circle | `MessageCircle` | 23 f | 42 f | [@patton174](https://github.com/patton174) · Claude Code |
+| mic | `Mic` | 24 f | 40 f | [@patton174](https://github.com/patton174) · Claude Code |
+| minus | `Minus` | 24 f | 48 f | [@patton174](https://github.com/patton174) · Claude Code |
+| monitor | `Monitor` | 22 f | 47 f | [@patton174](https://github.com/patton174) · Claude Code |
+| moon | `Moon` | 24 f | 54 f | [@patton174](https://github.com/patton174) · Claude Code |
+| notebook-pen | `NotebookPen` | 26 f | 57 f | [@patton174](https://github.com/patton174) · Claude Code |
+| notebook-text | `NotebookText` | 22 f | 46 f | [@patton174](https://github.com/patton174) · Claude Code |
+| panel-left | `PanelLeft` | 22 f | 48 f | [@patton174](https://github.com/patton174) · Claude Code |
+| panel-right | `PanelRight` | 22 f | 48 f | [@patton174](https://github.com/patton174) · Claude Code |
+| paperclip | `Paperclip` | 24 f | 40 f | [@patton174](https://github.com/patton174) · Claude Code |
+| pause | `Pause` | 24 f | 44 f | [@patton174](https://github.com/patton174) · Claude Code |
+| pen-line | `PenLine` | 24 f | 47 f | [@patton174](https://github.com/patton174) · Claude Code |
+| pencil | `Pencil` | 24 f | 50 f | [@patton174](https://github.com/patton174) · Claude Code |
+| phone | `Phone` | 23 f | 47 f | [@patton174](https://github.com/patton174) · Claude Code |
+| pin | `Pin` | 24 f | 42 f | [@patton174](https://github.com/patton174) · Claude Code |
+| play | `Play` | 24 f | 42 f | [@patton174](https://github.com/patton174) · Claude Code |
+| plug | `Plug` | 22 f | 49 f | [@patton174](https://github.com/patton174) · Claude Code |
+| plus | `Plus` | 24 f | 48 f | [@patton174](https://github.com/patton174) · Claude Code |
+| redo-2 | `Redo2` | 24 f | 42 f | [@patton174](https://github.com/patton174) · Claude Code |
+| refresh-ccw | `RefreshCcw` | 26 f | 51 f | [@patton174](https://github.com/patton174) · Claude Code |
+| refresh-cw | `RefreshCw` | 26 f | 51 f | [@patton174](https://github.com/patton174) · Claude Code |
+| rocket | `Rocket` | 24 f | 46 f | [@patton174](https://github.com/patton174) · Claude Code |
+| rotate-ccw | `RotateCcw` | 26 f | 51 f | [@patton174](https://github.com/patton174) · Claude Code |
+| rotate-cw | `RotateCw` | 26 f | 51 f | [@patton174](https://github.com/patton174) · Claude Code |
+| search-sparkles | `SearchSparkles` | 22 f | 59 f | [@patton174](https://github.com/patton174) · Claude Code |
+| send | `Send` | 24 f | 46 f | [@patton174](https://github.com/patton174) · Claude Code |
+| settings | `Settings` | 27 f | 54 f | [@patton174](https://github.com/patton174) · Claude Code |
+| share-2 | `Share2` | 23 f | 45 f | [@patton174](https://github.com/patton174) · Claude Code |
+| sliders-horizontal | `SlidersHorizontal` | 23 f | 49 f | [@patton174](https://github.com/patton174) · Claude Code |
+| sparkles | `Sparkles` | 26 f | 49 f | [@patton174](https://github.com/patton174) · Claude Code |
+| square | `Square` | 24 f | 47 f | [@patton174](https://github.com/patton174) · Claude Code |
+| star | `Star` | 25 f | 51 f | [@patton174](https://github.com/patton174) · Claude Code |
+| stethoscope | `Stethoscope` | 24 f | 57 f | [@patton174](https://github.com/patton174) · Claude Code |
+| sun | `Sun` | 20 f | 52 f | [@patton174](https://github.com/patton174) · Claude Code |
+| terminal | `Terminal` | 23 f | 48 f | [@patton174](https://github.com/patton174) · Claude Code |
+| thumbs-up | `ThumbsUp` | 24 f | 46 f | [@patton174](https://github.com/patton174) · Claude Code |
+| trash-2 | `Trash2` | 21 f | 52 f | [@patton174](https://github.com/patton174) · Claude Code |
+| triangle-exclamation-point | `TriangleExclamationPoint` | 21 f | 42 f | [@patton174](https://github.com/patton174) · Claude Code |
+| undo-2 | `Undo2` | 24 f | 42 f | [@patton174](https://github.com/patton174) · Claude Code |
+| upload | `Upload` | 22 f | 58 f | [@patton174](https://github.com/patton174) · Claude Code |
+| user | `User` | 24 f | 42 f | [@patton174](https://github.com/patton174) · Claude Code |
+| users-round | `UsersRound` | 27 f | 47 f | [@patton174](https://github.com/patton174) · Claude Code |
+| users | `Users` | 27 f | 47 f | [@patton174](https://github.com/patton174) · Claude Code |
+| volume-2 | `Volume2` | 23 f | 42 f | [@patton174](https://github.com/patton174) · Claude Code |
+| wand-sparkles | `WandSparkles` | 26 f | 42 f | [@patton174](https://github.com/patton174) · Claude Code |
+| wrench | `Wrench` | 21 f | 54 f | [@patton174](https://github.com/patton174) · Claude Code |
+| x | `X` | 24 f | 44 f | [@patton174](https://github.com/patton174) · Claude Code |
 
 ## Tabler Icons · 1
 
 Import from 'vulpes-icons-react/tabler'; Vue: the same path under vulpes-icons-vue; data: vulpes-icons.
 
-| icon | export | hover | click |
-|---|---|---|---|
-| bell | `IconBell` | 25 f | 47 f |
+| icon | export | hover | click | by |
+|---|---|---|---|---|
+| bell | `IconBell` | 25 f | 47 f | [@patton174](https://github.com/patton174) · Claude Code |

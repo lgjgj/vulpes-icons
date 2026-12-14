@@ -1,1 +1,1 @@
-{"name":"rotate-ccw","source":{"library":"lucide","name":"rotate-ccw"},"derive":{"from":"rotate-cw","mirror":"x"}}
+{"name":"rotate-ccw","source":{"library":"lucide","name":"rotate-ccw"},"credit":{"github":"patton174","agent":"Claude Code"},"derive":{"from":"rotate-cw","mirror":"x"}}

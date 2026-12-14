@@ -129,6 +129,23 @@ function movePill(instant) {
     pill.style.transition = ''
   }
 }
+// —— credits: who made the icon, with which agent (the tile carries it; logos come from the page's template) ——
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+function byline(lib, name) {
+  const t = $(`.tile[data-lib="${lib}"][data-name="${name}"]`)
+  const by = t?.dataset.by
+  if (!by) return ''
+  const agent = t.dataset.agent
+  const logo = agent ? ($('#agent-logos').content.querySelector(`[data-agent="${CSS.escape(agent)}"]`)?.innerHTML ?? '') : ''
+  return `<a class="by" href="https://github.com/${esc(by)}" target="_blank" rel="noopener" title="Made by ${esc(by)}${agent ? ` with ${esc(agent)}` : ''}"><img class="avatar" src="https://github.com/${esc(by)}.png?size=64" alt="" width="20" height="20" decoding="async"><span class="login">${esc(by)}</span>${agent ? `<span class="agent">${logo}<span>${esc(agent)}</span></span>` : ''}</a>`
+}
+function setByline(box, lib, name, animate) {
+  const html = byline(lib, name)
+  if (box.innerHTML === html) return
+  box.innerHTML = html
+  if (animate) box.animate([{ opacity: 0, filter: 'blur(2px)' }, { opacity: 1, filter: 'blur(0px)' }], ROLL)
+}
+
 function renderStage(play) {
   const { lib, name } = state.stage
   const d = def(lib, name)
@@ -138,8 +155,8 @@ function renderStage(play) {
   layer.innerHTML = renderIcon(d, { size: STAGE_SIZE, strokeWidth: STROKE, optical: true, uid: `stage${++layerN}` })
   const svg = $('svg', layer)
   stOff = attachIcon(svg, d)
-  const old = [...stIcon.children]
-  stIcon.append(layer)
+  const old = [...stIcon.querySelectorAll(':scope > .stage-layer')]
+  stIcon.insertBefore(layer, $('.stage-hint', stIcon))
   const fade = play && MOTION && old.length > 0
   for (const o of old) {
     if (!fade) {
@@ -152,6 +169,7 @@ function renderStage(play) {
   if (fade) layer.animate([{ opacity: 0, filter: 'blur(6px)', transform: 'scale(1.06)' }, { opacity: 1, filter: 'blur(0px)', transform: 'none' }], { duration: 440, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' })
   if (play) setTimeout(() => playIcon(svg, 'click'), fade ? 120 : 0)
   roll($('#st-name'), lib === 'lucide' ? name : `${name} · ${lib}`, fade)
+  setByline($('#st-by'), lib, name, fade)
   roll($('#st-exp'), exportName(lib, name), fade, true)
   $('#st-props').textContent = props(lib, STAGE_SIZE, 'react')
   for (const p of picks) p.setAttribute('aria-pressed', String(lib === 'lucide' && p.dataset.name === name))
@@ -218,6 +236,7 @@ function openDock(tile) {
   dockOff = attachIcon(svg, d)
   $('#d-name').textContent = name
   $('#d-sub').textContent = `${exportName(lib, name)} · ${LIB_TITLE[lib]}`
+  setByline($('#d-by'), lib, name, false)
   $('#d-json').href = `${REPO}/blob/main/icons/${lib}/${name}.json`
   renderCode()
   dock.hidden = false

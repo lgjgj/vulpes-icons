@@ -8,6 +8,7 @@ const half = (tracks) => tracks.map((t) => ({ ...t, p: 'bar', k: t.prop === 'rot
 export default {
   name: 'minus',
   source: { library: 'lucide', name: 'minus' },
+  credit: { github: 'patton174', agent: 'Claude Code' },
   svg: svg([{ p: 'bar', o: [12, 12], el: '<path d="M5 12h14"/>' }]),
   sym: { bar: 180 },
   hover: half(plus.hover),

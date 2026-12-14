@@ -1,0 +1,33 @@
+name: Refresh generated files
+# After a merge, regenerate what the build derives from icons/ (ICONS.md with its credits, THIRD-PARTY.md, the JSON
+# of icons written in sources/) and commit it, so contributors only ever send an icon's JSON and its drawing.
+on:
+  push:
+    branches: [main]
+    paths: ['icons/**', 'prototypes/**', 'sources/**', 'scripts/build.mjs', 'scripts/libraries.mjs']
+permissions:
+  contents: write
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - name: Commit what changed
+        run: |
+          if git diff --quiet -- ICONS.md THIRD-PARTY.md icons; then echo "already up to date"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ICONS.md THIRD-PARTY.md icons
+          git commit -m "Refresh ICONS.md and THIRD-PARTY.md"
+          git push

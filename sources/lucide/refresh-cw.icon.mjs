@@ -7,6 +7,7 @@ const tips = (tracks) => tracks.flatMap((t) => (t.p === 'tip' ? [t, { ...t, p: '
 export default {
   name: 'refresh-cw',
   source: { library: 'lucide', name: 'refresh-cw' },
+  credit: { github: 'patton174', agent: 'Claude Code' },
   svg: svg([
     {
       p: 'rot',

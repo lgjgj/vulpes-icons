@@ -8,6 +8,7 @@ const POP = [[0, 100], [19, 100], [23, 130], [30, 92], [36, 100]]
 export default {
   name: 'share-2',
   source: { library: 'lucide', name: 'share-2' },
+  credit: { github: 'patton174', agent: 'Claude Code' },
   svg: svg([
     { p: 'src', o: [6, 12], el: '<circle cx="6" cy="12" r="3"/>' },
     // both links start at the source so they are drawn out of it

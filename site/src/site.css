@@ -364,6 +364,7 @@ h1 em {
   color: var(--ink);
 }
 .stage-icon {
+  position: relative;
   display: grid;
   place-items: center;
   width: 100%;
@@ -382,6 +383,72 @@ h1 em {
   grid-area: 1 / 1;
   display: grid;
   place-items: center;
+}
+/* the hint sits under the icon, inside the stage */
+.stage-icon .stage-hint {
+  position: absolute;
+  inset: auto 0 10px;
+  font: 12px/20px var(--mono);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+/* —— credits: the maker's GitHub avatar and login, the agent's logo and name —— */
+.by {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font: 12px/20px var(--mono);
+  color: var(--muted);
+  text-decoration: none;
+}
+.by:hover .login {
+  color: var(--ink);
+}
+.by .login {
+  transition: color 0.15s;
+}
+.avatar {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--tool);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.by .agent {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  white-space: nowrap;
+}
+.by .agent::before {
+  content: '·';
+  margin-right: 1px;
+}
+.agent-logo {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+/* a logo drawn in currentColor follows the text; the coloured ones keep their colours */
+.by .agent-logo {
+  color: var(--sub);
+}
+.st-by {
+  min-width: 0;
+  display: flex;
+  justify-content: flex-end;
+}
+.dock-by {
+  margin: 8px 0 0;
+}
+@container stage (max-width: 440px) {
+  .st-by .agent > span {
+    display: none;
+  }
 }
 .stage-icon svg,
 .tile svg,
@@ -684,6 +751,42 @@ h1 em {
   font-size: 15px;
   line-height: 24px;
   color: var(--sub);
+}
+.skill .makers-intro {
+  margin: 28px 0 10px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--muted);
+}
+.makers-intro a {
+  color: var(--sub);
+}
+.makers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.maker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px 4px 4px;
+  border-radius: 999px;
+  background: var(--tool);
+  font: 12px/24px var(--mono);
+  color: var(--sub);
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+.maker:hover {
+  background: var(--tool-hover);
+}
+.maker .avatar {
+  width: 24px;
+  height: 24px;
+}
+.maker .n {
+  color: var(--muted);
 }
 .skill .skill-terms {
   margin: -8px 0 20px;

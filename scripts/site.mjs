@@ -9,6 +9,8 @@ import { renderIcon } from '../packages/core/dist/index.js'
 import { icons as lucide } from '../packages/core/dist/icons/lucide.js'
 import { icons as tabler } from '../packages/core/dist/icons/tabler.js'
 import { LIBRARIES } from './libraries.mjs'
+import { loadIconsOnly } from './load.mjs'
+import { agentLogo } from './agents.mjs'
 import { GROUPS, PICKS } from '../site/src/groups.mjs'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
@@ -22,6 +24,16 @@ const LIBS = { lucide, tabler }
 const STROKE = 1
 const STAGE_SIZE = 128
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+
+// who made each icon: the packages leave credit out, so it comes from icons/*.json (checked by load.mjs)
+const CREDIT = new Map(Object.entries(loadIconsOnly()).flatMap(([lib, list]) => list.map((d) => [`${lib}:${d.name}`, d.credit])))
+const creditOf = (lib, name) => CREDIT.get(`${lib}:${name}`)
+const AGENT_NAMES = [...new Set([...CREDIT.values()].map((c) => c.agent).filter(Boolean))]
+// one logo per agent named in a credit (a robot for an agent without one), for app.js to copy into credits
+const logoOf = new Map(AGENT_NAMES.map((a) => [a, agentLogo(a) ?? renderIcon(lucide.bot, { size: 24, strokeWidth: 1.5 }).replace('<svg ', '<svg class="agent-logo" ')]))
+/** "avatar login · logo agent", linking to the maker's GitHub profile (app.js builds the same) */
+const byline = ({ github, agent }) =>
+  `<a class="by" href="https://github.com/${github}" target="_blank" rel="noopener" title="Made by ${github}${agent ? ` with ${esc(agent)}` : ''}"><img class="avatar" src="https://github.com/${github}.png?size=64" alt="" width="20" height="20" decoding="async"><span class="login">${github}</span>${agent ? `<span class="agent">${logoOf.get(agent)}<span>${esc(agent)}</span></span>` : ''}</a>`
 
 let uid = 0
 /** an icon rendered for the page, tagged so app.js can attach it */
@@ -42,7 +54,8 @@ const order = new Map(GROUPS.flatMap((g) => g.names).map((n, i) => [n, i]))
 
 const tile = ({ lib, d, exp }) => {
   const tag = lib === 'lucide' ? '' : ` <span class="lib">${lib}</span>`
-  return `        <button class="tile" type="button" data-lib="${lib}" data-name="${d.name}" data-export="${exp}" data-search="${esc(`${d.name} ${exp.toLowerCase()} ${lib}`)}" aria-label="${esc(d.name)}${lib === 'lucide' ? '' : ' (' + lib + ')'}">${icon(lib, d.name, 28, undefined, STROKE)}<span class="name">${d.name}${tag}</span></button>`
+  const c = creditOf(lib, d.name)
+  return `        <button class="tile" type="button" data-lib="${lib}" data-name="${d.name}" data-export="${exp}" data-by="${c.github}"${c.agent ? ` data-agent="${esc(c.agent)}"` : ''} data-search="${esc(`${d.name} ${exp.toLowerCase()} ${lib}`)}" aria-label="${esc(d.name)}${lib === 'lucide' ? '' : ' (' + lib + ')'}">${icon(lib, d.name, 28, undefined, STROKE)}<span class="name">${d.name}${tag}</span></button>`
 }
 const groups = GROUPS.map((g) => {
   const members = all.filter((x) => groupOf.get(x.d.name) === g.id).sort((a, b) => order.get(a.d.name) - order.get(b.d.name) || a.lib.localeCompare(b.lib))
@@ -57,6 +70,14 @@ ${members.map(tile).join('\n')}
 const chips = [`<button class="fchip" type="button" data-g="" aria-pressed="true">All <span>${all.length}</span></button>`, ...GROUPS.map((g) => `<button class="fchip" type="button" data-g="${g.id}" aria-pressed="false">${g.title} <span>${g.count}</span></button>`)].join('')
 // the picks are previews of the icons, so they get a light stroke too (1.5 at 20 px ≈ the tiles' 1 at 28 px)
 const picks = PICKS.map((n, i) => `<button class="pick" type="button" data-name="${n}" aria-pressed="${i === 0}" aria-label="${n}">${icon('lucide', n, 20, undefined, 1.5)}</button>`).join('')
+
+// everyone who made icons, most icons first
+const makers = Object.values(Object.groupBy([...CREDIT.values()], (c) => c.github.toLowerCase()))
+  .map((cs) => ({ github: cs[0].github, n: cs.length }))
+  .sort((a, b) => b.n - a.n || a.github.localeCompare(b.github))
+  .map((m) => `<a class="maker" href="https://github.com/${m.github}" target="_blank" rel="noopener" title="${m.github}: ${m.n} icon${m.n === 1 ? '' : 's'}"><img class="avatar" src="https://github.com/${m.github}.png?size=64" alt="" width="24" height="24" loading="lazy" decoding="async"><span>${m.github}</span><span class="n">${m.n}</span></a>`)
+  .join('')
+const agentLogos = `<template id="agent-logos">${AGENT_NAMES.map((a) => `<span data-agent="${esc(a)}">${logoOf.get(a)}</span>`).join('')}</template>`
 
 // GitHub mark (Octicons, MIT)
 const GITHUB = '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>'
@@ -76,6 +97,9 @@ const html = fs
   .replace('{{PICKS}}', picks)
   .replace('{{STAGE}}', `<span class="stage-layer">${renderIcon(lucide[PICKS[0]], { size: STAGE_SIZE, strokeWidth: STROKE, optical: true, uid: 'stage0' })}</span>`)
   .replaceAll('{{STAGE_NAME}}', PICKS[0])
+  .replace('{{STAGE_BY}}', byline(creditOf('lucide', PICKS[0])))
+  .replace('{{MAKERS}}', makers)
+  .replace('{{AGENT_LOGOS}}', agentLogos)
   .replace('{{STAGE_EXP}}', LIBRARIES.lucide.exportName(PICKS[0]))
   .replace('{{STAGE_PROPS}}', ` size={${STAGE_SIZE}} strokeWidth={${STROKE}}`)
   .replace('{{NPICKS}}', String(PICKS.length))

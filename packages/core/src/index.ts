@@ -1,4 +1,4 @@
-export type { Ease, Value, Key, Prop, Track, Library, IconSource, IconDef, Motion } from './types.js'
+export type { Ease, Value, Key, Prop, Track, Library, IconSource, IconCredit, IconDef, Motion } from './types.js'
 export { attachIcon, playIcon, stopIcon, type AttachOptions, type Trigger } from './engine.js'
 export { renderIcon, iconBody, svgAttrs, nextUid, type RenderOptions } from './render.js'
 export { registerIcons, defineIconElement } from './element.js'

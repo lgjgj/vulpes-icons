@@ -1,0 +1,31 @@
+name: Icon request
+description: Ask for an icon, or a better motion for one we have
+title: "Icon: "
+labels: [icon]
+body:
+  - type: input
+    id: icon
+    attributes:
+      label: Icon
+      description: Library and name, e.g. lucide:anchor or tabler:bell
+      placeholder: lucide:anchor
+    validations:
+      required: true
+  - type: textarea
+    id: button
+    attributes:
+      label: What does the button do?
+      description: The motion tells this story, so this matters most.
+    validations:
+      required: true
+  - type: textarea
+    id: story
+    attributes:
+      label: Story idea (optional)
+      description: How you picture the motion on hover and on click.
+  - type: checkboxes
+    id: self
+    attributes:
+      label: Making it yourself?
+      options:
+        - label: I'll make it with the motion-icon skill and send a pull request

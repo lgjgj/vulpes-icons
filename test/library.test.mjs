@@ -88,3 +88,36 @@ test('Tabler components take the stroke width as `stroke` and keep the colour', 
   const c = renderToStaticMarkup(createElement(RT.IconBell, { color: 'red' }))
   assert.ok(c.includes('stroke="red"') && c.includes('stroke-width="2"'))
 })
+
+test('every icon is credited to a GitHub login, and the packages leave the credit out', () => {
+  for (const [lib, list] of Object.entries(ALL)) {
+    for (const def of list) {
+      assert.match(def.credit?.github ?? '', /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i, `${lib}/${def.name} has no credit`)
+    }
+  }
+  assert.equal(core.Bell.credit, undefined)
+  assert.ok(!fs.readFileSync(path.join(ROOT, 'packages/core/dist/icons/lucide.js'), 'utf8').includes('"credit"'))
+})
+
+test('icon data that is not a plain drawing is refused', async () => {
+  const { checkData } = await import('vulpes-icons/qa')
+  const ok = { name: 'x', svg: '<path data-p="a" d="M6 6l12 12"/>', hover: [], click: [] }
+  assert.deepEqual(checkData(ok), [])
+  for (const svg of ['<script>alert(1)</script>', '<path d="M0 0" onload="alert(1)"/>', '<path d=M0 onerror=alert(1)/>', '<image href="x"/>', '<g>text</g>', '<g id="config"></g>', '<g style="background:url(https://x)"></g>', '<path d="M0 0" stroke="url(https://x)"/>', '<!-- x --><path d="M0 0"/>']) {
+    assert.ok(checkData({ ...ok, svg }).length, svg)
+  }
+  assert.ok(checkData({ ...ok, hover: [{ p: 'a', prop: 'd', k: [[0, 'M0 0") ; x: url(y']] }] }).length, 'd value')
+  assert.ok(checkData({ ...ok, source: { library: 'lucide', name: 'x', modified: 'a */ alert(1) /*' } }).length, 'comment escape')
+  assert.ok(checkData({ ...ok, credit: { github: 'not a login' } }).length, 'credit')
+  assert.ok(checkData({ ...ok, onload: 'x' }).length, 'unknown field')
+})
+
+test('every icon can be drawn as a looping preview', async () => {
+  const { reviewCard } = await import('../scripts/motion-svg.mjs')
+  for (const [lib, list] of Object.entries(ALL)) {
+    for (const def of list) {
+      const svg = reviewCard(def, fs.readFileSync(path.join(ROOT, 'prototypes', lib, def.name + '.svg'), 'utf8'))
+      assert.ok(svg.startsWith('<svg') && (svg.includes('@keyframes') || svg.includes('<animate ')), `${lib}/${def.name}`)
+    }
+  }
+})

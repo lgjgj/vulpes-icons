@@ -6,6 +6,7 @@ import { svg, herm } from 'vulpes-icons/kit'
 export default {
   name: 'star',
   source: { library: 'lucide', name: 'star' },
+  credit: { github: 'patton174', agent: 'Claude Code' },
   svg: svg([
     {
       p: 'star',

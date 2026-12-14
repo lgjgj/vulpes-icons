@@ -1,0 +1,27 @@
+name: Bug
+description: Something looks or behaves wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what you expected
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Package and version
+      placeholder: vulpes-icons-react 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Framework and browser
+      placeholder: React 19, Safari 18
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: A few lines of code or a link to a sandbox.

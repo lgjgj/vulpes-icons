@@ -6,6 +6,7 @@ import { svg } from 'vulpes-icons/kit'
 export default {
   name: 'log-out',
   source: { library: 'lucide', name: 'log-out' },
+  credit: { github: 'patton174', agent: 'Claude Code' },
   svg: svg([
     { p: 'door', o: [3, 12], el: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>' },
     { p: 'arrow', o: [15, 12], el: '<path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>' }

@@ -8,6 +8,7 @@ const map = (tracks) => tracks.filter((t) => t.p !== 'stem').map((t) => (t.p ===
 export default {
   name: 'circle-help',
   source: { library: 'lucide', name: 'circle-help' },
+  credit: { github: 'patton174', agent: 'Claude Code' },
   svg: svg([
     { p: 'ring', o: [12, 12], el: '<circle cx="12" cy="12" r="10"/>' },
     { p: 'mark', o: [12, 17], el: '<path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/>' }

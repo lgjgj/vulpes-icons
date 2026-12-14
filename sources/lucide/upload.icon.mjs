@@ -6,6 +6,7 @@ import { svg } from 'vulpes-icons/kit'
 export default {
   name: 'upload',
   source: { library: 'lucide', name: 'upload' },
+  credit: { github: 'patton174', agent: 'Claude Code' },
   svg: svg([
     { p: 'arrow', o: [12, 9], el: '<path d="M12 3L12 15M17 8L12 3L7 8"/>' },
     { p: 'tray', o: [12, 21], el: '<path d="M21 15L21 19A2 2 0 0 1 19 21L5 21A2 2 0 0 1 3 19L3 15"/>' },

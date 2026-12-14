@@ -16,6 +16,7 @@ const CLICK = [[0, 0], [7, -0.06], [18, 1.04], [22, 1], [30, 1], [40, -0.05], [4
 export default {
   name: 'menu',
   source: { library: 'lucide', name: 'menu' },
+  credit: { github: 'patton174', agent: 'Claude Code' },
   svg: svg([
     { p: 'top', path: TOP(0) },
     { p: 'mid', path: MID(0) },

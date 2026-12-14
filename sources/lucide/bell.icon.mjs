@@ -7,6 +7,7 @@ import { svg, herm } from 'vulpes-icons/kit'
 export default {
   name: 'bell',
   source: { library: 'lucide', name: 'bell' },
+  credit: { github: 'patton174', agent: 'Claude Code' },
   svg: svg([
     {
       p: 'bell',
