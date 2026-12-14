@@ -685,6 +685,12 @@ h1 em {
   line-height: 24px;
   color: var(--sub);
 }
+.skill .skill-terms {
+  margin: -8px 0 20px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--muted);
+}
 .skill-code {
   min-width: 0;
 }

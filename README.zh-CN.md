@@ -15,7 +15,7 @@
   - 静止画面和原图误差不超过 0.05 格。
 - **不打扰：** 正在播的不会被打断重来；按下时图标会轻轻缩一下；系统开了「减弱动态效果」就完全不动。
 
-完整图标清单见 [ICONS.md](./ICONS.md)。想自己做，可以用 [motion-icon 技能](https://github.com/patton174/vulpes-icons-skill)：AI agent 能拿上面这几个库里任意一个图标做成动态图标，并且用同一套标准检查。
+完整图标清单见 [ICONS.md](./ICONS.md)。想自己做，可以用 [motion-icon 技能](https://github.com/patton174/vulpes-icons-skill)：AI agent 能拿上面这几个库里任意一个图标做成动态图标，并且用同一套标准检查。技能可以免费用，但不能拿它卖钱（MIT 加 Commons Clause）；用它做出来的图标归你，可以商用。
 
 ## 安装与使用
 

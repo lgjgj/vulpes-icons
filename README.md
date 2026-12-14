@@ -22,7 +22,8 @@ below, the gear twists and whips round.
 
 See [ICONS.md](./ICONS.md) for the full list. To make your own, use the
 [motion-icon skill](https://github.com/patton174/vulpes-icons-skill), which lets an AI agent animate any icon from these
-libraries against the same checks.
+libraries against the same checks. The skill is free to use but not to sell (MIT with the Commons Clause); the icons
+you make with it are yours, commercial use included.
 
 ## Install
 
