@@ -1,4 +1,5 @@
 // Builds the website into site/dist/ (static, for GitHub Pages): node scripts/site.mjs
+// One page per language from site/src/index.html and site/src/i18n.mjs: English at /, Chinese at /zh/.
 // The icon tiles and the page's small icons are rendered here, so everything shows before any script runs;
 // site/src/app.js (bundled with esbuild) makes them play and runs the playground, search and details.
 import fs from 'node:fs'
@@ -12,6 +13,7 @@ import { LIBRARIES } from './libraries.mjs'
 import { loadIconsOnly } from './load.mjs'
 import { agentLogo } from './agents.mjs'
 import { GROUPS, PICKS } from '../site/src/groups.mjs'
+import { LANGS, PAGE, GROUP_TITLES, RUNTIME } from '../site/src/i18n.mjs'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 const SRC = path.join(ROOT, 'site/src')
@@ -32,8 +34,8 @@ const AGENT_NAMES = [...new Set([...CREDIT.values()].map((c) => c.agent).filter(
 // one logo per agent named in a credit (a robot for an agent without one), for app.js to copy into credits
 const logoOf = new Map(AGENT_NAMES.map((a) => [a, agentLogo(a) ?? renderIcon(lucide.bot, { size: 24, strokeWidth: 1.5 }).replace('<svg ', '<svg class="agent-logo" ')]))
 /** "avatar login · logo agent", linking to the maker's GitHub profile (app.js builds the same) */
-const byline = ({ github, agent }) =>
-  `<a class="by" href="https://github.com/${github}" target="_blank" rel="noopener" title="Made by ${github}${agent ? ` with ${esc(agent)}` : ''}"><img class="avatar" src="https://github.com/${github}.png?size=64" alt="" width="20" height="20" decoding="async"><span class="login">${github}</span>${agent ? `<span class="agent">${logoOf.get(agent)}<span>${esc(agent)}</span></span>` : ''}</a>`
+const byline = ({ github, agent }, lang) =>
+  `<a class="by" href="https://github.com/${github}" target="_blank" rel="noopener" title="${esc(RUNTIME[lang].madeBy(github, agent))}"><img class="avatar" src="https://github.com/${github}.png?size=64" alt="" width="20" height="20" decoding="async"><span class="login">${github}</span>${agent ? `<span class="agent">${logoOf.get(agent)}<span>${esc(agent)}</span></span>` : ''}</a>`
 
 let uid = 0
 /** an icon rendered for the page, tagged so app.js can attach it */
@@ -52,22 +54,23 @@ const twice = GROUPS.flatMap((g) => g.names).filter((n, i, a) => a.indexOf(n) !=
 if (twice.length) throw new Error('icons in two groups: ' + twice.join(', '))
 const order = new Map(GROUPS.flatMap((g) => g.names).map((n, i) => [n, i]))
 
-const tile = ({ lib, d, exp }) => {
+// a Chinese page also finds an icon by its group's Chinese name
+const tile = ({ lib, d, exp }, extra = '') => {
   const tag = lib === 'lucide' ? '' : ` <span class="lib">${lib}</span>`
   const c = creditOf(lib, d.name)
-  return `        <button class="tile" type="button" data-lib="${lib}" data-name="${d.name}" data-export="${exp}" data-by="${c.github}"${c.agent ? ` data-agent="${esc(c.agent)}"` : ''} data-search="${esc(`${d.name} ${exp.toLowerCase()} ${lib}`)}" aria-label="${esc(d.name)}${lib === 'lucide' ? '' : ' (' + lib + ')'}">${icon(lib, d.name, 28, undefined, STROKE)}<span class="name">${d.name}${tag}</span></button>`
+  return `        <button class="tile" type="button" data-lib="${lib}" data-name="${d.name}" data-export="${exp}" data-by="${c.github}"${c.agent ? ` data-agent="${esc(c.agent)}"` : ''} data-search="${esc(`${d.name} ${exp.toLowerCase()} ${lib}${extra}`)}" aria-label="${esc(d.name)}${lib === 'lucide' ? '' : ' (' + lib + ')'}">${icon(lib, d.name, 28, undefined, STROKE)}<span class="name">${d.name}${tag}</span></button>`
 }
-const groups = GROUPS.map((g) => {
-  const members = all.filter((x) => groupOf.get(x.d.name) === g.id).sort((a, b) => order.get(a.d.name) - order.get(b.d.name) || a.lib.localeCompare(b.lib))
-  g.count = members.length
-  return `      <section class="group" data-group="${g.id}" aria-labelledby="g-${g.id}">
-        <h2 id="g-${g.id}">${g.title} <span class="n">${members.length}</span></h2>
+const members = new Map(GROUPS.map((g) => [g.id, all.filter((x) => groupOf.get(x.d.name) === g.id).sort((a, b) => order.get(a.d.name) - order.get(b.d.name) || a.lib.localeCompare(b.lib))]))
+const titleOf = (g, lang) => GROUP_TITLES[lang]?.[g.id] ?? g.title
+const groupsHtml = (lang) =>
+  GROUPS.map((g) => `      <section class="group" data-group="${g.id}" aria-labelledby="g-${g.id}">
+        <h2 id="g-${g.id}">${titleOf(g, lang)} <span class="n">${members.get(g.id).length}</span></h2>
         <div class="tiles">
-${members.map(tile).join('\n')}
+${members.get(g.id).map((x) => tile(x, lang === 'en' ? '' : ' ' + titleOf(g, lang))).join('\n')}
         </div>
-      </section>`
-}).join('\n')
-const chips = [`<button class="fchip" type="button" data-g="" aria-pressed="true">All <span>${all.length}</span></button>`, ...GROUPS.map((g) => `<button class="fchip" type="button" data-g="${g.id}" aria-pressed="false">${g.title} <span>${g.count}</span></button>`)].join('')
+      </section>`).join('\n')
+const chipsHtml = (lang) =>
+  [`<button class="fchip" type="button" data-g="" aria-pressed="true">${PAGE[lang].all} <span>${all.length}</span></button>`, ...GROUPS.map((g) => `<button class="fchip" type="button" data-g="${g.id}" aria-pressed="false">${titleOf(g, lang)} <span>${members.get(g.id).length}</span></button>`)].join('')
 // the picks are previews of the icons, so they get a light stroke too (1.5 at 20 px ≈ the tiles' 1 at 28 px)
 const picks = PICKS.map((n, i) => `<button class="pick" type="button" data-name="${n}" aria-pressed="${i === 0}" aria-label="${n}">${icon('lucide', n, 20, undefined, 1.5)}</button>`).join('')
 
@@ -82,42 +85,102 @@ const agentLogos = `<template id="agent-logos">${AGENT_NAMES.map((a) => `<span d
 // GitHub mark (Octicons, MIT)
 const GITHUB = '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>'
 
+/**
+ * The logo, small: the rings of the README logo as two rings of dots (inner stronger, outer fainter; app.js turns
+ * them slowly, each against the other) round one icon in gold, which app.js swaps and plays in turn. `id` keeps
+ * each copy's icon apart.
+ */
+const MARK_ICON = 'bell'
+function mark(id, size) {
+  const dots = (n, r, rad, cls) =>
+    `<g class="${cls}">${Array.from({ length: n }, (_, k) => {
+      const a = (k / n) * 2 * Math.PI - Math.PI / 2
+      return `<circle cx="${+(16 + r * Math.cos(a)).toFixed(2)}" cy="${+(16 + r * Math.sin(a)).toFixed(2)}" r="${rad}"/>`
+    }).join('')}</g>`
+  const core = icon('lucide', MARK_ICON, 15, 'core', 2).replace('<svg ', `<svg x="8.5" y="8.5" data-mark="${id}" `)
+  return `<svg class="mark" width="${size}" height="${size}" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">${dots(16, 14.6, 0.62, 'mark-r1')}${dots(10, 11.1, 0.95, 'mark-r0')}${core}</svg>`
+}
+/** the favicon: the same mark standing still, in ink and gold for a light tab bar or a dark one */
+function favicon() {
+  const ring = (n, r, rad, op) =>
+    Array.from({ length: n }, (_, k) => {
+      const a = (k / n) * 2 * Math.PI - Math.PI / 2
+      return `<circle cx="${+(16 + r * Math.cos(a)).toFixed(2)}" cy="${+(16 + r * Math.sin(a)).toFixed(2)}" r="${rad}" opacity="${op}"/>`
+    }).join('')
+  const bell = renderIcon(lucide[MARK_ICON], { size: 17, strokeWidth: 2.1 }).replace('<svg ', '<svg x="7.5" y="7.5" class="g" ')
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><style>.d{fill:#3f3f46}.g{color:#a8741a}@media (prefers-color-scheme:dark){.d{fill:#d4d4d8}.g{color:#ecc062}}</style><g class="d">${ring(10, 13.2, 1.25, 1)}</g>${bell}</svg>\n`
+}
+
+// the skill's terminal: the bell it makes rings in gold once the check has passed (app.js)
+const bell = renderIcon(tabler.bell, { size: 64, strokeWidth: 1.25, uid: 'tbell' }).replace('<svg ', '<svg data-vi="tabler:bell" class="t-bell" ')
+
+fs.rmSync(OUT, { recursive: true, force: true })
 fs.mkdirSync(path.join(OUT, 'fonts'), { recursive: true })
+fs.mkdirSync(path.join(OUT, 'img'), { recursive: true })
 const js = await build({ entryPoints: [path.join(SRC, 'app.js')], bundle: true, format: 'esm', minify: true, target: 'es2020', write: false, legalComments: 'none' })
 fs.writeFileSync(path.join(OUT, 'app.js'), js.outputFiles[0].contents)
 const css = fs.readFileSync(path.join(SRC, 'site.css'), 'utf8')
 fs.writeFileSync(path.join(OUT, 'site.css'), css)
 const hash = crypto.createHash('sha1').update(js.outputFiles[0].contents).update(css).digest('hex').slice(0, 8)
+const template = fs.readFileSync(path.join(SRC, 'index.html'), 'utf8')
 
-const html = fs
-  .readFileSync(path.join(SRC, 'index.html'), 'utf8')
-  .replace(/\{\{I:([\w-]+):(\d+)(?::(\w+))?\}\}/g, (_, n, s, role) => icon('lucide', n, +s, role))
-  .replace('{{GROUPS}}', groups)
-  .replace('{{CHIPS}}', chips)
-  .replace('{{PICKS}}', picks)
-  .replace('{{STAGE}}', `<span class="stage-layer">${renderIcon(lucide[PICKS[0]], { size: STAGE_SIZE, strokeWidth: STROKE, optical: true, uid: 'stage0' })}</span>`)
-  .replaceAll('{{STAGE_NAME}}', PICKS[0])
-  .replace('{{STAGE_BY}}', byline(creditOf('lucide', PICKS[0])))
-  .replace('{{MAKERS}}', makers)
-  .replace('{{AGENT_LOGOS}}', agentLogos)
-  .replace('{{STAGE_EXP}}', LIBRARIES.lucide.exportName(PICKS[0]))
-  .replace('{{STAGE_PROPS}}', ` size={${STAGE_SIZE}} strokeWidth={${STROKE}}`)
-  .replace('{{NPICKS}}', String(PICKS.length))
-  .replace('{{GITHUB}}', GITHUB)
-  .replaceAll('{{COUNT}}', String(all.length))
-  .replaceAll('{{REPO}}', REPO)
-  .replaceAll('{{SKILL}}', SKILL)
-  .replaceAll('{{URL}}', URL)
-  .replaceAll('{{HASH}}', hash)
-if (/\{\{/.test(html)) throw new Error('unfilled placeholder: ' + html.match(/\{\{[^}]*\}\}/)[0])
-fs.writeFileSync(path.join(OUT, 'index.html'), html)
+// a reader whose browser asks for Chinese and who has not picked a language here goes to /zh/ (the English page only)
+const REDIRECT = `<script>try{if(!localStorage.getItem('lang')&&/^zh\\b/i.test((navigator.languages&&navigator.languages[0])||navigator.language||''))location.replace('zh/'+location.search+location.hash)}catch(e){}</script>`
 
-// favicon: the logo's still picture in the accent colour
-fs.writeFileSync(path.join(OUT, 'favicon.svg'), renderIcon(lucide.sparkles, { size: 32, color: '#ee4822' }))
+for (const lang of LANGS) {
+  const T = PAGE[lang]
+  const en = lang === 'en'
+  const root = en ? '' : '../'
+  const fill = (v) => v.replaceAll('{{COUNT}}', String(all.length)).replaceAll('{{REPO}}', REPO).replaceAll('{{SKILL}}', SKILL)
+  const termRows = T.termRows.map(([k, v], i) => `          <p class="t-row" style="--i:${i}"><span class="t-k">${k}</span><span>${v}</span></p>`).join('\n')
+  const html = template
+    .replace(/\{\{T:(\w+)\}\}/g, (_, k) => {
+      if (typeof T[k] !== 'string') throw new Error(`site/src/i18n.mjs: no text "${k}" for ${lang}`)
+      return fill(T[k])
+    })
+    .replace(/\{\{I:([\w-]+):(\d+)(?::(\w+))?\}\}/g, (_, n, sz, role) => icon('lucide', n, +sz, role))
+    .replace(/\{\{MARK:(\w+)\}\}/g, (_, id) => mark(id, id === 'hdr' ? 28 : id === 'ftr' ? 32 : 18))
+    .replace('{{GROUPS}}', groupsHtml(lang))
+    .replace('{{CHIPS}}', chipsHtml(lang))
+    .replace('{{PICKS}}', picks)
+    .replace('{{STAGE}}', `<span class="stage-layer">${renderIcon(lucide[PICKS[0]], { size: STAGE_SIZE, strokeWidth: STROKE, optical: true, uid: 'stage0' })}</span>`)
+    .replaceAll('{{STAGE_NAME}}', PICKS[0])
+    .replace('{{STAGE_BY}}', byline(creditOf('lucide', PICKS[0]), lang))
+    .replace('{{MAKERS}}', makers)
+    .replace('{{AGENT_LOGOS}}', agentLogos)
+    .replace('{{STAGE_EXP}}', LIBRARIES.lucide.exportName(PICKS[0]))
+    .replace('{{STAGE_PROPS}}', ` size={${STAGE_SIZE}} strokeWidth={${STROKE}}`)
+    .replace('{{NPICKS}}', String(PICKS.length))
+    .replace('{{GITHUB}}', GITHUB)
+    .replace('{{TERM_ROWS}}', termRows)
+    .replace('{{BELL}}', bell)
+    .replace('{{LANG_REDIRECT}}', en ? REDIRECT : '')
+    .replaceAll('{{LANG_HREF}}', en ? 'zh/' : '../')
+    .replaceAll('{{LANG_OTHER}}', en ? 'zh-CN' : 'en')
+    .replaceAll('{{README}}', en ? '#readme' : '/blob/main/README.zh-CN.md')
+    .replaceAll('{{SKILL_README}}', en ? '#readme' : '/blob/main/README.zh-CN.md')
+    .replaceAll('{{PAGE_URL}}', en ? URL : URL + 'zh/')
+    .replaceAll('{{OG_LOCALE}}', en ? 'en_US' : 'zh_CN')
+    .replaceAll('{{LANG}}', lang)
+    .replaceAll('{{ROOT}}', root)
+    .replaceAll('{{COUNT}}', String(all.length))
+    .replaceAll('{{REPO}}', REPO)
+    .replaceAll('{{SKILL}}', SKILL)
+    .replaceAll('{{URL}}', URL)
+    .replaceAll('{{HASH}}', hash)
+  if (/\{\{/.test(html)) throw new Error('unfilled placeholder: ' + html.match(/\{\{[^}]*\}\}/)[0])
+  fs.mkdirSync(path.join(OUT, root ? lang : ''), { recursive: true })
+  fs.writeFileSync(path.join(OUT, en ? '' : lang, 'index.html'), html)
+  // the Vulpes banner (the README's) and the picture a shared link shows
+  for (const theme of ['light', 'dark']) fs.copyFileSync(path.join(ROOT, `docs/images/vulpes-app-${lang}-${theme}.webp`), path.join(OUT, `img/vulpes-app-${lang}-${theme}.webp`))
+  fs.copyFileSync(path.join(SRC, `og/og-${lang}.png`), path.join(OUT, `og-${lang}.png`))
+}
+
+fs.writeFileSync(path.join(OUT, 'favicon.svg'), favicon())
 // Geist (OFL-1.1) and its licence
 const G = path.join(ROOT, 'node_modules/geist/dist/fonts')
 for (const [dir, f] of [['geist-sans', 'Geist-Regular.woff2'], ['geist-sans', 'Geist-Medium.woff2'], ['geist-mono', 'GeistMono-Regular.woff2']]) fs.copyFileSync(path.join(G, dir, f), path.join(OUT, 'fonts', f))
 fs.copyFileSync(path.join(ROOT, 'node_modules/geist/LICENSE.txt'), path.join(OUT, 'fonts/LICENSE.txt'))
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '')
 const kb = (f) => (fs.statSync(path.join(OUT, f)).size / 1024).toFixed(0) + ' KB'
-console.log(`site/dist: ${all.length} icons in ${GROUPS.length} groups · index.html ${kb('index.html')} · app.js ${kb('app.js')} · site.css ${kb('site.css')}`)
+console.log(`site/dist: ${all.length} icons in ${GROUPS.length} groups · ${LANGS.map((l) => (l === 'en' ? 'index.html ' : `${l}/index.html `) + kb(l === 'en' ? 'index.html' : `${l}/index.html`)).join(' · ')} · app.js ${kb('app.js')} · site.css ${kb('site.css')}`)

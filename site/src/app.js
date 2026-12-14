@@ -1,8 +1,9 @@
 // vulpes-icons site: the tiles and every small icon are server-rendered by scripts/site.mjs; this script brings them
 // to life (attachIcon) and runs the playground and its tour, the install box, search and groups, and the details dock.
-import { attachIcon, playIcon, renderIcon } from '../../packages/core/dist/index.js'
+import { attachIcon, playIcon, renderIcon, spanOf, FRAME_MS } from '../../packages/core/dist/index.js'
 import { icons as lucide } from '../../packages/core/dist/icons/lucide.js'
 import { icons as tabler } from '../../packages/core/dist/icons/tabler.js'
+import { RUNTIME } from './i18n.mjs'
 
 const LIBS = { lucide, tabler }
 const LIB_TITLE = { lucide: 'Lucide (ISC)', tabler: 'Tabler Icons (MIT)' }
@@ -12,9 +13,11 @@ const def = (lib, name) => LIBS[lib]?.[name]
 const pascal = (n) => n.replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase())
 const exportName = (lib, name) => (lib === 'tabler' ? 'Icon' : '') + pascal(name)
 const REPO = document.body.dataset.repo
+const LANG = document.documentElement.lang.startsWith('zh') ? 'zh' : 'en'
+const R = RUNTIME[LANG]
 
 // —— every server-rendered icon plays: tiles, buttons, the logo ——
-for (const svg of $$('svg[data-vi]')) {
+for (const svg of $$('svg[data-vi]:not([data-mark])')) {
   const [lib, name] = svg.dataset.vi.split(':')
   const d = def(lib, name)
   if (d) attachIcon(svg, d)
@@ -24,6 +27,14 @@ for (const svg of $$('svg[data-vi]')) {
 const STROKE = 1
 const STAGE_SIZE = 128
 const MOTION = !matchMedia('(prefers-reduced-motion: reduce)').matches
+
+/** an icon turns gold while it acts out its click: `box` gets .lit for as long as the story runs */
+function lit(box, d) {
+  if (!MOTION || !box || !d) return
+  box.classList.add('lit')
+  clearTimeout(box._lit)
+  box._lit = setTimeout(() => box.classList.remove('lit'), spanOf(d.click) * FRAME_MS + 120)
+}
 const state = { stage: { lib: 'lucide', name: $('.pick').dataset.name }, sel: null, fw: 'react' }
 
 /**
@@ -137,7 +148,7 @@ function byline(lib, name) {
   if (!by) return ''
   const agent = t.dataset.agent
   const logo = agent ? ($('#agent-logos').content.querySelector(`[data-agent="${CSS.escape(agent)}"]`)?.innerHTML ?? '') : ''
-  return `<a class="by" href="https://github.com/${esc(by)}" target="_blank" rel="noopener" title="Made by ${esc(by)}${agent ? ` with ${esc(agent)}` : ''}"><img class="avatar" src="https://github.com/${esc(by)}.png?size=64" alt="" width="20" height="20" decoding="async"><span class="login">${esc(by)}</span>${agent ? `<span class="agent">${logo}<span>${esc(agent)}</span></span>` : ''}</a>`
+  return `<a class="by" href="https://github.com/${esc(by)}" target="_blank" rel="noopener" title="${esc(R.madeBy(by, agent))}"><img class="avatar" src="https://github.com/${esc(by)}.png?size=64" alt="" width="20" height="20" decoding="async"><span class="login">${esc(by)}</span>${agent ? `<span class="agent">${logo}<span>${esc(agent)}</span></span>` : ''}</a>`
 }
 function setByline(box, lib, name, animate) {
   const html = byline(lib, name)
@@ -167,7 +178,7 @@ function renderStage(play) {
     a.onfinish = () => o.remove()
   }
   if (fade) layer.animate([{ opacity: 0, filter: 'blur(6px)', transform: 'scale(1.06)' }, { opacity: 1, filter: 'blur(0px)', transform: 'none' }], { duration: 440, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' })
-  if (play) setTimeout(() => playIcon(svg, 'click'), fade ? 120 : 0)
+  if (play) setTimeout(() => playIcon(svg, 'click') && lit(stIcon, d), fade ? 120 : 0)
   roll($('#st-name'), lib === 'lucide' ? name : `${name} · ${lib}`, fade)
   setByline($('#st-by'), lib, name, fade)
   roll($('#st-exp'), exportName(lib, name), fade, true)
@@ -182,7 +193,8 @@ for (const p of picks) {
     renderStage(true)
   })
 }
-$('#st-copy').addEventListener('click', (e) => copy(snippet(state.stage), e.currentTarget, 'Copied the component'))
+$('#st-copy').addEventListener('click', (e) => copy(snippet(state.stage), e.currentTarget, R.copiedComponent))
+stIcon.addEventListener('click', () => lit(stIcon, def(state.stage.lib, state.stage.name)))
 renderStage(false)
 new ResizeObserver(() => movePill(true)).observe(picksBox)
 
@@ -215,7 +227,7 @@ stage.addEventListener('focusout', () => ((hold.focus = false), tourHold()))
 new IntersectionObserver(([e]) => ((hold.away = !e.isIntersecting), tourHold()), { threshold: 0.5 }).observe(stage)
 if (MOTION) {
   picksBox.dataset.tour = 'on'
-  setTimeout(() => hold.hover || playIcon($('svg', stIcon), 'click'), 700)
+  setTimeout(() => hold.hover || (playIcon($('svg', stIcon), 'click') && lit(stIcon, def(state.stage.lib, state.stage.name))), 700)
 }
 
 // —— details dock ——
@@ -241,8 +253,9 @@ function openDock(tile) {
   renderCode()
   dock.hidden = false
   document.body.classList.add('docked')
-  playIcon(svg, 'click')
+  if (playIcon(svg, 'click')) lit($('#d-icon'), d)
 }
+$('#d-icon').addEventListener('click', () => state.sel && lit($('#d-icon'), def(state.sel.lib, state.sel.name)))
 function closeDock() {
   dock.hidden = true
   document.body.classList.remove('docked')
@@ -251,7 +264,9 @@ function closeDock() {
 }
 $('#groups').addEventListener('click', (e) => {
   const tile = e.target.closest('.tile')
-  if (tile) openDock(tile)
+  if (!tile) return
+  lit(tile, def(tile.dataset.lib, tile.dataset.name))
+  openDock(tile)
 })
 $('#d-close').addEventListener('click', closeDock)
 for (const t of $$('.tabs.sm .tab')) {
@@ -261,8 +276,8 @@ for (const t of $$('.tabs.sm .tab')) {
     renderCode()
   })
 }
-$('#d-copy').addEventListener('click', (e) => copy($('#d-code').textContent, e.currentTarget, `Copied ${e.currentTarget.closest('.dock').querySelector('.tabs.sm [aria-selected="true"]').textContent} code`))
-$('#d-svg').addEventListener('click', (e) => copy(code('svg', state.sel), e.currentTarget, `Copied ${state.sel.name}.svg`))
+$('#d-copy').addEventListener('click', (e) => copy($('#d-code').textContent, e.currentTarget, R.copiedCode(e.currentTarget.closest('.dock').querySelector('.tabs.sm [aria-selected="true"]').textContent)))
+$('#d-svg').addEventListener('click', (e) => copy(code('svg', state.sel), e.currentTarget, R.copiedSvg(state.sel.name)))
 $('#d-try').addEventListener('click', () => {
   stopTour()
   state.stage = { ...state.sel }
@@ -295,6 +310,7 @@ for (const c of $$('.fchip')) {
   c.addEventListener('click', () => {
     only = c.dataset.g
     for (const x of $$('.fchip')) x.setAttribute('aria-pressed', String(x === c))
+    c.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: MOTION ? 'smooth' : 'auto' })
     filter()
     const icons = $('#icons')
     if (scrollY > icons.offsetTop) icons.scrollIntoView()
@@ -335,7 +351,7 @@ try {
   const saved = localStorage.getItem('pm')
   if (saved in CMD) setPm(saved, false)
 } catch {}
-$('#copy-cmd').addEventListener('click', (e) => copy(`${CMD[install.pm]} ${PKGS[install.pkg]}`, e.currentTarget, 'Copied install command'))
+$('#copy-cmd').addEventListener('click', (e) => copy(`${CMD[install.pm]} ${PKGS[install.pkg]}`, e.currentTarget, R.copiedInstall))
 // it holds still while you point at it or tab into it, so what you copy is what you read
 const installBox = $('.install')
 installBox.addEventListener('pointerenter', () => (install.hover = true))
@@ -364,7 +380,114 @@ fetch(`https://api.github.com/repos/${REPO.split('github.com/')[1]}`)
   .then((j) => {
     if (j && typeof j.stargazers_count === 'number') {
       $('#stars').textContent = j.stargazers_count.toLocaleString('en-US')
-      $('#stars').closest('a').setAttribute('aria-label', `Star on GitHub (${j.stargazers_count} stars)`)
+      $('#stars').closest('a').setAttribute('aria-label', R.stars(j.stargazers_count))
     }
   })
   .catch(() => {})
+
+// —— the groups' edges: whichever side has more chips behind it fades out ——
+const chips = $('#chips')
+const chipsWrap = $('#chips-wrap')
+function chipEdges() {
+  const more = chips.scrollWidth - chips.clientWidth
+  chipsWrap.style.setProperty('--l', chips.scrollLeft > 2 ? '40px' : '0px')
+  chipsWrap.style.setProperty('--r', more - chips.scrollLeft > 2 ? '40px' : '0px')
+}
+chips.addEventListener('scroll', chipEdges, { passive: true })
+new ResizeObserver(chipEdges).observe(chips)
+
+// —— the mark: its icon in the middle swaps to the next and acts out its click, one every few seconds ——
+// It holds while off screen, while the tab is hidden, and under the pointer (so a hover plays the one you see).
+const MARK_ICONS = ['bell', 'heart', 'settings', 'send', 'star', 'rocket', 'sun', 'trash-2', 'download', 'refresh-cw', 'mail', 'thumbs-up']
+const MARK_EVERY = 3600
+for (const core of $$('svg[data-mark]')) {
+  const box = core.closest('.mark')
+  const host = core.closest('a') ?? box
+  const m = { i: 0, svg: core, off: attachIcon(core, lucide[MARK_ICONS[0]], { press: false }), seen: false, hover: false, n: 0 }
+  host.addEventListener('pointerenter', () => (m.hover = true))
+  host.addEventListener('pointerleave', () => (m.hover = false))
+  new IntersectionObserver(([e]) => (m.seen = e.isIntersecting)).observe(box)
+  if (!MOTION) continue
+  setInterval(() => {
+    if (!m.seen || m.hover || document.hidden) return
+    m.i = (m.i + 1) % MARK_ICONS.length
+    const d = lucide[MARK_ICONS[m.i]]
+    const tmp = document.createElementNS('http://www.w3.org/2000/svg', 'g')
+    tmp.innerHTML = renderIcon(d, { size: 15, strokeWidth: 2, uid: `mk${core.dataset.mark}${++m.n}` })
+    const next = tmp.firstElementChild
+    for (const a of ['x', 'y', 'data-mark']) next.setAttribute(a, m.svg.getAttribute(a))
+    m.off?.()
+    m.svg.replaceWith(next)
+    m.svg = next
+    m.off = attachIcon(next, d, { press: false })
+    next.style.transformBox = 'fill-box'
+    next.style.transformOrigin = 'center'
+    next.animate([{ opacity: 0, scale: '0.55', filter: 'blur(1.5px)' }, { opacity: 1, scale: '1', filter: 'blur(0px)' }], { duration: 420, easing: 'cubic-bezier(0.34, 1.4, 0.64, 1)' })
+    setTimeout(() => playIcon(next, 'click'), 260)
+  }, MARK_EVERY)
+}
+
+// —— the skill's terminal: once it comes into view the ask is typed, the report comes in line by line, and the
+// bell it made rings in gold; after that the bell rings again every few seconds while it is on screen ——
+const term = $('#term')
+const tBell = $('.t-bell', term)
+const tBellBox = $('.term-bell', term)
+function ring() {
+  if (playIcon(tBell, 'click')) lit(tBellBox, tabler.bell)
+}
+if (MOTION) {
+  document.documentElement.classList.add('js-term')
+  const type = $('.t-type', term)
+  const text = type.dataset.text
+  type.textContent = ''
+  let started = false
+  let visible = false
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting
+    if (!visible || started) return
+    started = true
+    term.classList.add('typing')
+    const chars = [...text]
+    let k = 0
+    const tick = setInterval(() => {
+      type.textContent = chars.slice(0, ++k).join('')
+      if (k < chars.length) return
+      clearInterval(tick)
+      setTimeout(() => {
+        term.classList.remove('typing')
+        term.classList.add('done')
+        setTimeout(ring, 4 * 420 + 300)
+        setInterval(() => visible && !document.hidden && ring(), 5200)
+      }, 380)
+    }, LANG === 'zh' ? 70 : 34)
+  }, { threshold: 0.45 }).observe(term)
+}
+tBellBox.addEventListener('click', ring)
+
+// —— language: remember the choice, so the English page stops sending a Chinese browser to /zh/ ——
+// The 文A icon acts out the switch (the two scripts trade corners); the page follows once both have landed, so the
+// reader sees the swap instead of a cut. 文 reaches the A's corner at frame 22 of the click, the A 3 frames later.
+const SWAP_MS = 25 * FRAME_MS
+for (const a of $$('a[data-lang]')) {
+  const prefetch = () => {
+    if (a.hasAttribute('data-fetched')) return
+    a.setAttribute('data-fetched', '')
+    document.head.append(Object.assign(document.createElement('link'), { rel: 'prefetch', href: a.getAttribute('href') }))
+  }
+  a.addEventListener('pointerenter', prefetch)
+  a.addEventListener('focus', prefetch)
+  a.addEventListener('click', (e) => {
+    try {
+      localStorage.setItem('lang', a.dataset.lang.startsWith('zh') ? 'zh' : 'en')
+    } catch {}
+    const href = a.getAttribute('href').split('#')[0] + location.hash
+    // a new tab or window (or no motion) needs no wait
+    if (!MOTION || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return void (a.href = href)
+    e.preventDefault()
+    if (a.hasAttribute('data-going')) return
+    a.setAttribute('data-going', '')
+    setTimeout(() => location.assign(href), SWAP_MS)
+  })
+}
+// coming back with the Back button restores this page from memory: let the link work again
+addEventListener('pageshow', () => $$('a[data-lang]').forEach((a) => a.removeAttribute('data-going')))

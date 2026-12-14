@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- The picture a shared link shows (og:image), 1200 × 630. Serve the repository root, open
+     site/src/og/card.html?lang=en (or zh), wait about 6 s so the logo has swept in and one icon is in the spotlight,
+     and save a 1200 × 630 screenshot as site/src/og/og-en.png (og-zh.png). -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: 'Geist'; src: url('../../../node_modules/geist/dist/fonts/geist-sans/Geist-Regular.woff2'); font-weight: 400; }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #0b0b0c; }
+  body {
+    position: relative;
+    font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+    color: #fafafa;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* a faint gold light behind the logo */
+  .glow { position: absolute; left: 60px; top: 25px; width: 580px; height: 580px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(236 192 98 / 0.1), rgb(236 192 98 / 0.03) 60%, transparent); }
+  .logo { position: absolute; left: 90px; top: 55px; width: 520px; height: 520px; }
+  .text { position: absolute; left: 650px; top: 0; bottom: 0; width: 490px; display: flex; flex-direction: column; justify-content: center; }
+  h1 { margin: 0; font-weight: 400; font-size: 54px; line-height: 1.08; letter-spacing: -0.03em; }
+  :lang(zh) h1 { letter-spacing: 0; line-height: 1.24; font-size: 50px; }
+  em { font-style: normal; background: linear-gradient(100deg, #fbeab0, #e8bf5e 45%, #c9973a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  p { margin: 26px 0 0; font-size: 21px; line-height: 1.5; color: #a1a1aa; }
+  .row { margin-top: 34px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .pill { padding: 5px 14px; border-radius: 999px; font-size: 16px; color: #e2b95a; box-shadow: inset 0 0 0 1px rgb(226 185 90 / 0.45); }
+  .url { position: absolute; right: 56px; bottom: 40px; font-size: 16px; color: #71717a; letter-spacing: 0.02em; }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<img class="logo" src="../../../docs/images/logo-dark.svg" alt="">
+<div class="text">
+  <h1 id="h"></h1>
+  <p id="p"></p>
+  <div class="row" id="row"></div>
+</div>
+<div class="url">patton174.github.io/vulpes-icons</div>
+<script>
+  const zh = new URLSearchParams(location.search).get('lang') === 'zh'
+  document.documentElement.lang = zh ? 'zh-CN' : 'en'
+  document.getElementById('h').innerHTML = zh ? '会把按钮用途<br><em>演出来</em>的线条图标' : 'Line icons that<br><em>act out</em> what they do'
+  document.getElementById('p').innerHTML = zh
+    ? '118 个动态图标，静止时和原图一模一样；<br>悬停播预告，点击演故事。'
+    : '118 animated icons, at rest exactly Lucide and Tabler.<br>Hover for a preview, click for the story.'
+  document.getElementById('row').innerHTML = (zh ? ['React', 'Vue', '网页组件', 'MIT'] : ['React', 'Vue', 'Web', 'MIT']).map((t) => `<span class="pill">${t}</span>`).join('')
+</script>
+</body>
+</html>

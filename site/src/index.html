@@ -1,35 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{T:htmlLang}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>vulpes-icons — animated line icons for React, Vue and the web</title>
-<meta name="description" content="An open-source (MIT) collection of {{COUNT}} animated line icons. At rest each one is exactly the Lucide or Tabler icon you know; hover plays a preview, click acts out what the button does.">
-<link rel="canonical" href="{{URL}}">
-<meta property="og:title" content="vulpes-icons — animated line icons">
-<meta property="og:description" content="{{COUNT}} animated line icons for React, Vue and the web. Drop-in names from Lucide and Tabler.">
-<meta property="og:url" content="{{URL}}">
+<title>{{T:title}}</title>
+<meta name="description" content="{{T:description}}">
+<link rel="canonical" href="{{PAGE_URL}}">
+<link rel="alternate" hreflang="en" href="{{URL}}">
+<link rel="alternate" hreflang="zh-CN" href="{{URL}}zh/">
+<link rel="alternate" hreflang="x-default" href="{{URL}}">
+<meta property="og:title" content="{{T:ogTitle}}">
+<meta property="og:description" content="{{T:ogDescription}}">
+<meta property="og:url" content="{{PAGE_URL}}">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="{{OG_LOCALE}}">
+<meta property="og:image" content="{{URL}}og-{{LANG}}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{T:ogAlt}}">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f2f2f2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/GeistMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v={{HASH}}">
+<link rel="icon" href="{{ROOT}}favicon.svg" type="image/svg+xml">
+<link rel="preload" href="{{ROOT}}fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ROOT}}fonts/GeistMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ROOT}}site.css?v={{HASH}}">
 <script>try{var t=localStorage.getItem('theme');if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')}catch(e){}</script>
+{{LANG_REDIRECT}}
 </head>
 <body data-repo="{{REPO}}">
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="./" aria-label="vulpes-icons home">vulpes-icons</a>
-    <nav class="nav" aria-label="Main">
-      <a href="#icons">Icons</a>
-      <a href="{{REPO}}#readme">Docs</a>
-      <a href="{{SKILL}}">Skill</a>
+    <a class="brand" href="./" aria-label="{{T:home}}">{{MARK:hdr}}<span>vulpes-icons</span></a>
+    <nav class="nav" aria-label="{{T:navLabel}}">
+      <a href="#icons">{{T:navIcons}}</a>
+      <a href="{{REPO}}{{README}}">{{T:navDocs}}</a>
+      <a href="{{SKILL}}{{SKILL_README}}">{{T:navSkill}}</a>
     </nav>
     <div class="actions">
-      <button class="square theme" type="button" aria-label="Toggle dark mode">{{I:moon:18:moon}}{{I:sun:18:sun}}</button>
-      <a class="square wide" href="{{REPO}}" aria-label="Star on GitHub">{{GITHUB}}<span id="stars">Star</span>{{I:star:13:star}}</a>
+      <a class="square lang" href="{{LANG_HREF}}" hreflang="{{LANG_OTHER}}" lang="{{LANG_OTHER}}" aria-label="{{T:langOtherLabel}}" title="{{T:langOtherLabel}}" data-lang="{{LANG_OTHER}}">{{I:languages:18}}</a>
+      <button class="square theme" type="button" aria-label="{{T:theme}}">{{I:moon:18:moon}}{{I:sun:18:sun}}</button>
+      <a class="square wide" href="{{REPO}}" aria-label="{{T:star}}">{{GITHUB}}<span id="stars">Star</span>{{I:star:13:star}}</a>
     </div>
   </div>
 </header>
@@ -37,92 +48,109 @@
 <main>
   <section class="wrap hero">
     <div class="intro">
-      <p class="meta"><span>{{COUNT}} icons</span><span>MIT</span><span>React · Vue · Web</span></p>
-      <h1>Line icons that <em>act out</em> what they do</h1>
-      <p class="desc">At rest each one is exactly the <a href="https://lucide.dev">Lucide</a> or <a href="https://tabler.io/icons">Tabler</a> icon you know. Hover plays a short preview; click acts out what the button does — the wand flicks out sparks, the bell rings, the gear whips round.</p>
+      <p class="meta"><span>{{T:metaCount}}</span><span>MIT</span><span>{{T:metaFrameworks}}</span></p>
+      <h1>{{T:h1}}</h1>
+      <p class="desc">{{T:desc}}</p>
       <div class="install">
-        <div class="tabs" role="tablist" aria-label="Package manager">
+        <div class="tabs" role="tablist" aria-label="{{T:pm}}">
           <button class="tab" role="tab" aria-selected="true" data-pm="pnpm">pnpm</button><button class="tab" role="tab" aria-selected="false" data-pm="npm">npm</button><button class="tab" role="tab" aria-selected="false" data-pm="yarn">yarn</button><button class="tab" role="tab" aria-selected="false" data-pm="bun">bun</button>
         </div>
-        <div class="code"><span class="prompt">$</span><span class="lines" id="cmd"><span class="roll w" id="cmd-pm"><span>pnpm add</span></span> <span class="roll" id="cmd-pkg"><span>vulpes-icons-react</span></span></span><button class="iconbtn copyable" type="button" id="copy-cmd" aria-label="Copy install command">{{I:copy:18:base}}{{I:check:18:ok}}</button></div>
+        <div class="code"><span class="prompt">$</span><span class="lines" id="cmd"><span class="roll w" id="cmd-pm"><span>pnpm add</span></span> <span class="roll" id="cmd-pkg"><span>vulpes-icons-react</span></span></span><button class="iconbtn copyable" type="button" id="copy-cmd" aria-label="{{T:copyCmd}}">{{I:copy:18:base}}{{I:check:18:ok}}</button></div>
       </div>
-      <div class="cta"><a class="btn primary" href="#icons">Browse {{COUNT}} icons</a><a class="btn" href="{{REPO}}#readme">Read the docs</a></div>
+      <div class="cta"><a class="btn primary" href="#icons">{{T:browse}}</a><a class="btn" href="{{REPO}}{{README}}">{{T:readDocs}}</a></div>
     </div>
 
     <div class="stage" id="stage">
       <div class="stage-head"><span class="roll" id="st-name"><span>{{STAGE_NAME}}</span></span><span class="st-by" id="st-by">{{STAGE_BY}}</span></div>
-      <button class="stage-icon" id="st-icon" type="button" aria-label="Play the icon">{{STAGE}}<span class="stage-hint" aria-hidden="true">hover for the preview · click for the story</span></button>
-      <div class="picks" role="group" aria-label="Try another icon" style="--n:{{NPICKS}}"><span class="pill" aria-hidden="true"><span class="tour-bar"></span></span>{{PICKS}}</div>
-      <div class="snippet"><code id="st-code">&lt;<span class="roll w" id="st-exp"><span>{{STAGE_EXP}}</span></span><span id="st-props">{{STAGE_PROPS}}</span> /&gt;</code><button class="iconbtn copyable" type="button" id="st-copy" aria-label="Copy code">{{I:copy:16:base}}{{I:check:16:ok}}</button></div>
+      <button class="stage-icon" id="st-icon" type="button" aria-label="{{T:play}}">{{STAGE}}<span class="stage-hint" aria-hidden="true">{{T:stageHint}}</span></button>
+      <div class="picks" role="group" aria-label="{{T:tryAnother}}" style="--n:{{NPICKS}}"><span class="pill" aria-hidden="true"><span class="tour-bar"></span></span>{{PICKS}}</div>
+      <div class="snippet"><code id="st-code">&lt;<span class="roll w" id="st-exp"><span>{{STAGE_EXP}}</span></span><span id="st-props">{{STAGE_PROPS}}</span> /&gt;</code><button class="iconbtn copyable" type="button" id="st-copy" aria-label="{{T:copyCode}}">{{I:copy:16:base}}{{I:check:16:ok}}</button></div>
     </div>
   </section>
 
-  <section class="icons" id="icons" aria-label="All icons">
+  <section class="icons" id="icons" aria-label="{{T:allIcons}}">
     <div class="bar">
       <div class="wrap bar-in">
-        <label class="search">{{I:search-sparkles:18}}<input id="q" type="search" placeholder="Search {{COUNT}} icons" autocomplete="off" spellcheck="false" aria-label="Search icons"><kbd id="kbd">⌘K</kbd></label>
-        <div class="chips" id="chips" role="toolbar" aria-label="Groups">{{CHIPS}}</div>
+        <label class="search">{{I:search-sparkles:18}}<input id="q" type="search" placeholder="{{T:searchPlaceholder}}" autocomplete="off" spellcheck="false" aria-label="{{T:searchLabel}}"><kbd id="kbd">⌘K</kbd></label>
+        <div class="chips-wrap" id="chips-wrap"><div class="chips" id="chips" role="toolbar" aria-label="{{T:groups}}">{{CHIPS}}</div></div>
       </div>
     </div>
     <div class="wrap" id="groups">
 {{GROUPS}}
-      <p class="empty" id="empty">No icon matches. <a href="{{REPO}}/issues/new?title=Icon%20request">Ask for one</a>, or make it yourself with the <a href="{{SKILL}}">motion-icon skill</a>.</p>
+      <p class="empty" id="empty">{{T:empty}}</p>
     </div>
   </section>
 
   <section class="wrap skill" aria-labelledby="skill-h">
     <div class="skill-text">
-      <span class="skill-mark">{{I:wand-sparkles:32}}</span>
-      <h2 id="skill-h">Missing an icon? Let your agent make it.</h2>
-      <p>One command installs the <strong>motion-icon</strong> skill into Claude Code, Codex, Cursor and 70-odd other agents. It lets them animate any icon from Lucide, Tabler, Heroicons, Iconoir or Feather — and checks it against the same rules as every icon here.</p>
-      <p class="skill-terms">Free to use, not to sell. The icons you make are yours, commercial use included.</p>
-      <a class="btn primary" href="{{SKILL}}">Get the skill</a>
-      <p class="makers-intro">Every icon is signed by whoever made it and the agent they used. Send yours <a href="{{REPO}}/blob/main/CONTRIBUTING.md">as a pull request</a> and your name goes on it.</p>
+      <h2 id="skill-h">{{T:skillH}}</h2>
+      <p>{{T:skillP}}</p>
+      <p class="skill-terms">{{T:skillTerms}}</p>
+      <a class="btn primary" href="{{SKILL}}{{SKILL_README}}">{{I:wand-sparkles:16}}{{T:getSkill}}</a>
+      <p class="makers-intro">{{T:makersIntro}}</p>
       <div class="makers">{{MAKERS}}</div>
     </div>
-    <div class="skill-code">
-      <pre><code><span class="dim"># Claude Code, Codex, Cursor, Gemini CLI, OpenCode …</span>
-npx vulpes-icons-skill
+    <figure class="term" id="term" aria-label="{{T:termLabel}}">
+      <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="term-in">
+        <div class="term-lines">
+          <p class="t-dim">{{T:termComment}}</p>
+          <p><span class="t-pr">$</span> npx vulpes-icons-skill</p>
+          <p class="t-ask"><span class="t-pr">›</span> <span class="t-type" data-text="{{T:termAsk}}">{{T:termAsk}}</span><span class="t-caret" aria-hidden="true"></span></p>
+{{TERM_ROWS}}
+          <p class="t-row t-files" style="--i:3">→ bell.icon.mjs · bell.json · bell.preview.html</p>
+        </div>
+        <div class="term-bell" aria-hidden="true">{{BELL}}<span class="t-dim">{{T:termCaption}}</span></div>
+      </div>
+    </figure>
+  </section>
 
-<span class="dim"># then ask</span>
-"animate lucide:anchor — it should drop and swing"</code></pre>
+  <section class="wrap born" aria-labelledby="born-h">
+    <div class="born-head">
+      <p class="kicker">{{MARK:born}}<span>{{T:bornKicker}}</span></p>
+      <h2 id="born-h">{{T:bornH}}</h2>
+      <p class="born-p">{{T:bornP}}</p>
     </div>
+    <a class="born-shot" href="https://novel-agent.cn/" aria-label="{{T:bornLink}}">
+      <img class="only-light" src="{{ROOT}}img/vulpes-app-{{LANG}}-light.webp" width="2400" height="1000" alt="{{T:bornAlt}}" loading="lazy" decoding="async">
+      <img class="only-dark" src="{{ROOT}}img/vulpes-app-{{LANG}}-dark.webp" width="2400" height="1000" alt="{{T:bornAlt}}" loading="lazy" decoding="async">
+    </a>
   </section>
 </main>
 
 <footer class="wrap foot">
   <div class="foot-brand">
-    <a class="brand" href="./">vulpes-icons</a>
-    <p id="measured">Measured, not eyeballed: every icon moves for at least 20 frames on hover and 40 on click, never stops dead, takes over smoothly when you click mid-hover, and rests exactly on the original drawing.</p>
+    <a class="brand" href="./">{{MARK:ftr}}<span>vulpes-icons</span></a>
+    <p id="measured">{{T:measured}}</p>
   </div>
-  <div class="foot-col"><h3>Library</h3><a href="{{REPO}}#readme">Docs</a><a href="{{REPO}}/blob/main/ICONS.md">Icon list</a><a href="{{REPO}}/issues">Issues</a></div>
-  <div class="foot-col"><h3>Make your own</h3><a href="{{SKILL}}">motion-icon skill</a><a href="{{SKILL}}/blob/main/skills/motion-icon/reference/format.md">Icon format</a></div>
-  <div class="foot-col"><h3>Credits</h3><a href="https://lucide.dev/license">Lucide (ISC)</a><a href="https://github.com/tabler/tabler-icons/blob/main/LICENSE">Tabler Icons (MIT)</a><a href="https://vercel.com/font">Geist (OFL)</a><a href="https://github.com/pqoqubbw/icons">Style after lucide-animated (MIT)</a><a href="https://github.com/lobehub/lobe-icons">Agent logos: LobeHub Icons (MIT)</a></div>
-  <p class="foot-legal">MIT License · Built by <a href="https://github.com/patton174">patton174</a></p>
+  <div class="foot-col"><h3>{{T:footLibrary}}</h3><a href="{{REPO}}{{README}}">{{T:footDocs}}</a><a href="{{REPO}}/blob/main/ICONS.md">{{T:footList}}</a><a href="{{REPO}}/issues">{{T:footIssues}}</a></div>
+  <div class="foot-col"><h3>{{T:footMake}}</h3><a href="{{SKILL}}{{SKILL_README}}">{{T:footSkill}}</a><a href="{{SKILL}}/blob/main/skills/motion-icon/reference/format.md">{{T:footFormat}}</a><a href="{{REPO}}/blob/main/{{T:contributing}}">{{T:footContribute}}</a></div>
+  <div class="foot-col"><h3>{{T:footCredits}}</h3><a href="https://lucide.dev/license">Lucide (ISC)</a><a href="https://github.com/tabler/tabler-icons/blob/main/LICENSE">Tabler Icons (MIT)</a><a href="https://vercel.com/font">Geist (OFL)</a><a href="https://github.com/pqoqubbw/icons">{{T:footStyle}}</a><a href="https://github.com/lobehub/lobe-icons">{{T:footAgents}}</a></div>
+  <p class="foot-legal">{{T:legal}}</p>
 </footer>
 
-<aside class="dock" id="dock" aria-label="Icon details" hidden>
-  <button class="dock-preview" id="d-icon" type="button" aria-label="Play the icon"></button>
+<aside class="dock" id="dock" aria-label="{{T:details}}" hidden>
+  <button class="dock-preview" id="d-icon" type="button" aria-label="{{T:play}}"></button>
   <div class="dock-info">
     <p class="dock-name" id="d-name"></p>
     <p class="dock-sub" id="d-sub"></p>
     <p class="dock-by" id="d-by"></p>
     <div class="dock-actions">
-      <button class="btn sm copyable" type="button" id="d-svg">{{I:copy:16:base}}{{I:check:16:ok}}<span>Copy SVG</span></button>
-      <button class="btn sm" type="button" id="d-try">{{I:arrow-up:16}}<span>Try it above</span></button>
-      <a class="btn sm" id="d-json" target="_blank" rel="noopener" title="The motion data on GitHub">{{I:external-link:16}}<span>JSON</span></a>
+      <button class="btn sm copyable" type="button" id="d-svg">{{I:copy:16:base}}{{I:check:16:ok}}<span>{{T:copySvg}}</span></button>
+      <button class="btn sm" type="button" id="d-try">{{I:arrow-up:16}}<span>{{T:tryAbove}}</span></button>
+      <a class="btn sm" id="d-json" target="_blank" rel="noopener" title="{{T:jsonTitle}}">{{I:external-link:16}}<span>JSON</span></a>
     </div>
   </div>
   <div class="dock-code">
-    <div class="tabs sm" role="tablist" aria-label="Code for">
-      <button class="tab" role="tab" aria-selected="true" data-fw="react">React</button><button class="tab" role="tab" aria-selected="false" data-fw="vue">Vue</button><button class="tab" role="tab" aria-selected="false" data-fw="web">Web</button><button class="tab" role="tab" aria-selected="false" data-fw="svg">SVG</button>
+    <div class="tabs sm" role="tablist" aria-label="{{T:codeFor}}">
+      <button class="tab" role="tab" aria-selected="true" data-fw="react">React</button><button class="tab" role="tab" aria-selected="false" data-fw="vue">Vue</button><button class="tab" role="tab" aria-selected="false" data-fw="web">{{T:web}}</button><button class="tab" role="tab" aria-selected="false" data-fw="svg">SVG</button>
     </div>
-    <div class="code-box"><pre><code id="d-code"></code></pre><button class="iconbtn copyable" type="button" id="d-copy" aria-label="Copy code">{{I:copy:16:base}}{{I:check:16:ok}}</button></div>
+    <div class="code-box"><pre><code id="d-code"></code></pre><button class="iconbtn copyable" type="button" id="d-copy" aria-label="{{T:copyCode}}">{{I:copy:16:base}}{{I:check:16:ok}}</button></div>
   </div>
-  <button class="iconbtn dock-close" type="button" id="d-close" aria-label="Close details">{{I:x:18}}</button>
+  <button class="iconbtn dock-close" type="button" id="d-close" aria-label="{{T:closeDetails}}">{{I:x:18}}</button>
 </aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 {{AGENT_LOGOS}}
-<script type="module" src="app.js?v={{HASH}}"></script>
+<script type="module" src="{{ROOT}}app.js?v={{HASH}}"></script>
 </body>
 </html>

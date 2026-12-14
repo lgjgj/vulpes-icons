@@ -1,4 +1,5 @@
-/* vulpes-icons site. Colours after lucide-animated (MIT); layout: a playground first, then the icons by group. */
+/* vulpes-icons site. Greys after lucide-animated (MIT), black and gold after the README's logo and badges;
+   layout: a playground first, then the icons by group, the skill, and Vulpes. */
 @font-face {
   font-family: 'Geist';
   src: url('fonts/Geist-Regular.woff2') format('woff2');
@@ -25,7 +26,16 @@
   --icon: #262626;
   --sub: #3f3f47;
   --muted: #8b8b95;
-  --accent: #ee4822;
+  /* gold: the one accent. --gold for lines, rings and large type; --gold-ink for small text on light paper;
+     a primary button is black with gold on a light page and gold with black on a dark one */
+  --gold: #b07a17;
+  --gold-ink: #8a5d0f;
+  --gold-text: linear-gradient(100deg, #c99a3a 0%, #a8741a 45%, #8a5d0f 100%);
+  --accent: var(--gold);
+  --primary-bg: #18181b;
+  --primary-bg-hover: #2a2a2e;
+  --primary-ink: #ecc062;
+  --primary-ring: rgb(236 192 98 / 0.28);
   --settle: cubic-bezier(0.32, 1.18, 0.52, 1);
   --line: rgb(0 0 0 / 0.08);
   --kbd: #e4e4e7;
@@ -55,11 +65,28 @@
   --dots: rgb(255 255 255 / 0.1);
   --code-bg: #000;
   --shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 12px 40px -8px rgb(0 0 0 / 0.7);
+  --gold: #ecc062;
+  --gold-ink: #e2b95a;
+  --gold-text: linear-gradient(100deg, #fbeab0 0%, #e8bf5e 45%, #c9973a 100%);
+  --primary-bg: linear-gradient(180deg, #f3d27e, #dcae4c);
+  --primary-bg-hover: linear-gradient(180deg, #f7dc93, #e3b85a);
+  --primary-ink: #1c1609;
+  --primary-ring: rgb(0 0 0 / 0.35);
   color-scheme: dark;
 }
 
 * {
   box-sizing: border-box;
+}
+:root:lang(zh) {
+  --sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+}
+:lang(zh) h1,
+:lang(zh) h2 {
+  letter-spacing: 0;
+}
+:lang(zh) h1 {
+  line-height: 1.18;
 }
 [hidden] {
   display: none !important;
@@ -73,6 +100,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font: 16px/24px var(--sans);
+  font-synthesis: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -153,11 +181,16 @@ kbd {
   background: color-mix(in srgb, var(--card) 92%, var(--ink));
 }
 .btn.primary {
-  background: var(--accent);
-  color: #fff;
+  background: var(--primary-bg);
+  color: var(--primary-ink);
+  box-shadow: inset 0 0 0 1px var(--primary-ring), 0 1px 2px rgb(0 0 0 / 0.12);
+  font-weight: 500;
 }
 .btn.primary:hover {
-  background: color-mix(in srgb, var(--accent) 88%, #000);
+  background: var(--primary-bg-hover);
+}
+.btn svg {
+  flex: none;
 }
 .btn.sm {
   height: 32px;
@@ -170,6 +203,42 @@ kbd {
   background: var(--tool-hover);
 }
 
+/* —— the mark: two rings of dots round one gold icon (app.js turns the rings and plays the icons in turn) —— */
+.mark {
+  flex: none;
+  color: var(--ink);
+  overflow: visible;
+}
+.mark .mark-r0,
+.mark .mark-r1 {
+  transform-box: view-box;
+  transform-origin: 16px 16px;
+  animation: mark-spin 48s linear infinite;
+}
+.mark .mark-r0 {
+  opacity: 0.7;
+}
+.mark .mark-r1 {
+  opacity: 0.26;
+  animation-duration: 72s;
+  animation-direction: reverse;
+}
+.mark svg {
+  color: var(--gold);
+  overflow: visible;
+}
+@keyframes mark-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mark .mark-r0,
+  .mark .mark-r1 {
+    animation: none;
+  }
+}
+
 /* —— header —— */
 .top-in {
   height: 64px;
@@ -180,7 +249,7 @@ kbd {
 .brand {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   font-size: 18px;
   line-height: 24px;
   font-weight: 500;
@@ -255,6 +324,17 @@ kbd {
   content: '·';
   margin-right: 10px;
 }
+h1,
+h2 {
+  text-wrap: balance;
+}
+/* no single word (or character) left alone on a paragraph's last line */
+.desc,
+.skill-text p,
+.born-p,
+.foot-brand p {
+  text-wrap: pretty;
+}
 h1 {
   margin: 16px 0 0;
   font-size: clamp(34px, 4.6vw, 52px);
@@ -262,10 +342,29 @@ h1 {
   font-weight: 400;
   letter-spacing: -0.03em;
 }
+/* "act out" in gold leaf: a gradient through the letters, with one slow sheen when the page opens */
 h1 em {
   font-style: normal;
   white-space: nowrap;
-  color: var(--accent);
+  color: var(--gold);
+  background: linear-gradient(100deg, transparent 35%, rgb(255 255 255 / 0.55) 50%, transparent 65%) 160% 0 / 250% 100% no-repeat, var(--gold-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: sheen 1.8s cubic-bezier(0.4, 0, 0.2, 1) 0.5s both;
+}
+@keyframes sheen {
+  from {
+    background-position: 160% 0, 0 0;
+  }
+  to {
+    background-position: -60% 0, 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  h1 em {
+    animation: none;
+  }
 }
 .desc {
   margin: 20px 0 0;
@@ -454,6 +553,13 @@ h1 em {
 .tile svg,
 .dock-preview svg {
   color: var(--icon);
+  transition: color 0.45s ease;
+}
+/* an icon turns gold while it acts out its story (app.js sets .lit for as long as the story runs) */
+.lit svg[data-vi],
+.lit .stage-layer svg {
+  color: var(--gold);
+  transition-duration: 0.12s;
 }
 
 /* the picks: one tray, the chosen one lifted on a pill that slides between them */
@@ -623,8 +729,14 @@ h1 em {
 .search:focus-within {
   box-shadow: 0 0 0 1.5px var(--accent);
 }
-.chips {
+/* the groups scroll sideways when they do not fit; the edge with more behind it fades (app.js sets --l / --r) */
+.chips-wrap {
   flex: 1;
+  min-width: 0;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--l, 0px), #000 calc(100% - var(--r, 0px)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--l, 0px), #000 calc(100% - var(--r, 0px)), transparent);
+}
+.chips {
   min-width: 0;
   display: flex;
   gap: 6px;
@@ -660,7 +772,10 @@ h1 em {
   color: var(--bg);
 }
 .fchip[aria-pressed='true'] span {
-  color: color-mix(in srgb, var(--bg) 65%, transparent);
+  color: var(--primary-ink);
+}
+:root.dark .fchip[aria-pressed='true'] span {
+  color: #8a5d0f;
 }
 .group {
   margin-top: 28px;
@@ -711,7 +826,7 @@ h1 em {
   color: var(--muted);
 }
 .tile .lib {
-  color: var(--accent);
+  color: var(--gold-ink);
 }
 .empty {
   display: none;
@@ -735,18 +850,14 @@ h1 em {
   gap: 40px;
   align-items: center;
 }
-.skill-mark {
-  display: block;
-  color: var(--accent);
-}
 .skill h2 {
-  margin: 16px 0 0;
+  margin: 0;
   font-size: 28px;
   line-height: 34px;
   font-weight: 400;
   letter-spacing: -0.02em;
 }
-.skill p {
+.skill-text p {
   margin: 12px 0 20px;
   font-size: 15px;
   line-height: 24px;
@@ -794,20 +905,200 @@ h1 em {
   line-height: 20px;
   color: var(--muted);
 }
-.skill-code {
+/* the skill at work: a terminal (always dark) where the ask is typed, the skill's report comes in line by line,
+   and the bell it made rings in gold (app.js runs it once when it comes into view, then the bell rings now and then) */
+.term {
+  container: term / inline-size;
   min-width: 0;
-}
-.skill-code pre {
   margin: 0;
-  padding: 20px 22px;
   border-radius: 20px;
-  background: var(--code-bg);
-  color: var(--code-ink);
-  font: 13px/22px var(--mono);
-  overflow-x: auto;
+  background: #111113;
+  color: #e4e4e7;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06), var(--shadow);
+  overflow: hidden;
 }
-.skill-code .dim {
+.term-bar {
+  display: flex;
+  gap: 6px;
+  padding: 14px 18px;
+  border-bottom: 1px solid #26262b;
+}
+.term-bar i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #3a3a40;
+}
+.term-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 88px;
+  gap: 12px;
+  align-items: center;
+  padding: 18px 22px 22px;
+}
+.term-lines p {
+  margin: 0;
+  font: 12.5px/22px var(--mono);
+}
+.term-lines p + p {
+  margin-top: 4px;
+}
+.t-dim {
   color: #71717a;
+}
+.t-pr {
+  color: #ecc062;
+}
+.t-ask {
+  color: #fafafa;
+}
+.t-caret {
+  display: inline-block;
+  width: 7px;
+  height: 14px;
+  margin-left: 2px;
+  vertical-align: -2px;
+  background: #ecc062;
+  opacity: 0;
+}
+.t-row {
+  display: grid;
+  grid-template-columns: 4.2em minmax(0, 1fr);
+  gap: 8px;
+  color: #d4d4d8;
+}
+.t-k {
+  color: #71717a;
+}
+.t-ok {
+  font-weight: 400;
+  color: #4ade80;
+}
+.t-files {
+  display: block;
+  color: #a1a1aa;
+}
+.term-bell {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  font: 11px/16px var(--mono);
+  text-align: center;
+}
+.term-bell svg {
+  color: #a1a1aa;
+  transition: color 0.5s ease;
+}
+.term-bell.lit svg {
+  color: #ecc062;
+  transition-duration: 0.12s;
+}
+/* while it runs (app.js adds .js-term first, so without a script everything simply shows) */
+.js-term .term .t-row {
+  opacity: 0;
+  translate: 0 6px;
+}
+.js-term .term.typing .t-caret {
+  opacity: 1;
+  animation: caret 0.9s steps(1) infinite;
+}
+.js-term .term.done .t-row {
+  opacity: 1;
+  translate: 0 0;
+  transition: opacity 0.45s ease, translate 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(var(--i) * 0.42s);
+}
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+@container term (max-width: 520px) {
+  .term-in {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .term-bell {
+    grid-auto-flow: column;
+    justify-content: start;
+    align-items: center;
+  }
+  .term-bell svg {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* —— born in Vulpes —— */
+.born {
+  margin-top: 128px;
+}
+/* the heading on the left, what Vulpes is on the right; under both the banner, which carries its own download button
+   and the whole of it is the link */
+.born-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  grid-template-areas: 'kicker p' 'h p';
+  grid-template-rows: auto 1fr;
+  column-gap: 56px;
+  align-items: start;
+}
+.kicker {
+  grid-area: kicker;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 12px/20px var(--mono);
+  letter-spacing: 0.04em;
+  color: var(--gold-ink);
+}
+.born h2 {
+  grid-area: h;
+  margin: 12px 0 0;
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.18;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.born-p {
+  grid-area: p;
+  margin: 0;
+  font-size: 15px;
+  line-height: 25px;
+  color: var(--sub);
+}
+.born-p a,
+.foot-legal a {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+.born-p a:hover {
+  text-decoration-color: var(--gold);
+}
+.born-shot {
+  display: block;
+  margin-top: 36px;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--line), 0 24px 60px -28px rgb(0 0 0 / 0.35);
+  transition: translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.5s;
+}
+.born-shot:hover {
+  translate: 0 -3px;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 45%, transparent), 0 30px 70px -28px rgb(0 0 0 / 0.4);
+}
+.born-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.only-dark,
+:root.dark .only-light {
+  display: none !important;
+}
+:root.dark .only-dark {
+  display: block !important;
 }
 
 /* —— footer —— */
@@ -823,8 +1114,11 @@ h1 em {
   line-height: 20px;
   color: var(--sub);
 }
+.foot-brand .brand {
+  font-size: 17px;
+}
 .foot-brand p {
-  margin: 12px 0 0;
+  margin: 14px 0 0;
   max-width: 380px;
   color: var(--muted);
 }
@@ -850,6 +1144,7 @@ h1 em {
 }
 .foot-legal a:hover {
   color: var(--ink);
+  text-decoration-color: var(--gold);
 }
 
 /* —— details dock —— */
@@ -987,6 +1282,17 @@ h1 em {
   .skill {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
+  }
+  .born-head {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'kicker' 'h' 'p';
+    grid-template-rows: none;
+  }
+  .born-p {
+    margin-top: 16px;
+  }
+  .born-shot {
+    border-radius: 16px;
   }
   .foot {
     grid-template-columns: repeat(3, minmax(0, 1fr));
