@@ -1,59 +1,92 @@
 <div align="center">
 
-# vulpes-icons
-
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/images/hero-dark.svg">
-  <img src="./docs/images/hero-light.svg" alt="Nine of the icons playing their click stories: wand, search, bell, settings, layers, heart, download, sun, rocket" width="732">
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/images/logo-dark.svg">
+  <img src="./docs/images/logo-light.svg" width="340" alt="The vulpes-icons logo: the name in the middle of three rings of small line icons that fade outwards and slowly turn; one at a time an inner icon swells, turns gold and acts out its click.">
 </picture>
 
-**Line icons that act out what they do.**
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/images/hero-en-dark.svg">
+  <img src="./docs/images/hero-en-light.svg" width="880" alt="vulpes-icons: line icons that act out what they do. Twenty-two icons play their click stories in a wave from left to right.">
+</picture>
 
-[Website](https://patton174.github.io/vulpes-icons/) · [All icons](./ICONS.md) · [Make your own](https://github.com/patton174/vulpes-icons-skill) · [Contribute](./CONTRIBUTING.md) · [中文](./README.zh-CN.md)
+[Website](https://patton174.github.io/vulpes-icons/) · [All 117 icons](./ICONS.md) · [Make your own](https://github.com/patton174/vulpes-icons-skill) · [Contribute](./CONTRIBUTING.md) · [中文](./README.zh-CN.md)
 
-[![npm](https://img.shields.io/npm/v/vulpes-icons-react?label=vulpes-icons-react)](https://www.npmjs.com/package/vulpes-icons-react)
-[![npm](https://img.shields.io/npm/v/vulpes-icons-vue?label=vulpes-icons-vue)](https://www.npmjs.com/package/vulpes-icons-vue)
-[![npm](https://img.shields.io/npm/v/vulpes-icons?label=vulpes-icons)](https://www.npmjs.com/package/vulpes-icons)
-[![licence](https://img.shields.io/badge/licence-MIT-blue)](./LICENSE)
+<p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-react-dark.svg"><a href="https://www.npmjs.com/package/vulpes-icons-react"><img src="./docs/images/badge-react-light.svg" height="22" alt="vulpes-icons-react on npm"></a></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-vue-dark.svg"><a href="https://www.npmjs.com/package/vulpes-icons-vue"><img src="./docs/images/badge-vue-light.svg" height="22" alt="vulpes-icons-vue on npm"></a></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-core-dark.svg"><a href="https://www.npmjs.com/package/vulpes-icons"><img src="./docs/images/badge-core-light.svg" height="22" alt="vulpes-icons on npm"></a></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-licence-dark.svg"><a href="./LICENSE"><img src="./docs/images/badge-licence-light.svg" height="22" alt="licence: MIT"></a></picture>
+</p>
 
 </div>
 
-At rest each icon is **exactly** the icon you already know from Lucide, Tabler, Heroicons, Iconoir or Feather. On hover
-(or keyboard focus) it plays a short preview; on click it acts out a small story about what the button does: the trash
-lid swings open and something drops in, the send arrow shoots off the top and comes back from below, the gear twists
-and whips round.
+<br>
 
-- **Drop-in.** The same names, props and `<svg>` attributes as `lucide-react`, `@tabler/icons-react`,
-  `@heroicons/react`, `iconoir-react` and `react-feather`. Switching is usually an import path.
-- **React, Vue and everything else.** Components for React and Vue, a `<vulpes-icon>` web component and plain
-  functions for the rest.
-- **No dependencies.** The Web Animations API does the playing. The runtime is about 5 KB gzipped, each icon 0.5–2 KB,
-  and unused icons tree-shake away.
-- **Measured, not eyeballed.** Every icon passes the same checks: hover lasts at least 20 frames and moves at least 2.5
-  grid units, click at least 40 frames and 5 units, with no hard stops or starts. A click in the middle of a hover
-  blends on, because position and velocity carry over. The still picture equals the original drawing to within 0.05
-  units.
-- **Polite.** A playing motion is never restarted, the icon shrinks slightly while pressed, and nothing moves under
-  `prefers-reduced-motion`.
-- **Signed.** Every icon names the person who made it and the agent they used. [Add yours.](#make-your-own-and-send-it-in)
+At rest, every icon is **exactly** the one you already know from Lucide, Tabler, Heroicons, Iconoir or Feather. Hover
+it (or focus it with the keyboard) and it plays a short preview; click it and it acts out a small story about what the
+button does. The trash lid swings open and something drops in; the send arrow shoots off the top and comes back from
+below; the gear twists back and whips round.
 
-## Contents
+<table>
+<tr>
+<td width="50%" valign="top">
+<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/feature-plug-dark.svg"><img src="./docs/images/feature-plug-light.svg" width="44" height="44" alt=""></picture><br>
+<b>Drop-in</b><br>
+The same names and props as <code>lucide-react</code>, <code>@tabler/icons-react</code> and the other three libraries' React packages. Switching is usually an import path.
+</td>
+<td width="50%" valign="top">
+<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/feature-layers-dark.svg"><img src="./docs/images/feature-layers-light.svg" width="44" height="44" alt=""></picture><br>
+<b>React, Vue and the rest</b><br>
+Components for React and Vue, a <code>&lt;vulpes-icon&gt;</code> web component for Svelte, Angular, Astro or plain HTML, and plain functions for server rendering.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/feature-box-dark.svg"><img src="./docs/images/feature-box-light.svg" width="44" height="44" alt=""></picture><br>
+<b>No dependencies</b><br>
+The browser's Web Animations API does the playing. The runtime is about 5 KB gzipped, each icon 0.5–2 KB, and unused icons tree-shake away.
+</td>
+<td width="50%" valign="top">
+<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/feature-activity-dark.svg"><img src="./docs/images/feature-activity-light.svg" width="44" height="44" alt=""></picture><br>
+<b>Measured, not eyeballed</b><br>
+Hover lasts at least 20 frames and moves 2.5 grid units, click at least 40 frames and 5 units, with no hard stops. A click mid-hover blends on, and the still picture matches the original to 0.05 units.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/feature-hand-dark.svg"><img src="./docs/images/feature-hand-light.svg" width="44" height="44" alt=""></picture><br>
+<b>Polite</b><br>
+A playing motion is never restarted, the icon dips slightly while pressed, and nothing moves under <code>prefers-reduced-motion</code>.
+</td>
+<td width="50%" valign="top">
+<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/feature-pen-line-dark.svg"><img src="./docs/images/feature-pen-line-light.svg" width="44" height="44" alt=""></picture><br>
+<b>Signed</b><br>
+Every icon names the person who made it and the agent they used. <a href="#make-your-own-and-send-it-in">Add yours →</a>
+</td>
+</tr>
+</table>
 
-- [Install](#install)
-- [React](#react) · [Vue](#vue) · [Anything else](#anything-else)
-- [Props](#props)
-- [Using your own icons](#using-your-own-icons)
-- [Make your own and send it in](#make-your-own-and-send-it-in)
-- [Who made the icons](#who-made-the-icons)
-- [Licence](#licence)
+## Born in Vulpes
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/images/vulpes-app-en-dark.webp">
+  <a href="https://novel-agent.cn/"><img src="./docs/images/vulpes-app-en-light.webp" width="880" alt="Vulpes, an AI writers' room for web fiction: Chapter 300, still on canon. Free download at novel-agent.cn"></a>
+</picture>
+
+Most of these icons were first drawn for **[Vulpes](https://novel-agent.cn/)**, a desktop workbench for writing long
+novels with AI, and play in it every day. Four assistants plan the book, draft chapters, check each one for
+contradictions and the AI tone, and keep track of who knows what and which threads are still open, so chapter 300
+still agrees with chapter 3. Your manuscripts stay on your computer and you bring your own model key. Free for macOS
+and Windows; the interface is in Chinese. **[Download →](https://novel-agent.cn/download/)**
 
 ## Install
 
-```bash
-npm i vulpes-icons-react   # React ≥ 18
-npm i vulpes-icons-vue     # Vue ≥ 3.3
-npm i vulpes-icons         # data, runtime and <vulpes-icon>, for anything else
-```
+| package | for | |
+|---|---|---|
+| [`vulpes-icons-react`](https://www.npmjs.com/package/vulpes-icons-react) | React ≥ 18 | `npm i vulpes-icons-react` |
+| [`vulpes-icons-vue`](https://www.npmjs.com/package/vulpes-icons-vue) | Vue ≥ 3.3 | `npm i vulpes-icons-vue` |
+| [`vulpes-icons`](https://www.npmjs.com/package/vulpes-icons) | the data, the runtime and `<vulpes-icon>`, for anything else | `npm i vulpes-icons` |
 
 ## React
 
@@ -183,4 +216,5 @@ The website shows the maker's avatar and the agent's logo with each icon, and [I
 The code and animation data are MIT. The still drawings come from their libraries and keep those libraries' licences
 (ISC for Lucide; MIT for Tabler, Heroicons, Iconoir and Feather). The notices are in
 [THIRD-PARTY.md](./THIRD-PARTY.md) and ship in every package. The agent logos on the website are from
-[LobeHub Icons](https://github.com/lobehub/lobe-icons) (MIT); the marks belong to their makers.
+[LobeHub Icons](https://github.com/lobehub/lobe-icons) (MIT); the marks belong to their makers. The Vulpes banner
+(`docs/images/vulpes-app-*`) shows the Vulpes app and its logo and is not covered by the MIT licence.

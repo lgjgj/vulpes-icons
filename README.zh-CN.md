@@ -1,54 +1,85 @@
 <div align="center">
 
-# vulpes-icons
-
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/images/hero-dark.svg">
-  <img src="./docs/images/hero-light.svg" alt="九个图标在演点击时的小故事：魔杖、搜索、铃铛、齿轮、图层、爱心、下载、太阳、火箭" width="732">
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/images/logo-dark.svg">
+  <img src="./docs/images/logo-light.svg" width="340" alt="vulpes-icons 的标志：名字居中，外面三圈小线条图标由内向外渐淡、缓缓转动；内圈图标轮流放大、变成金色，演一遍点击时的小故事。">
 </picture>
 
-**会把按钮用途演出来的线条图标。**
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/images/hero-zh-dark.svg">
+  <img src="./docs/images/hero-zh-light.svg" width="880" alt="vulpes-icons：会把按钮用途演出来的线条图标。二十二个图标从左到右依次演出点击时的小故事。">
+</picture>
 
-[官网](https://patton174.github.io/vulpes-icons/) · [全部图标](./ICONS.md) · [自己做](https://github.com/patton174/vulpes-icons-skill) · [参与贡献](./CONTRIBUTING.zh-CN.md) · [English](./README.md)
+[官网](https://patton174.github.io/vulpes-icons/) · [全部 117 个图标](./ICONS.md) · [自己做](https://github.com/patton174/vulpes-icons-skill) · [参与贡献](./CONTRIBUTING.zh-CN.md) · [English](./README.md)
 
-[![npm](https://img.shields.io/npm/v/vulpes-icons-react?label=vulpes-icons-react)](https://www.npmjs.com/package/vulpes-icons-react)
-[![npm](https://img.shields.io/npm/v/vulpes-icons-vue?label=vulpes-icons-vue)](https://www.npmjs.com/package/vulpes-icons-vue)
-[![npm](https://img.shields.io/npm/v/vulpes-icons?label=vulpes-icons)](https://www.npmjs.com/package/vulpes-icons)
-[![licence](https://img.shields.io/badge/licence-MIT-blue)](./LICENSE)
+<p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-react-dark.svg"><a href="https://www.npmjs.com/package/vulpes-icons-react"><img src="./docs/images/badge-react-light.svg" height="22" alt="vulpes-icons-react on npm"></a></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-vue-dark.svg"><a href="https://www.npmjs.com/package/vulpes-icons-vue"><img src="./docs/images/badge-vue-light.svg" height="22" alt="vulpes-icons-vue on npm"></a></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-core-dark.svg"><a href="https://www.npmjs.com/package/vulpes-icons"><img src="./docs/images/badge-core-light.svg" height="22" alt="vulpes-icons on npm"></a></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-licence-dark.svg"><a href="./LICENSE"><img src="./docs/images/badge-licence-light.svg" height="22" alt="licence: MIT"></a></picture>
+</p>
 
 </div>
 
-静止时，每个图标都和 Lucide、Tabler、Heroicons、Iconoir、Feather 里的原图标**一模一样**。悬停（或键盘聚焦）时播一段简短的预告；点击时演一个跟按钮用途有关的小故事，比如垃圾桶掀盖、往里丢东西，发送箭头从顶上冲出去再从下面回来，齿轮先拧一下再甩一圈。
+<br>
 
-- **直接替换。** 名字、属性和 `<svg>` 属性都跟 `lucide-react`、`@tabler/icons-react`、`@heroicons/react`、`iconoir-react`、`react-feather` 一样，多数时候只要改 import 路径。
-- **React、Vue 和其他框架。** React 和 Vue 有组件，其他框架用 `<vulpes-icon>` 网页组件或普通函数。
-- **没有依赖。** 用浏览器自带的 Web Animations 播放。运行时 gzip 后约 5 KB，每个图标 0.5–2 KB，没用到的会被摇树去掉。
-- **有量化标准。** 每个图标都过同一套检查：
-  - 悬停至少 20 帧、移动至少 2.5 格；
-  - 点击至少 40 帧、移动至少 5 格；
-  - 不能急停急起；
-  - 悬停到一半时点击，位置和速度接得上；
-  - 静止画面和原图误差不超过 0.05 格。
-- **不打扰。** 正在播的不会被打断重来；按下时图标会轻轻缩一下；系统开了「减弱动态效果」就完全不动。
-- **有署名。** 每个图标都写明是谁做的、用的哪个 agent。[你也可以加一个。](#自己做然后提交到图标库)
+静止时，每个图标都和 Lucide、Tabler、Heroicons、Iconoir、Feather 里的原图标**一模一样**。悬停（或键盘聚焦）时播一段简短的预告；点击时演一个跟按钮用途有关的小故事：垃圾桶掀开盖子、往里丢东西，发送箭头从顶上冲出去再从下面回来，齿轮先往回拧一下再甩一整圈。
 
-## 目录
+<table>
+<tr>
+<td width="50%" valign="top">
+<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/feature-plug-dark.svg"><img src="./docs/images/feature-plug-light.svg" width="44" height="44" alt=""></picture><br>
+<b>直接替换</b><br>
+名字和属性跟 <code>lucide-react</code>、<code>@tabler/icons-react</code> 等五个图标库的 React 包一样，多数时候只要改 import 路径。
+</td>
+<td width="50%" valign="top">
+<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/feature-layers-dark.svg"><img src="./docs/images/feature-layers-light.svg" width="44" height="44" alt=""></picture><br>
+<b>React、Vue 和其他框架</b><br>
+React 和 Vue 有组件；Svelte、Angular、Astro、纯 HTML 用 <code>&lt;vulpes-icon&gt;</code> 网页组件；服务端渲染用普通函数。
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/feature-box-dark.svg"><img src="./docs/images/feature-box-light.svg" width="44" height="44" alt=""></picture><br>
+<b>没有依赖</b><br>
+用浏览器自带的 Web Animations 播放。运行时 gzip 后约 5 KB，每个图标 0.5–2 KB，没用到的会被摇树去掉。
+</td>
+<td width="50%" valign="top">
+<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/feature-activity-dark.svg"><img src="./docs/images/feature-activity-light.svg" width="44" height="44" alt=""></picture><br>
+<b>有量化标准</b><br>
+悬停至少 20 帧、移动 2.5 格，点击至少 40 帧、移动 5 格，不急停急起；悬停到一半时点击能接上，静止画面和原图误差不超过 0.05 格。
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/feature-hand-dark.svg"><img src="./docs/images/feature-hand-light.svg" width="44" height="44" alt=""></picture><br>
+<b>不打扰</b><br>
+正在播的不会被打断重来；按下时轻轻缩一下；系统开了「减弱动态效果」就完全不动。
+</td>
+<td width="50%" valign="top">
+<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/feature-pen-line-dark.svg"><img src="./docs/images/feature-pen-line-light.svg" width="44" height="44" alt=""></picture><br>
+<b>有署名</b><br>
+每个图标都写明是谁做的、用的哪个 agent。<a href="#自己做然后提交到图标库">你也来做一个 →</a>
+</td>
+</tr>
+</table>
 
-- [安装](#安装)
-- [React](#react) · [Vue](#vue) · [其他框架](#其他框架)
-- [属性](#属性)
-- [用你自己做的图标](#用你自己做的图标)
-- [自己做，然后提交到图标库](#自己做然后提交到图标库)
-- [图标是谁做的](#图标是谁做的)
-- [许可证](#许可证)
+## 出自 Vulpes
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/images/vulpes-app-zh-dark.webp">
+  <a href="https://novel-agent.cn/"><img src="./docs/images/vulpes-app-zh-light.webp" width="880" alt="Vulpes，写网文的 AI 编辑部：写到第三百章，也不吃书。免费下载：novel-agent.cn"></a>
+</picture>
+
+这里的图标大多先是为 **[Vulpes](https://novel-agent.cn/)** 画的，每天都在里面用着。Vulpes 是写长篇小说的 AI 工作台：四个 AI 助手陪你开书、写章、查错、去 AI 味；人物、设定、伏笔和每一章发生过的事都替你记着，写到第三百章也不吃书。模型用你自己的 Key，书稿只存在你的电脑上。免费，有 macOS 和 Windows 版。**[免费下载 →](https://novel-agent.cn/download/)**
 
 ## 安装
 
-```bash
-npm i vulpes-icons-react   # React ≥ 18
-npm i vulpes-icons-vue     # Vue ≥ 3.3
-npm i vulpes-icons         # 数据、运行时和 <vulpes-icon>，其他框架用这个
-```
+| 包 | 用在 | |
+|---|---|---|
+| [`vulpes-icons-react`](https://www.npmjs.com/package/vulpes-icons-react) | React ≥ 18 | `npm i vulpes-icons-react` |
+| [`vulpes-icons-vue`](https://www.npmjs.com/package/vulpes-icons-vue) | Vue ≥ 3.3 | `npm i vulpes-icons-vue` |
+| [`vulpes-icons`](https://www.npmjs.com/package/vulpes-icons) | 数据、运行时和 `<vulpes-icon>`，其他框架用这个 | `npm i vulpes-icons` |
 
 ## React
 
@@ -162,4 +193,4 @@ npx vulpes-icons-skill
 
 ## 许可证
 
-代码和动画数据用 MIT 许可证。静止画面来自各图标库，沿用它们各自的许可证（Lucide 是 ISC，Tabler、Heroicons、Iconoir、Feather 是 MIT）。声明见 [THIRD-PARTY.md](./THIRD-PARTY.md)，每个包里都带着。官网上的 agent logo 来自 [LobeHub Icons](https://github.com/lobehub/lobe-icons)（MIT），标志本身归各自厂商所有。
+代码和动画数据用 MIT 许可证。静止画面来自各图标库，沿用它们各自的许可证（Lucide 是 ISC，Tabler、Heroicons、Iconoir、Feather 是 MIT）。声明见 [THIRD-PARTY.md](./THIRD-PARTY.md)，每个包里都带着。官网上的 agent logo 来自 [LobeHub Icons](https://github.com/lobehub/lobe-icons)（MIT），标志本身归各自厂商所有。Vulpes 横幅（`docs/images/vulpes-app-*`）里是 Vulpes 应用的截图和标志，不在 MIT 许可范围内。
