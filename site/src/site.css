@@ -860,9 +860,11 @@ h1 em {
   z-index: 20;
   width: min(1080px, calc(100% - 32px));
   display: grid;
-  grid-template-columns: 128px minmax(0, 0.9fr) minmax(0, 1.4fr);
-  gap: 20px;
-  align-items: start;
+  /* the info column is as wide as its text; the code takes the rest and is as tall as the preview */
+  grid-template-columns: 128px fit-content(340px) minmax(0, 1fr);
+  column-gap: 28px;
+  row-gap: 16px;
+  align-items: stretch;
   padding: 16px 52px 16px 16px;
   border-radius: 24px;
   background: var(--card);
@@ -890,7 +892,9 @@ h1 em {
   cursor: pointer;
 }
 .dock-info {
-  padding-top: 6px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
 }
 .dock-name {
   margin: 0;
@@ -904,14 +908,28 @@ h1 em {
   font: 12px/18px var(--mono);
   color: var(--muted);
 }
+/* the buttons sit on the preview's bottom edge */
 .dock-actions {
-  margin-top: 14px;
+  margin-top: auto;
+  padding-top: 12px;
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
+/* contain: size — the code never makes the dock taller; it fills the row and scrolls */
 .dock-code {
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  contain: size;
+}
+.dock-code .code-box {
+  flex: 1;
+  min-height: 0;
+  align-items: stretch;
+}
+.dock-code .code-box .iconbtn {
+  align-self: flex-start;
 }
 .tabs.sm .tab {
   padding: 3px 12px;
@@ -930,7 +948,6 @@ h1 em {
   flex: 1;
   min-width: 0;
   margin: 0;
-  max-height: 148px;
   padding: 12px 8px 12px 14px;
   overflow: auto;
   font: 12.5px/20px var(--mono);
@@ -979,6 +996,7 @@ h1 em {
   }
   .dock {
     grid-template-columns: 88px minmax(0, 1fr);
+    column-gap: 16px;
     padding-right: 16px;
   }
   .dock-preview {
@@ -987,6 +1005,10 @@ h1 em {
   }
   .dock-code {
     grid-column: 1 / -1;
+    contain: none;
+  }
+  .dock-code .code-box pre {
+    max-height: 148px;
   }
   .dock-info {
     padding-right: 32px;
@@ -1022,5 +1044,41 @@ h1 em {
   }
   .foot {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* on a phone the buttons get a row of their own under the preview, sharing its width */
+  .dock {
+    grid-template-areas: 'preview name' 'preview sub' 'preview by' 'actions actions' 'code code';
+    grid-template-rows: auto auto 1fr auto auto;
+    row-gap: 0;
+  }
+  .dock-info {
+    display: contents;
+  }
+  .dock-preview {
+    grid-area: preview;
+  }
+  .dock-name {
+    grid-area: name;
+    padding-right: 32px;
+  }
+  .dock-sub {
+    grid-area: sub;
+  }
+  .dock-by {
+    grid-area: by;
+    align-self: start;
+  }
+  .dock-actions {
+    grid-area: actions;
+    flex-wrap: nowrap;
+  }
+  .dock-actions .btn {
+    flex: 1;
+    justify-content: center;
+    padding: 0 10px;
+  }
+  .dock-code {
+    grid-area: code;
+    margin-top: 16px;
   }
 }
