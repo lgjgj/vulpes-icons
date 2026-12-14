@@ -213,7 +213,7 @@ async function publishPreviews(token, repo, number, sha, icons) {
   for (const it of icons.filter((i) => i.card)) {
     const file = `pr-${number}/${sha.slice(0, 7)}/${it.lib}-${it.name}.svg`
     const old = await gh(token, 'GET', `/repos/${repo}/contents/${file}?ref=${branch}`)
-    await gh(token, 'PUT', `/repos/${repo}/contents/${file}`, { message: `Preview ${it.lib}/${it.name} for #${number}`, content: Buffer.from(it.card).toString('base64'), branch, ...(old ? { sha: old.sha } : {}) })
+    await gh(token, 'PUT', `/repos/${repo}/contents/${file}`, { message: `Preview ${it.lib}/${it.name}, pull request ${number}` /* no #: that would add a reference to the pull request's timeline */, content: Buffer.from(it.card).toString('base64'), branch, ...(old ? { sha: old.sha } : {}) })
     urls.set(`${it.lib}/${it.name}`, `https://raw.githubusercontent.com/${repo}/${branch}/${file}`)
   }
   return urls
