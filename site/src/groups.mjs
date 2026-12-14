@@ -29,7 +29,7 @@ export const GROUPS = [
   {
     id: 'interface',
     title: 'Interface',
-    names: ['menu', 'ellipsis', 'panel-left', 'panel-right', 'columns-2', 'square', 'keyboard', 'monitor', 'terminal', 'eye', 'eye-off', 'lock', 'lock-open', 'key-round', 'sun', 'moon', 'house']
+    names: ['menu', 'ellipsis', 'panel-left', 'panel-right', 'columns-2', 'square', 'keyboard', 'monitor', 'terminal', 'eye', 'eye-off', 'lock', 'lock-open', 'key-round', 'sun', 'moon', 'languages', 'house']
   },
   {
     id: 'objects',

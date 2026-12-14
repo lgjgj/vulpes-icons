@@ -10,7 +10,7 @@
   <img src="./docs/images/hero-zh-light.svg" width="880" alt="vulpes-icons：会把按钮用途演出来的线条图标。二十二个图标从左到右依次演出点击时的小故事。">
 </picture>
 
-[官网](https://patton174.github.io/vulpes-icons/) · [全部 117 个图标](./ICONS.md) · [自己做](https://github.com/patton174/vulpes-icons-skill) · [参与贡献](./CONTRIBUTING.zh-CN.md) · [English](./README.md)
+[官网](https://patton174.github.io/vulpes-icons/) · [全部 118 个图标](./ICONS.md) · [自己做](https://github.com/patton174/vulpes-icons-skill) · [参与贡献](./CONTRIBUTING.zh-CN.md) · [English](./README.md)
 
 <p>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-react-dark.svg"><img src="./docs/images/badge-react-light.svg" height="22" alt="vulpes-icons-react on npm"></picture>

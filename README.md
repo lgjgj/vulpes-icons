@@ -10,7 +10,7 @@
   <img src="./docs/images/hero-en-light.svg" width="880" alt="vulpes-icons: line icons that act out what they do. Twenty-two icons play their click stories in a wave from left to right.">
 </picture>
 
-[Website](https://patton174.github.io/vulpes-icons/) · [All 117 icons](./ICONS.md) · [Make your own](https://github.com/patton174/vulpes-icons-skill) · [Contribute](./CONTRIBUTING.md) · [中文](./README.zh-CN.md)
+[Website](https://patton174.github.io/vulpes-icons/) · [All 118 icons](./ICONS.md) · [Make your own](https://github.com/patton174/vulpes-icons-skill) · [Contribute](./CONTRIBUTING.md) · [中文](./README.zh-CN.md)
 
 <p>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-react-dark.svg"><img src="./docs/images/badge-react-light.svg" height="22" alt="vulpes-icons-react on npm"></picture>
