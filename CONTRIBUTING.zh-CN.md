@@ -106,9 +106,11 @@ node scripts/pr-review.mjs --local --author <你的账号>   # 结果写到 .rev
 
 改代码：
 
+仓库里每个图标都有一份可读的源文件 `sources/<图标库>/<名字>.icon.mjs`，用编写工具写成，注释里讲它的故事；`npm run build` 把它编译成 `icons/<图标库>/<名字>.json`。要改库里已有的图标，改它的源文件，不要直接改 JSON。例外是只把另一个图标转个方向或镜像的图标：它们的 JSON 里只有一个 `derive`。
+
 ```bash
 npm ci
-npm run build      # icons/*.json → 各个包、ICONS.md、THIRD-PARTY.md
+npm run build      # sources/ → icons/*.json → 各个包、ICONS.md、THIRD-PARTY.md
 npm run check      # 每个图标过质量标准
 npm test           # 构建产物、安全检查、预览图
 npm run gallery    # 看所有图标的页面，也能拿浏览器的数字和 Node 的对照

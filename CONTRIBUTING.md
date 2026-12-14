@@ -124,9 +124,14 @@ The website shows your GitHub avatar and login with each icon you made, and list
 
 Working on the code:
 
+Every icon in the repository has a readable source in `sources/<library>/<name>.icon.mjs`, written with the
+authoring kit and telling its story in comments; `npm run build` compiles it to `icons/<library>/<name>.json`. To
+change a built-in icon, edit its source, not its JSON. The exceptions are the icons that only turn or mirror another
+one: their JSON holds a `derive` and nothing else.
+
 ```bash
 npm ci
-npm run build      # icons/*.json → packages, ICONS.md, THIRD-PARTY.md
+npm run build      # sources/ → icons/*.json → packages, ICONS.md, THIRD-PARTY.md
 npm run check      # every icon against the quality bar
 npm test           # build output, safety checks, previews
 npm run gallery    # a page to look at every icon, and to compare the browser's numbers with Node's
