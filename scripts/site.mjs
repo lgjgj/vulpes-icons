@@ -107,8 +107,19 @@ function favicon() {
       const a = (k / n) * 2 * Math.PI - Math.PI / 2
       return `<circle cx="${+(16 + r * Math.cos(a)).toFixed(2)}" cy="${+(16 + r * Math.sin(a)).toFixed(2)}" r="${rad}" opacity="${op}"/>`
     }).join('')
-  const bell = renderIcon(lucide[MARK_ICON], { size: 17, strokeWidth: 2.1 }).replace('<svg ', '<svg x="7.5" y="7.5" class="g" ')
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><style>.d{fill:#3f3f46}.g{color:#a8741a}@media (prefers-color-scheme:dark){.d{fill:#d4d4d8}.g{color:#ecc062}}</style><g class="d">${ring(10, 13.2, 1.25, 1)}</g>${bell}</svg>\n`
+  // the icon's <svg> has a class already: colour it through a wrapper (a repeated attribute breaks the file as XML)
+  const bell = renderIcon(lucide[MARK_ICON], { size: 19, strokeWidth: 2.5 }).replace('<svg ', '<svg x="6.5" y="6.5" ')
+  return wellFormed(`<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><style>.d{fill:#3f3f46}.g{color:#a8741a}@media (prefers-color-scheme:dark){.d{fill:#d4d4d8}.g{color:#ecc062}}</style><g class="d">${ring(10, 13.2, 1.25, 1)}</g><g class="g">${bell}</g></svg>\n`)
+}
+/** a standalone .svg is read as XML, which (unlike HTML) refuses a tag that repeats an attribute: the browser then
+ *  shows no icon at all (or an old cached one). Fail the build instead. */
+function wellFormed(svg) {
+  for (const [tag] of svg.matchAll(/<[a-zA-Z][^>]*>/g)) {
+    const names = [...tag.matchAll(/\s([\w:-]+)=/g)].map((m) => m[1])
+    const twice = names.find((n, i) => names.indexOf(n) !== i)
+    if (twice) throw new Error(`favicon.svg: attribute "${twice}" twice in ${tag.slice(0, 80)}…`)
+  }
+  return svg
 }
 
 // the skill's terminal: the bell it makes rings in gold once the check has passed (app.js)
@@ -123,6 +134,9 @@ const css = fs.readFileSync(path.join(SRC, 'site.css'), 'utf8')
 fs.writeFileSync(path.join(OUT, 'site.css'), css)
 const hash = crypto.createHash('sha1').update(js.outputFiles[0].contents).update(css).digest('hex').slice(0, 8)
 const template = fs.readFileSync(path.join(SRC, 'index.html'), 'utf8')
+// browsers keep a favicon in a cache of its own and seldom ask again: a new picture gets a new address
+const FAV = favicon()
+const favHash = crypto.createHash('sha1').update(FAV).digest('hex').slice(0, 8)
 
 // a reader whose browser asks for Chinese and who has not picked a language here goes to /zh/ (the English page only)
 const REDIRECT = `<script>try{if(!localStorage.getItem('lang')&&/^zh\\b/i.test((navigator.languages&&navigator.languages[0])||navigator.language||''))location.replace('zh/'+location.search+location.hash)}catch(e){}</script>`
@@ -168,6 +182,7 @@ for (const lang of LANGS) {
     .replaceAll('{{SKILL}}', SKILL)
     .replaceAll('{{URL}}', URL)
     .replaceAll('{{HASH}}', hash)
+    .replaceAll('{{FAV_HASH}}', favHash)
   if (/\{\{/.test(html)) throw new Error('unfilled placeholder: ' + html.match(/\{\{[^}]*\}\}/)[0])
   fs.mkdirSync(path.join(OUT, root ? lang : ''), { recursive: true })
   fs.writeFileSync(path.join(OUT, en ? '' : lang, 'index.html'), html)
@@ -176,7 +191,7 @@ for (const lang of LANGS) {
   fs.copyFileSync(path.join(SRC, `og/og-${lang}.png`), path.join(OUT, `og-${lang}.png`))
 }
 
-fs.writeFileSync(path.join(OUT, 'favicon.svg'), favicon())
+fs.writeFileSync(path.join(OUT, 'favicon.svg'), FAV)
 // Geist (OFL-1.1) and its licence
 const G = path.join(ROOT, 'node_modules/geist/dist/fonts')
 for (const [dir, f] of [['geist-sans', 'Geist-Regular.woff2'], ['geist-sans', 'Geist-Medium.woff2'], ['geist-mono', 'GeistMono-Regular.woff2']]) fs.copyFileSync(path.join(G, dir, f), path.join(OUT, 'fonts', f))
