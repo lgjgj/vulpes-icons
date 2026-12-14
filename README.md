@@ -13,10 +13,10 @@
 [Website](https://patton174.github.io/vulpes-icons/) · [All 117 icons](./ICONS.md) · [Make your own](https://github.com/patton174/vulpes-icons-skill) · [Contribute](./CONTRIBUTING.md) · [中文](./README.zh-CN.md)
 
 <p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-react-dark.svg"><a href="https://www.npmjs.com/package/vulpes-icons-react"><img src="./docs/images/badge-react-light.svg" height="22" alt="vulpes-icons-react on npm"></a></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-vue-dark.svg"><a href="https://www.npmjs.com/package/vulpes-icons-vue"><img src="./docs/images/badge-vue-light.svg" height="22" alt="vulpes-icons-vue on npm"></a></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-core-dark.svg"><a href="https://www.npmjs.com/package/vulpes-icons"><img src="./docs/images/badge-core-light.svg" height="22" alt="vulpes-icons on npm"></a></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-licence-dark.svg"><a href="./LICENSE"><img src="./docs/images/badge-licence-light.svg" height="22" alt="licence: MIT"></a></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-react-dark.svg"><img src="./docs/images/badge-react-light.svg" height="22" alt="vulpes-icons-react on npm"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-vue-dark.svg"><img src="./docs/images/badge-vue-light.svg" height="22" alt="vulpes-icons-vue on npm"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-core-dark.svg"><img src="./docs/images/badge-core-light.svg" height="22" alt="vulpes-icons on npm"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-licence-dark.svg"><img src="./docs/images/badge-licence-light.svg" height="22" alt="licence: MIT"></picture>
 </p>
 
 </div>
@@ -71,7 +71,7 @@ Every icon names the person who made it and the agent they used. <a href="#make-
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/images/vulpes-app-en-dark.webp">
-  <a href="https://novel-agent.cn/"><img src="./docs/images/vulpes-app-en-light.webp" width="880" alt="Vulpes, an AI writers' room for web fiction: Chapter 300, still on canon. Free download at novel-agent.cn"></a>
+  <img src="./docs/images/vulpes-app-en-light.webp" width="880" alt="Vulpes, an AI writers' room for web fiction: Chapter 300, still on canon. Free download at novel-agent.cn">
 </picture>
 
 Most of these icons were first drawn for **[Vulpes](https://novel-agent.cn/)**, a desktop workbench for writing long

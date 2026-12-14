@@ -13,10 +13,10 @@
 [官网](https://patton174.github.io/vulpes-icons/) · [全部 117 个图标](./ICONS.md) · [自己做](https://github.com/patton174/vulpes-icons-skill) · [参与贡献](./CONTRIBUTING.zh-CN.md) · [English](./README.md)
 
 <p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-react-dark.svg"><a href="https://www.npmjs.com/package/vulpes-icons-react"><img src="./docs/images/badge-react-light.svg" height="22" alt="vulpes-icons-react on npm"></a></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-vue-dark.svg"><a href="https://www.npmjs.com/package/vulpes-icons-vue"><img src="./docs/images/badge-vue-light.svg" height="22" alt="vulpes-icons-vue on npm"></a></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-core-dark.svg"><a href="https://www.npmjs.com/package/vulpes-icons"><img src="./docs/images/badge-core-light.svg" height="22" alt="vulpes-icons on npm"></a></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-licence-dark.svg"><a href="./LICENSE"><img src="./docs/images/badge-licence-light.svg" height="22" alt="licence: MIT"></a></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-react-dark.svg"><img src="./docs/images/badge-react-light.svg" height="22" alt="vulpes-icons-react on npm"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-vue-dark.svg"><img src="./docs/images/badge-vue-light.svg" height="22" alt="vulpes-icons-vue on npm"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-core-dark.svg"><img src="./docs/images/badge-core-light.svg" height="22" alt="vulpes-icons on npm"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-licence-dark.svg"><img src="./docs/images/badge-licence-light.svg" height="22" alt="licence: MIT"></picture>
 </p>
 
 </div>
@@ -68,7 +68,7 @@ React 和 Vue 有组件；Svelte、Angular、Astro、纯 HTML 用 <code>&lt;vulp
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/images/vulpes-app-zh-dark.webp">
-  <a href="https://novel-agent.cn/"><img src="./docs/images/vulpes-app-zh-light.webp" width="880" alt="Vulpes，写网文的 AI 编辑部：写到第三百章，也不吃书。免费下载：novel-agent.cn"></a>
+  <img src="./docs/images/vulpes-app-zh-light.webp" width="880" alt="Vulpes，写网文的 AI 编辑部：写到第三百章，也不吃书。免费下载：novel-agent.cn">
 </picture>
 
 这里的图标大多先是为 **[Vulpes](https://novel-agent.cn/)** 画的，每天都在里面用着。Vulpes 是写长篇小说的 AI 工作台：四个 AI 助手陪你开书、写章、查错、去 AI 味；人物、设定、伏笔和每一章发生过的事都替你记着，写到第三百章也不吃书。模型用你自己的 Key，书稿只存在你的电脑上。免费，有 macOS 和 Windows 版。**[免费下载 →](https://novel-agent.cn/download/)**
