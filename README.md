@@ -122,7 +122,7 @@ import bell from './bell.json'
 ```
 
 The format is documented in the skill's
-[reference/format.md](https://github.com/patton174/vulpes-icons-skill/blob/main/motion-icon/reference/format.md).
+[reference/format.md](https://github.com/patton174/vulpes-icons-skill/blob/main/skills/motion-icon/reference/format.md).
 `vulpes-icons/qa` exports the same checker that CI runs (`checkIcon`).
 
 ## Contributing an icon

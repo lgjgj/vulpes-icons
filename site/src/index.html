@@ -74,13 +74,12 @@
     <div class="skill-text">
       <span class="skill-mark">{{I:wand-sparkles:32}}</span>
       <h2 id="skill-h">Missing an icon? Let your agent make it.</h2>
-      <p>The <strong>motion-icon</strong> skill lets Claude Code, Codex and other agents animate any icon from Lucide, Tabler, Heroicons, Iconoir or Feather — and checks it against the same rules as every icon here.</p>
+      <p>One command installs the <strong>motion-icon</strong> skill into Claude Code, Codex, Cursor and 70-odd other agents. It lets them animate any icon from Lucide, Tabler, Heroicons, Iconoir or Feather — and checks it against the same rules as every icon here.</p>
       <a class="btn primary" href="{{SKILL}}">Get the skill</a>
     </div>
     <div class="skill-code">
-      <pre><code><span class="dim"># Claude Code</span>
-git clone https://github.com/patton174/vulpes-icons-skill
-cp -r vulpes-icons-skill/motion-icon ~/.claude/skills/
+      <pre><code><span class="dim"># Claude Code, Codex, Cursor, Gemini CLI, OpenCode …</span>
+npx vulpes-icons-skill
 
 <span class="dim"># then ask</span>
 "animate lucide:anchor — it should drop and swing"</code></pre>
@@ -94,7 +93,7 @@ cp -r vulpes-icons-skill/motion-icon ~/.claude/skills/
     <p id="measured">Measured, not eyeballed: every icon moves for at least 20 frames on hover and 40 on click, never stops dead, takes over smoothly when you click mid-hover, and rests exactly on the original drawing.</p>
   </div>
   <div class="foot-col"><h3>Library</h3><a href="{{REPO}}#readme">Docs</a><a href="{{REPO}}/blob/main/ICONS.md">Icon list</a><a href="{{REPO}}/issues">Issues</a></div>
-  <div class="foot-col"><h3>Make your own</h3><a href="{{SKILL}}">motion-icon skill</a><a href="{{SKILL}}/blob/main/motion-icon/reference/format.md">Icon format</a></div>
+  <div class="foot-col"><h3>Make your own</h3><a href="{{SKILL}}">motion-icon skill</a><a href="{{SKILL}}/blob/main/skills/motion-icon/reference/format.md">Icon format</a></div>
   <div class="foot-col"><h3>Credits</h3><a href="https://lucide.dev/license">Lucide (ISC)</a><a href="https://github.com/tabler/tabler-icons/blob/main/LICENSE">Tabler Icons (MIT)</a><a href="https://vercel.com/font">Geist (OFL)</a><a href="https://github.com/pqoqubbw/icons">Style after lucide-animated (MIT)</a></div>
   <p class="foot-legal">MIT License · Built by <a href="https://github.com/patton174">patton174</a></p>
 </footer>
