@@ -9,7 +9,7 @@ export const GROUPS = [
   {
     id: 'actions',
     title: 'Actions',
-    names: ['check', 'x', 'plus', 'minus', 'copy', 'trash-2', 'pencil', 'pen-line', 'search-sparkles', 'funnel', 'list-filter', 'sliders-horizontal', 'settings', 'share-2', 'link', 'paperclip', 'pin', 'bookmark', 'send', 'play', 'pause', 'wand-sparkles', 'sparkles', 'wrench']
+    names: ['check', 'x', 'plus', 'minus', 'copy', 'save', 'trash-2', 'pencil', 'pen-line', 'search-sparkles', 'funnel', 'list-filter', 'sliders-horizontal', 'settings', 'share-2', 'link', 'paperclip', 'pin', 'bookmark', 'send', 'play', 'pause', 'wand-sparkles', 'sparkles', 'zap', 'wrench']
   },
   {
     id: 'status',
@@ -19,12 +19,12 @@ export const GROUPS = [
   {
     id: 'files',
     title: 'Files & writing',
-    names: ['file-text', 'file-plus', 'file-diff', 'files', 'folder-open', 'archive', 'box', 'book-open', 'book-marked', 'notebook-text', 'notebook-pen', 'library-big', 'layers', 'image', 'list-checks', 'list-tree']
+    names: ['file-text', 'file-plus', 'file-diff', 'files', 'folder-open', 'archive', 'box', 'book-open', 'book-marked', 'notebook-text', 'notebook-pen', 'library-big', 'bold', 'italic', 'strikethrough', 'heading-2', 'quote', 'highlighter', 'layers', 'image', 'list-checks', 'list-tree']
   },
   {
     id: 'people',
     title: 'People & messages',
-    names: ['user', 'users', 'users-round', 'mail', 'message-circle', 'message-circle-more', 'phone', 'mic', 'volume-2', 'thumbs-up', 'heart', 'star', 'hand', 'bot']
+    names: ['user', 'users', 'users-round', 'mail', 'message-circle', 'message-circle-more', 'message-square-plus', 'phone', 'mic', 'volume-2', 'thumbs-up', 'heart', 'star', 'hand', 'bot']
   },
   {
     id: 'interface',
@@ -34,7 +34,7 @@ export const GROUPS = [
   {
     id: 'objects',
     title: 'Objects & places',
-    names: ['earth', 'globe', 'map-pin', 'camera', 'chart-column', 'graph-ring', 'rocket', 'plug', 'stethoscope']
+    names: ['earth', 'globe', 'map-pin', 'camera', 'chart-column', 'graph-ring', 'rocket', 'lightbulb', 'plug', 'stethoscope']
   }
 ]
 
