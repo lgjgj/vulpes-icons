@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>vulpes-icons</title>
+<style>
+:root{color-scheme:dark;--bg:#0c0c0e;--ink:#f6f5f2;--gold:#efc474;--quiet:#a9a9b1;--rule:#2a2a2e;--panel:#141417;--well:#1f1f23;--warm:#211d16;--orb:#28231c;--wire:#45403a;--sub:#b9bbc3}
+:root.light{color-scheme:light;--bg:#fcfcfb;--ink:#17171a;--gold:#996313;--quiet:#63646e;--rule:#e1e0db;--panel:#fff;--well:#f1f1ee;--warm:#fff8e9;--orb:#f8eacb;--wire:#dfd3bc;--sub:#50525c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+button,a,select{font:inherit;color:inherit;cursor:pointer;outline-offset:5px}
+button,select{border:none;padding:0;background:none}
+:focus-visible{outline:2px solid var(--gold)}
+a{text-decoration:none}a:hover,button:hover{color:var(--gold)}
+h1,h2,p{margin:0}h2{font-size:23px;letter-spacing:-.045em;font-weight:620}
+svg{display:block;flex:none}
+.mono,code{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace}
+main{width:min(1080px,91%);margin:auto}
+header,.row,.line,.pill,nav,.cmd,.who,.agent,.profile,.art,.act,.mode,footer a{display:flex;align-items:center}
+.row,header,.cmd,footer{justify-content:space-between}
+header{height:76px;border-bottom:1px solid var(--rule)}
+.line{gap:14px}
+.wordmark{font-weight:750;letter-spacing:-1.6px;font-size:26px;line-height:1.05}
+.wordmark b{font-weight:650;color:var(--gold);letter-spacing:2.6px;margin-left:7px;font-size:11px}
+.crumb,nav,.muted,footer{font-size:13px;color:var(--quiet)}
+.crumb{border-left:1px solid var(--rule);padding-left:14px}
+nav{gap:22px}nav a,footer a,.mode,.act{gap:7px}
+nav a,.act,.mode{display:inline-flex;align-items:center}
+#mode{padding:7px}
+.hero{display:grid;grid-template-columns:1.13fr 1fr;align-items:center;min-height:350px;padding:34px 0;position:relative}
+.hero>section{z-index:1}
+.meta{gap:14px;flex-wrap:wrap;color:var(--quiet);font-size:13px;display:flex;align-items:center}
+.pill{font-size:12px;font-weight:550;padding:4px 10px;color:var(--gold);background:var(--warm);border:1px solid color-mix(in srgb,var(--gold) 26%,transparent);border-radius:20px;gap:7px}
+.pill::before{content:'';width:6px;height:6px;background:currentColor;border-radius:50%}
+h1{font-size:clamp(76px,8.1vw,104px);font-weight:650;line-height:1.12;letter-spacing:-.052em;margin:14px 0 13px;font-variant-numeric:lining-nums;overflow-wrap:anywhere}
+h1 span{color:var(--gold);margin-right:.045em}
+#title{letter-spacing:-.03em;font-size:clamp(22px,2.1vw,28px);line-height:1.32;font-weight:600}
+#summary{max-width:510px;color:var(--quiet);margin-top:10px;line-height:1.8;text-wrap:pretty;font-size:15px}
+.orbit{position:relative;width:100%;aspect-ratio:470/295;background:radial-gradient(ellipse closest-side at center,var(--orb),transparent 95%);isolation:isolate}
+.orbit>svg{width:100%;height:100%;position:absolute;inset:0;z-index:-1;color:var(--wire)}
+.orbit button{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);color:var(--sub);aspect-ratio:1}
+.orbit button svg{width:100%;height:auto}
+.orbit button:first-of-type,.orbit button:hover,.orbit button.on{color:var(--gold);filter:drop-shadow(0 0 14px color-mix(in srgb,var(--gold) 26%,transparent))}
+.orbit button:not(:first-of-type){transition:color .24s}
+.group{padding:26px 0 30px;border-block:1px solid var(--rule)}
+.install{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.install p{font-size:13px;color:var(--quiet)}
+.install h2{margin-right:5px}
+.switch{display:flex;align-items:center;gap:2px;background:var(--panel);padding:3px;border-radius:9px;border:1px solid var(--rule);font-size:13px;color:var(--quiet)}
+.switch button{padding:5px 17px;border-radius:6px;font-weight:500}
+.switch [aria-pressed=true]{background:var(--well);color:var(--ink);box-shadow:0 1px 4px #0001}
+.cmd{border:1px solid var(--rule);border-radius:12px;margin-top:15px;background:var(--panel);height:64px;padding:0 19px;gap:15px;overflow:hidden}
+.cmd select{font-size:14px;color:var(--sub);min-height:36px}
+.cmd code{border-left:1px solid var(--rule);font-size:15px;flex:1;padding-left:20px;white-space:nowrap}
+.cmd code:before{content:'$';color:var(--quiet);margin-right:12px;user-select:none}
+#ver{color:var(--gold)}
+#args{white-space:nowrap}
+.cmd code:first-child{border-left:0;padding-left:0}
+.act{font-size:13px;font-weight:500;color:var(--sub);justify-content:center}
+#copy{min-width:60px;min-height:36px}
+.section-head{padding:32px 0 19px;gap:8px;flex-wrap:wrap}
+#count{font-size:14px;font-weight:500;color:var(--gold);font-variant-numeric:tabular-nums}
+#tip{font-size:13px;color:var(--quiet)}
+#play{color:var(--gold);min-height:30px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+article,.invite{position:relative;border:1px solid var(--rule);border-radius:16px;background:var(--panel);min-width:0}
+article{transition:border-color .25s,background-color .25s;display:flex;flex-direction:column}
+article:hover,article.active{border-color:color-mix(in srgb,var(--gold) 48%,transparent);background:var(--warm)}
+.item{display:block;width:100%;text-align:left;padding:21px 21px 14px;flex:1;border-radius:15px}
+.art{gap:19px}
+.icon{width:56px;height:56px;display:grid;place-items:center;flex:none}
+.item:hover .icon,.item:focus-visible .icon,article.active .icon{color:var(--gold)}
+.name{min-width:0;display:block}
+.name strong{display:block;color:var(--ink);font-size:17px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.name small,.description{display:block;font-size:13px;color:var(--quiet)}
+.name small{margin-top:4px;font-size:12px;overflow-wrap:anywhere}
+.description{color:var(--sub);margin-top:13px;line-height:1.6}
+.who{justify-content:space-between;gap:8px;margin:0 21px;padding:12px 0 15px;border-top:1px solid var(--rule);color:var(--quiet);font-size:12px;flex-wrap:wrap}
+.agent,.profile{gap:7px}
+.agent-logo{width:15px;height:15px}
+.avatar{width:19px;height:19px;border-radius:50%;object-fit:cover;background:var(--well);display:grid;place-items:center;font-size:11px;font-weight:bold;line-height:1;box-shadow:0 0 0 1px var(--rule)}
+.invite{display:flex;align-items:flex-start;justify-content:center;flex-direction:column;gap:9px;padding:24px 28px;border-style:dashed;background:transparent}
+.invite span{font-weight:550;font-size:17px}.invite small{font-size:13px;color:var(--quiet)}
+.invite svg{margin-bottom:7px;color:var(--gold)}
+#people{margin-top:32px;padding:20px 0 26px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+#people .avatar{width:28px;height:28px}
+#people small{color:var(--quiet);font-size:13px}
+footer{padding:21px 0 42px;border-top:1px solid var(--rule);display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+footer .line{gap:21px;flex-wrap:wrap}
+#baseline{font-size:12px}
+@media(max-width:940px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{min-height:300px;padding-block:28px}.hero>section{padding-right:14px}
+ .item{padding:18px 16px 13px}.who{margin:0 16px}
+}
+@media(max-width:740px){
+ header{height:62px}.crumb,#tip,nav a span{display:none}nav{gap:14px}main{width:90%}
+ .hero{grid-template-columns:1fr;padding:28px 0 10px}.hero>section{padding-right:0}
+ h1{font-size:74px;margin:10px 0}#summary{font-size:14px}
+ .orbit{width:min(100%,380px);justify-self:center}
+ .group{padding:20px 0}.switch{width:100%}.switch button{flex:auto;padding:6px 8px}
+ .install .line{flex-wrap:wrap;gap:6px 9px}.install p{font-size:12px}.cmd{position:relative;flex-wrap:wrap;gap:5px;padding:8px 12px 14px;height:auto}
+ .cmd code{order:3;width:100%;flex-basis:100%;padding:0;border:0;font-size:13px;white-space:normal;overflow-wrap:anywhere}
+ .cmd code:before{margin-right:7px}.section-head{padding:25px 0 14px}
+}
+@media(max-width:600px){
+ .grid{grid-template-columns:1fr;gap:10px}.who{padding:10px 0 12px}
+ .art{gap:15px}.item{padding:15px 16px 10px}.description{margin-top:8px}
+ .invite{padding:16px;gap:4px}.invite svg{display:none}#people{gap:12px;margin-top:14px}
+ .icon{width:50px;height:50px}.icon svg{width:44px;height:44px}
+ .hero .meta{gap:10px;font-size:12px}h2{font-size:21px}footer .line{gap:15px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}#play{display:none}}
+</style>
+</head><body><main>
+<header>
+  <div class="line"><a class="wordmark" id="brand" target="_blank" rel="noopener">vulpes<b>ICONS</b></a><span class="crumb" data-t="发布说明|Release notes"></span></div>
+  <nav><button id="locale" aria-label="Switch language">EN</button><button id="mode" aria-label="切换主题"></button><a id="repo" target="_blank" rel="noopener"><span>GitHub</span><i data-a="out"></i></a></nav>
+</header>
+<div class="hero">
+  <section><div class="meta"><span id="state" class="pill"></span><span id="stats"></span></div>
+    <h1 id="version"></h1><p id="title"></p><p id="summary"></p>
+  </section>
+  <div class="orbit" id="orbit"></div>
+</div>
+<section class="group">
+  <div class="install"><div class="line"><h2 data-t="安装|Installation"></h2><p id="notice"></p></div>
+  <div class="switch" id="targets" role="group" aria-label="Framework"><button data-id="1">React</button><button data-id="2">Vue</button><button data-id="0">JavaScript</button></div></div>
+  <div class="cmd"><select id="pm" aria-label="Package manager"><option>npm</option><option>pnpm</option><option>yarn</option><option>bun</option></select>
+    <code><span id="add"></span><span id="ver"></span><span id="args"></span></code>
+    <button class="act" id="copy"><i data-a="copy"></i><span data-t="复制|Copy"></span></button></div>
+</section>
+<section><div class="row section-head"><div class="line"><h2 data-t="图标预览|Icon previews"></h2><span id="count"></span></div>
+  <div class="line"><span id="tip" data-t="悬停看预告，点击播放完整动作|Hover for a preview, click for the full motion"></span>
+  <button class="act" id="play"><i data-a="play"></i><span data-t="依次播放|Play all"></span></button></div></div>
+  <div class="grid" id="icons"></div>
+</section>
+<section id="people"></section>
+<footer><a id="baseline" class="mono"></a><div class="line"><a id="catalog" data-t="全部图标|All icons"></a><a id="changes"><span data-t="完整变更|Full changelog"></span><i data-a="out"></i></a></div></footer>
+</main>
+<script>/* ENGINE */</script>
+<script>
+const d = /* DATA */
+const skill = d.kind === 'skill'
+const $ = id => document.getElementById(id)
+const symbols = {
+  sun:'M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6.5 6.5M17.5 17.5L19 19M5 19L6.5 17.5M17.5 6.5L19 5M17 12a5 5 0 1 1-10 0a5 5 0 1 1 10 0',
+  moon:'M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z',
+  out:'M6 18L18 6M7 6H18V17', play:'M6 4L20 12L6 20Z', plus:'M5 12H19M12 5V19',
+  copy:'M9 9h12v12H9zM15 6V3H3v12h3', tick:'M4 12L9 17L20 6'
+}
+const symbol=(id,size=17)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${symbols[id]}"/></svg>`
+const text = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+let lang=Number(new URLSearchParams(location.search).get('lang')==='en'), target=skill?0:1
+if(skill){
+  $('brand').innerHTML='motion<b>ICON</b>'
+  $('targets').setAttribute('aria-label','Install scope')
+  $('targets').innerHTML='<button data-id="0" data-t="当前用户|Current user"></button><button data-id="1" data-t="当前项目|Current project"></button>'
+  $('pm').remove()
+  $('catalog').dataset.t='技能说明|Skill guide'
+  document.querySelector('.section-head h2').dataset.t='功能预览|Feature previews'
+}
+let timers=[], clean=[], cards=[], copyTimer
+const t = (zh,en) => lang ? en : zh
+const person = name => {
+  if (!name) return '—'
+  const img = d.avatars[name]
+  return `<a class="profile" href="https://github.com/${name}" target="_blank" rel="noopener">${img ? '<img class="avatar" alt="" src="'+img+'">' : '<span class="avatar">'+name[0].toUpperCase()+'</span>'}@${name}</a>`
+}
+function command() {
+  if (skill) {
+    const [name,args]=d.commands[target].split('@'+d.version)
+    $('add').textContent=name
+    $('ver').textContent='@'+d.version
+    $('args').textContent=args
+  } else {
+    const pm=$('pm').value
+    $('add').textContent=pm+(pm==='npm'?' i ':' add ')+d.packages[target]
+    $('ver').textContent='@'+d.version
+  }
+  document.querySelectorAll('[data-id]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.id===target)))
+  resetCopy()
+}
+function resetCopy() {
+  clearTimeout(copyTimer)
+  $('copy').innerHTML=symbol('copy')+t('复制','Copy')
+}
+$('copy').onclick=async()=>{
+  const value=$('add').parentNode.textContent
+  let copied=false
+  try { await navigator.clipboard.writeText(value); copied=true } catch {
+    const range=document.createRange()
+    range.selectNodeContents($('add').parentNode)
+    const sel=getSelection()
+    sel.removeAllRanges()
+    sel.addRange(range)
+    copied=document.execCommand('copy')
+    if (copied) sel.removeAllRanges()
+  }
+  $('copy').innerHTML=copied ? symbol('tick')+t('已复制','Copied') : t('请手动复制','Select & copy')
+  clearTimeout(copyTimer)
+  copyTimer=setTimeout(resetCopy,1600)
+}
+if(!skill) $('pm').onchange=command
+$('targets').onclick=e=>{if(e.target.dataset.id){ target=+e.target.dataset.id; command() }}
+$('mode').innerHTML=symbol('sun',19)
+$('mode').onclick=()=>{$('mode').innerHTML=symbol(document.documentElement.classList.toggle('light')?'moon':'sun',19)}
+$('locale').onclick=()=>{lang=1-lang;render()}
+const url = file => d.url+'/blob/'+d.ref+'/'+file
+function attach(btn,r) {
+  const svg=btn.querySelector('svg')
+  clean.push(Vulpes.attachIcon(svg,r.icon))
+  const flash=()=>{
+    const box=btn.closest('article')||btn
+    const cls=box===btn?'on':'active'
+    box.classList.add(cls)
+    timers.push(setTimeout(()=>box.classList.remove(cls),1000*r.frames[1]/60+70))
+  }
+  btn.addEventListener('click',flash)
+  return ()=>{if(Vulpes.playIcon(svg,'click'))flash()}
+}
+function orbit(){
+  const box=$('orbit')
+  box.innerHTML=`<svg viewBox="0 0 470 295" fill="none" aria-hidden="true">
+    <g transform="rotate(-16 235 148)" stroke="currentColor">
+      <ellipse cx="235" cy="148" rx="197" ry="109" stroke-dasharray="2 6"/>
+      <ellipse cx="235" cy="148" rx="149" ry="77" stroke-opacity=".57"/>
+      <ellipse cx="235" cy="148" rx="222" ry="131" stroke-opacity=".32"/>
+      <path d="M10 148H460" stroke-opacity=".28" stroke-dasharray="2 7"/>
+    </g>
+    <g fill="var(--gold)"><circle cx="64" cy="227" r="2.5"/><circle cx="341" cy="43" r="2.5"/><circle cx="372" cy="159" r="2"/></g>
+  </svg>`
+  const positions=[[235,147,105],[96,94,35],[375,192,38],[218,37,30],[148,231,31],[404,78,30],[47,162,25],[300,245,31],[300,78,24],[171,181,24],[442,131,24]]
+  const buttons=[]
+  d.rows.filter(r=>r.status!=='removed').slice(0,positions.length).forEach((r,i)=>{
+    const b=document.createElement('button'), [x,y,w]=positions[i]
+    b.style.cssText=`left:${x/4.7}%;top:${y/2.95}%;width:${w/4.7}%`
+    b.title=r.component
+    b.setAttribute('aria-label',r.component)
+    b.innerHTML=Vulpes.renderIcon(r.icon,{size:w,strokeWidth:i===0?1.12:1.5,uid:'h'+i})
+    box.append(b)
+    buttons.push(attach(b,r))
+  })
+  if(!reduce.matches&&buttons.length) {
+    timers.push(setTimeout(buttons[0],520))
+    timers.push(setInterval(buttons[0],4700))
+  }
+}
+function render(){
+  for(const id of timers) clearTimeout(id)
+  for(const fn of clean) fn()
+  timers=[];clean=[];cards=[]
+  document.documentElement.lang=t('zh-CN','en')
+  document.title=`${skill?'vulpes-icons-skill':'vulpes-icons'} ${d.tag} · ${d.title[lang]}`
+  $('locale').textContent=t('EN','中文')
+  $('mode').setAttribute('aria-label',t('切换主题','Switch theme'))
+  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=el.dataset.t.split('|')[lang])
+  document.querySelectorAll('[data-a]').forEach(el=>el.innerHTML=symbol(el.dataset.a))
+  $('brand').href=d.url
+  $('repo').href=d.url
+  $('state').textContent=d.draft?t('发布草稿','Draft'):t('正式版','Release')
+  const n=d.rows.filter(r=>r.status==='added').length
+  $('stats').textContent=t(`新增 ${n} 个图标　·　共 ${d.count} 个`,`${n} new icons　·　${d.count} total`)
+  $('version').innerHTML='<span>v</span>'+d.version
+  $('title').textContent=d.title[lang]
+  $('summary').textContent=d.summary[lang]
+  $('notice').textContent=d.draft?t('此版本尚未发布，发版后可使用以下命令。','These commands are for use after publication.') : ''
+  $('baseline').textContent='v'+d.previous+' → '+d.tag
+  $('baseline').href=d.compare
+  $('changes').href=d.compare
+  $('catalog').href=url(skill?'skills/motion-icon/SKILL.md':'ICONS.md')
+  if(skill) {
+    $('stats').textContent='vulpes-icons-skill　·　Node.js ≥ 22.20'
+    if(d.sample){
+      $('state').textContent=t('排版样例','Preview')
+      $('notice').textContent=t('来自已发布的 npm 版本。','Based on the published npm package.')
+    }
+  }
+  command()
+  orbit()
+  $('count').textContent=d.rows.length
+  $('icons').replaceChildren()
+  for (const [i,r] of d.rows.entries()) {
+    const el=document.createElement('article')
+    const by=r.credit?.github, agent=r.credit?.agent
+    const caption=r.description[lang+1]||r.key
+    const action=r.status==='removed'?t('移除','Removed'):r.status==='changed'?t('调整','Updated'):''
+    const sub=skill&&lang?r.path.split('/').at(-1):lang?r.key:r.component
+    el.innerHTML=`<button class="item" aria-label="${text(r.component)}" title="${text(r.key)} · ${r.frames.join(' / ')} f">
+      <span class="art"><span class="icon">${Vulpes.renderIcon(r.icon,{size:50,uid:'c'+i,strokeWidth:1.5})}</span>
+      <span class="name"><strong>${text(lang?r.component:r.description[0])}</strong><small class="mono">${action? action+' · ':''}${text(sub)}</small></span></span>
+      <span class="description">${text(caption)}</span></button>
+      <div class="who">${person(by)}<span class="agent">${r.agentLogo||''} ${text(agent||'')}</span></div>`
+    $('icons').append(el)
+    cards.push(attach(el.querySelector('button'),r))
+  }
+  const invite=document.createElement('a')
+  invite.className='invite'
+  invite.href=url(t('CONTRIBUTING.zh-CN.md','CONTRIBUTING.md'))
+  invite.innerHTML=symbol('plus',24)+'<span>'+t('一起画下一个','Draw the next one')+' ↗</span><small>'+t('查看图标制作与贡献指南','Read the contributor guide')+'</small>'
+  if(!skill) $('icons').append(invite)
+  const names=new Set(d.rows.map(r=>r.credit?.github).filter(Boolean))
+  $('people').innerHTML='<h2>'+t('贡献者','Contributors')+'</h2>'+Array.from(names,name=>{
+    const num=d.rows.filter(r=>r.credit?.github===name).length
+    return '<div class="line">'+person(name)+'<small>'+num+(skill?t(' 项功能',num===1?' feature':' features'):t(' 个图标',num===1?' icon':' icons'))+'</small></div>'
+  }).join('')
+}
+let plays=[]
+$('play').onclick=()=>{
+  if(reduce.matches)return
+  plays.forEach(clearTimeout)
+  plays=cards.map((play,i)=>setTimeout(play,180*i))
+}
+$('locale').addEventListener('click',()=>plays.forEach(clearTimeout))
+render()
+</script>
+<!-- /* NOTICES */ -->
+</body></html>

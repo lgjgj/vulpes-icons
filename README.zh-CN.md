@@ -2,22 +2,25 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/images/logo-dark.svg">
-  <img src="./docs/images/logo-light.svg" width="340" alt="vulpes-icons 的标志：名字居中，外面三圈小线条图标由内向外渐淡、缓缓转动；内圈图标轮流放大、变成金色，演一遍点击时的小故事。">
+  <img src="./docs/images/logo-light.svg" width="272" alt="vulpes-icons 的标志：名字居中，外面三圈小线条图标由内向外渐淡、缓缓转动；内圈图标轮流放大、变成金色，演一遍点击时的小故事。">
 </picture>
+
+<p align="center">
+<a href="https://www.npmjs.com/package/vulpes-icons-react"><img src="https://img.shields.io/npm/v/vulpes-icons-react?style=flat-square&amp;labelColor=25282f&amp;label=vulpes-icons-react&amp;logo=react&amp;logoColor=61dafb&amp;color=16759f" alt="vulpes-icons-react on npm"></a>
+<a href="https://www.npmjs.com/package/vulpes-icons-vue"><img src="https://img.shields.io/npm/v/vulpes-icons-vue?style=flat-square&amp;labelColor=25282f&amp;label=vulpes-icons-vue&amp;logo=vuedotjs&amp;logoColor=47ce95&amp;color=168260" alt="vulpes-icons-vue on npm"></a>
+<a href="https://www.npmjs.com/package/vulpes-icons"><img src="https://img.shields.io/npm/v/vulpes-icons?style=flat-square&amp;labelColor=25282f&amp;label=vulpes-icons&amp;logo=npm&amp;logoColor=ffffff&amp;color=ae454a" alt="vulpes-icons on npm"></a>
+<a href="./LICENSE"><img src="https://img.shields.io/npm/l/vulpes-icons?style=flat-square&amp;labelColor=25282f&amp;label=License&amp;color=626775" alt="MIT License"></a>
+<a href="https://github.com/patton174/vulpes-icons/stargazers"><img src="https://img.shields.io/github/stars/patton174/vulpes-icons?style=flat-square&amp;labelColor=25282f&amp;logo=github&amp;logoColor=white&amp;label=Stars&amp;color=e6b75d" alt="GitHub Stars"></a>
+</p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/images/hero-zh-dark.svg">
-  <img src="./docs/images/hero-zh-light.svg" width="880" alt="vulpes-icons：会把按钮用途演出来的线条图标。二十二个图标从左到右依次演出点击时的小故事。">
+  <img src="./docs/images/hero-zh-light.svg" width="100%" alt="22 个动态图标从左到右依次播放点击动画。">
 </picture>
 
-[官网](https://patton174.github.io/vulpes-icons/) · [全部 128 个图标](./ICONS.md) · [自己做](https://github.com/patton174/vulpes-icons-skill) · [参与贡献](./CONTRIBUTING.zh-CN.md) · [English](./README.md)
-
-<p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-react-dark.svg"><img src="./docs/images/badge-react-light.svg" height="22" alt="vulpes-icons-react on npm"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-vue-dark.svg"><img src="./docs/images/badge-vue-light.svg" height="22" alt="vulpes-icons-vue on npm"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-core-dark.svg"><img src="./docs/images/badge-core-light.svg" height="22" alt="vulpes-icons on npm"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-licence-dark.svg"><img src="./docs/images/badge-licence-light.svg" height="22" alt="licence: MIT"></picture>
-</p>
+<!-- nav:start -->
+<p align="center"><a href="https://patton174.github.io/vulpes-icons/"><img src="./docs/images/nav-site-zh.svg" width="13%" height="48" alt="官网"></a><a href="./ICONS.md"><img src="./docs/images/nav-all-zh.svg" width="19%" height="48" alt="图标库 (128)"></a><a href="https://github.com/patton174/vulpes-icons-skill"><img src="./docs/images/nav-make-zh.svg" width="21%" height="48" alt="自己做"></a><a href="./CONTRIBUTING.zh-CN.md"><img src="./docs/images/nav-join-zh.svg" width="19%" height="48" alt="参与贡献"></a><a href="./README.md"><img src="./docs/images/nav-lang-zh.svg" width="13%" height="48" alt="English"></a></p>
+<!-- nav:end -->
 
 </div>
 

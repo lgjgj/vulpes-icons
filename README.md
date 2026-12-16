@@ -2,22 +2,25 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/images/logo-dark.svg">
-  <img src="./docs/images/logo-light.svg" width="340" alt="The vulpes-icons logo: the name in the middle of three rings of small line icons that fade outwards and slowly turn; one at a time an inner icon swells, turns gold and acts out its click.">
+  <img src="./docs/images/logo-light.svg" width="272" alt="The vulpes-icons logo: the name in the middle of three rings of small line icons that fade outwards and slowly turn; one at a time an inner icon swells, turns gold and acts out its click.">
 </picture>
+
+<p align="center">
+<a href="https://www.npmjs.com/package/vulpes-icons-react"><img src="https://img.shields.io/npm/v/vulpes-icons-react?style=flat-square&amp;labelColor=25282f&amp;label=vulpes-icons-react&amp;logo=react&amp;logoColor=61dafb&amp;color=16759f" alt="vulpes-icons-react on npm"></a>
+<a href="https://www.npmjs.com/package/vulpes-icons-vue"><img src="https://img.shields.io/npm/v/vulpes-icons-vue?style=flat-square&amp;labelColor=25282f&amp;label=vulpes-icons-vue&amp;logo=vuedotjs&amp;logoColor=47ce95&amp;color=168260" alt="vulpes-icons-vue on npm"></a>
+<a href="https://www.npmjs.com/package/vulpes-icons"><img src="https://img.shields.io/npm/v/vulpes-icons?style=flat-square&amp;labelColor=25282f&amp;label=vulpes-icons&amp;logo=npm&amp;logoColor=ffffff&amp;color=ae454a" alt="vulpes-icons on npm"></a>
+<a href="./LICENSE"><img src="https://img.shields.io/npm/l/vulpes-icons?style=flat-square&amp;labelColor=25282f&amp;label=License&amp;color=626775" alt="MIT License"></a>
+<a href="https://github.com/patton174/vulpes-icons/stargazers"><img src="https://img.shields.io/github/stars/patton174/vulpes-icons?style=flat-square&amp;labelColor=25282f&amp;logo=github&amp;logoColor=white&amp;label=Stars&amp;color=e6b75d" alt="GitHub Stars"></a>
+</p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/images/hero-en-dark.svg">
-  <img src="./docs/images/hero-en-light.svg" width="880" alt="vulpes-icons: line icons that act out what they do. Twenty-two icons play their click stories in a wave from left to right.">
+  <img src="./docs/images/hero-en-light.svg" width="100%" alt="Twenty-two vulpes-icons animations play in a wave from left to right.">
 </picture>
 
-[Website](https://patton174.github.io/vulpes-icons/) · [All 128 icons](./ICONS.md) · [Make your own](https://github.com/patton174/vulpes-icons-skill) · [Contribute](./CONTRIBUTING.md) · [中文](./README.zh-CN.md)
-
-<p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-react-dark.svg"><img src="./docs/images/badge-react-light.svg" height="22" alt="vulpes-icons-react on npm"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-vue-dark.svg"><img src="./docs/images/badge-vue-light.svg" height="22" alt="vulpes-icons-vue on npm"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-core-dark.svg"><img src="./docs/images/badge-core-light.svg" height="22" alt="vulpes-icons on npm"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/badge-licence-dark.svg"><img src="./docs/images/badge-licence-light.svg" height="22" alt="licence: MIT"></picture>
-</p>
+<!-- nav:start -->
+<p align="center"><a href="https://patton174.github.io/vulpes-icons/"><img src="./docs/images/nav-site-en.svg" width="13%" height="48" alt="Website"></a><a href="./ICONS.md"><img src="./docs/images/nav-all-en.svg" width="19%" height="48" alt="All icons (128)"></a><a href="https://github.com/patton174/vulpes-icons-skill"><img src="./docs/images/nav-make-en.svg" width="21%" height="48" alt="Make your own"></a><a href="./CONTRIBUTING.md"><img src="./docs/images/nav-join-en.svg" width="19%" height="48" alt="Contribute"></a><a href="./README.zh-CN.md"><img src="./docs/images/nav-lang-en.svg" width="13%" height="48" alt="中文"></a></p>
+<!-- nav:end -->
 
 </div>
 

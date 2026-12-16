@@ -124,7 +124,7 @@ npm run site       # 官网，输出到 site/dist/
 1. 等机器人的评论。检查没过的一律不合并，请贡献者修好。
 2. 看动图，按[上面的标准](#什么样的图标会被合并)判断故事。
 3. Squash 合并。`refresh` 工作流会重新生成 `ICONS.md` 和 `THIRD-PARTY.md` 并提交。
-4. 攒够了再发版：改版本号，`npm run build && npm test`，逐个包 `npm publish`（要过双重验证）。
+4. 先预览[发布说明](./docs/RELEASING.md)。正式发版时，三个 npm 包、带注释的 Git 标签和 GitHub Release 使用同一版本号。
 5. 更新官网：`npm run site`，再把 `site/dist` 推到 `gh-pages` 分支。
 
 `node scripts/upstream.mjs --verify` 会拿每张原图和图标库现在的画法比对。图标库重画了某个图标时，更新原图（`node scripts/upstream.mjs <图标库>/<名字> --write`），再看动作是否还合适。

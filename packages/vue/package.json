@@ -1,6 +1,6 @@
 {
   "name": "vulpes-icons-vue",
-  "version": "0.1.0",
+  "version": "0.2.1",
   "type": "module",
   "sideEffects": false,
   "license": "MIT",
@@ -48,7 +48,7 @@
     }
   },
   "dependencies": {
-    "vulpes-icons": "^0.1.0"
+    "vulpes-icons": "^0.2.1"
   },
   "peerDependencies": {
     "vue": ">=3.3"

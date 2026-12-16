@@ -3,10 +3,11 @@
 // (planTracks + stylesAt), then written as CSS keyframes (transforms, opacity, strokes) and SMIL (path shapes and
 // widths, which CSS cannot animate in Safari).
 //   node scripts/motion-svg.mjs <library>/<name> [--out file.svg]   one icon: original · hover · click · small sizes
-//   node scripts/motion-svg.mjs --readme [--out-dir docs/images]     the README pictures: logo, banner, feature icons, badges
-//                                                                    (light and dark; run again after a release for the versions)
+//   node scripts/motion-svg.mjs --readme [--out-dir docs/images]     README artwork and navigation links
+// Shields.io supplies the published versions and star count directly in the READMEs.
 import fs from 'node:fs'
 import path from 'node:path'
+import { HEADER, LABEL_HEIGHT, replaceBlock } from './readme-labels.mjs'
 import { planTracks, spanOf } from '../packages/core/dist/plan.js'
 import { nodes, parseSvg, stylesAt } from '../packages/core/dist/sim.js'
 import { iconBody } from '../packages/core/dist/render.js'
@@ -114,16 +115,15 @@ export function reviewCard(def, prototype, { ink = '#18181b', muted = '#71717a',
 }
 
 /**
- * The README banner, under the logo: one line, and rows of icons acting out their clicks in a wave from left to
+ * The README banner below the package badges. Rows of icons act out their clicks in a wave from left to
  * right. Each icon is muted at rest and turns gold while it plays, so the eye follows the wave; then a pause.
  */
-export function heroBanner(defs, { muted, sub, gold, tagline, cols = 11, size = 26, gap = 46, step = 12, rowLag = 6 }) {
+export function heroBanner(defs, { muted, gold, cols = 11, size = 26, gap = 46, step = 12, rowLag = 6 }) {
   const W = 880
-  const lead = 30
-  const tail = 110
+  const lead = HEADER.wave
   const rows = Math.ceil(defs.length / cols)
   const delays = defs.map((_, i) => lead + (i % cols) * step + Math.floor(i / cols) * rowLag)
-  const total = Math.max(...defs.map((d, i) => delays[i] + spanOf(d.click))) + tail
+  const total = HEADER.frames
   const dur = `${+(total / FPS).toFixed(4)}s`
   const loops = defs.map((d, i) => loop(d, 'click', { uid: `i${i}`, lead: delays[i], total }))
   // gold as the story starts, fading back while it plays on: a narrow gold band sweeps across, not a block
@@ -136,19 +136,17 @@ export function heroBanner(defs, { muted, sub, gold, tagline, cols = 11, size = 
     .join('')
   const rowW = cols * size + (cols - 1) * gap
   const x0 = (W - rowW) / 2
-  const y0 = 64
+  const y0 = 18
   const rowGap = 30
-  const H = y0 + rows * size + (rows - 1) * rowGap + 24
+  const H = y0 * 2 + rows * size + (rows - 1) * rowGap
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><style>${loops.map((l) => l.css).join('')}${lit}</style>` +
-    `<text x="${W / 2}" y="24" text-anchor="middle" font-size="17" letter-spacing=".4" fill="${sub}" ${FONT}>${esc(tagline)}</text>` +
     defs.map((d, i) => iconSvg({ x: x0 + (i % cols) * (size + gap), y: y0 + Math.floor(i / cols) * (size + rowGap), size, cls: `i${i}`, stroke: 'currentColor', strokeWidth: 1.5, body: loops[i].body })).join('') +
     '</svg>\n'
   )
 }
 // the banner's icons: strong click stories, alternating shapes so neighbours look different
 export const HERO = ['bell', 'send', 'heart', 'settings', 'trash-2', 'download', 'search-sparkles', 'rocket', 'sun', 'layers', 'wand-sparkles', 'copy', 'lock', 'mic', 'star', 'refresh-cw', 'folder-open', 'mail', 'camera', 'pin', 'moon', 'check']
-export const TAGLINES = { en: 'Line icons that act out what they do.', zh: '会把按钮用途演出来的线条图标' }
 
 // seeded, so the pictures come out the same on every run and only change when the code does
 function seeded(seed) {
@@ -186,7 +184,7 @@ export function logoMark(byName, { rings = LOGO_RINGS, theme = 'dark', title = '
   const C = S / 2
   const BIG = 2 // how much an icon in the spotlight swells
   const GROW = 14
-  const REST0 = 110 // the rings sweep in over this the first time
+  const REST0 = HEADER.logo // wait for the rings to settle
   const random = seeded(7)
   const f2 = (n) => +n.toFixed(2)
   const EASE = 'animation-timing-function:cubic-bezier(.45,0,.2,1)'
@@ -199,9 +197,9 @@ export function logoMark(byName, { rings = LOGO_RINGS, theme = 'dark', title = '
   for (const k of order) {
     const len = Math.max(56, 8 + spanOf(byName(inner[k]).click) + 4)
     slots[k] = { at: t, end: t + len }
-    t += len
+    t += HEADER.frames // reserve one spotlight per header cycle
   }
-  const total = t + GROW + 40
+  const total = HEADER.frames * order.length
   const dur = `${+(total / FPS).toFixed(4)}s`
   let css = `@keyframes spin{to{rotate:360deg}}`
   let body = ''
@@ -265,7 +263,7 @@ export function logoMark(byName, { rings = LOGO_RINGS, theme = 'dark', title = '
  * turning gold while it acts out its click, so the eye walks down the list instead of everything moving at once.
  */
 export function featureIcon(def, { ink, gold, index = 0, count = 1, size = 28, pad = 8 }) {
-  const SLOT = 80
+  const SLOT = 114
   const lead = 50 + index * SLOT
   const total = 50 + count * SLOT + 90
   const span = spanOf(def.click)
@@ -278,40 +276,140 @@ export function featureIcon(def, { ink, gold, index = 0, count = 1, size = 28, p
 }
 export const FEATURES = ['plug', 'layers', 'box', 'activity', 'hand', 'pen-line']
 
-// Verdana advance widths at 11 px, near enough: textLength pins the text to its box
-const ADVANCE = { ' ': 3.9, '.': 3.9, ',': 3.9, '-': 4.6, '+': 9.2, i: 3, l: 3, j: 3.8, f: 3.9, t: 4.3, r: 4.7, I: 4.6, c: 5.7, s: 5.7, z: 5.8, m: 10.7, w: 9, M: 9.3, W: 11 }
-const textWidth = (s) => [...s].reduce((a, ch) => a + (ADVANCE[ch] ?? (/[A-Z]/.test(ch) ? 7.6 : /\d/.test(ch) ? 7 : 6.7)), 0)
-
-/**
- * A README badge in black and gold (or ivory and gold on a light page), to go with the logo: a pill, a gold hairline, the value in gold, a faint
- * sheen passing over now and then (`n` staggers it along a row). Drawn here rather than on shields.io, which only
- * does flat colours, so a version badge has to be made again after a release (`--readme`).
- */
-export const BADGE_THEMES = {
-  dark: { label: '#141413', value: '#1f1d19', text: '#a8a29a', gold: ['#fbeab0', '#e8bf5e', '#d9a842', '#b9882c'], rim: ['#f3d68a', '#a87b2a', '#e6c06a'], sheen: 0.18 },
-  light: { label: '#fbfaf7', value: '#fbf3df', text: '#6b665e', gold: ['#c99a3a', '#a8741a', '#9a6812', '#7a5312'], rim: ['#e3c272', '#b8862b', '#d9b45e'], sheen: 0.7 }
+// Each link is a transparent SVG with a leading glyph. The leftmost glyph
+// and the trailing edge of the language name align with the icon grid.
+export function navLabel(icon, [label, compact, textWidth], index, layout) {
+  let def = icon
+  // Keep the falling top layer inside the link without changing the library.
+  if (icon.name === 'layers') {
+    def = structuredClone(icon)
+    const drop = def.click.find(t => t.p === 'drop' && t.prop === 'y')
+    for (const key of drop?.k ?? []) {
+      if (key[1] >= -5) continue
+      const distance = -5 - key[1]
+      key[1] = -5 - distance / (1 + 0.11 * distance)
+    }
+  }
+  const { origin, offset, markX, compactAt, shortAt, phoneAt, end, count, alt } = layout
+  const start = HEADER.nav + index * HEADER.navStep
+  const total = HEADER.frames
+  const at = f => pct(start + f, total)
+  const dur = `${total / FPS}s`
+  const uid = 'nav' + index
+  const anim = loop(def, 'click', { uid, lead: start + 4, total })
+  const glyph = (cls, body) => iconSvg({ x: -13, y: -13, size: 26, cls, stroke: 'currentColor', strokeWidth: 1.5, body })
+  const textX = offset + 32
+  const labelPosition = end ? 'x="-1" text-anchor="end"' : 'x="' + textX + '"'
+  // Keep the short labels horizontal as well. Outer labels are flush
+  // with the row edges and the inner ones centre on their flexible anchors.
+  const shortWidth = Math.round([...compact].reduce((w, c) => w + (/[^\x00-\x7f]/.test(c) ? 11.5 : /[iltI]/.test(c) ? 3.5 : /[A-Z]/.test(c) ? 8 : 6.5), 0))
+  const shortX = index === 0 ? 0 : -(20 + shortWidth) / (end ? 1 : 2)
+  const shortText = end ? 'x="-1" text-anchor="end"' : 'x="' + (shortX + 20) + '"'
+  const number = count == null ? '' : '<text class="count" x="' + (shortX + 24 + shortWidth) + '" y="-1">' + count + '</text>'
+  const suffix = count == null ? '' : `<text class="count" x="${textX + textWidth + 5}" y="-1">${count}</text>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="${LABEL_HEIGHT}" role="img" aria-label="${esc(alt)}">
+<title>${esc(alt)}</title>
+<style>
+:root{--ink:#24252c;--icon:#545763;--accent:#b7790b;--number:#976207}
+@media(prefers-color-scheme:dark){:root{--ink:#ececf0;--icon:#bec1cb;--accent:#f4c36e;--number:#e7b86a}}
+text{font:550 15px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",Helvetica,Arial,sans-serif;fill:var(--ink)}
+.count{font:600 11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--number)}
+${anim.css}
+@keyframes tint{0%,${at(0)},${at(HEADER.navLength)},100%{color:var(--icon)}${at(9)},${at(50)}{color:var(--accent)}}
+@keyframes trace{0%,${at(0)}{transform:translateX(-101%)}${at(20)},${at(44)}{transform:translateX(0)}${at(HEADER.navLength)},100%{transform:translateX(101%)}}
+.mark{color:var(--icon);translate:${markX}px 0;animation:tint ${dur} ease-in-out infinite}
+.trace{fill:var(--accent);transform-box:fill-box;animation:trace ${dur} cubic-bezier(.45,0,.2,1) infinite}
+.compact,.still{display:none}
+@media(max-width:${compactAt}px){.group{scale:.88}}
+@media(max-width:${shortAt}px){
+  .group{scale:1;translate:${count == null ? 0 : -9}px 0}
+  .full{display:none}.compact{display:inline}.compact text{font-size:11.5px}.compact .count{font-size:9px}
+  .mark{translate:${shortX + 9}px 0;scale:.68}
+}
+@media(max-width:${phoneAt}px){
+  .group{scale:.85;translate:${index === 0 || end ? 0 : +((50 - origin) / 2).toFixed(2)}px 0}.compact .count{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.${uid},.trace{display:none}.still{display:inline}}
+</style>
+<svg x="${origin}%" y="50%" width="1" height="1" overflow="visible">
+<g class="group"><g class="mark">${glyph(uid, anim.body)}${glyph('still', def.svg)}</g>
+<g class="full">
+<text ${labelPosition} y="5">${esc(label)}</text>${suffix}
+<svg x="${textX}" y="12" width="${textWidth}" height="2" overflow="hidden"><rect class="trace" width="100%" height="1.5"/></svg>
+</g>
+<g class="compact">
+<text ${shortText} y="4">${esc(compact)}</text>${number}
+<svg x="${shortX + 20}" y="9" width="${shortWidth}" height="2" overflow="hidden"><rect class="trace" width="100%" height="1.5"/></svg>
+</g></g>
+</svg></svg>\n`
 }
 
-export function badge(label, value, n = 0, theme = 'dark') {
-  const T = BADGE_THEMES[theme] ?? fail(`no badge theme ${theme}`)
-  const pad = 8
-  const h = 22
-  const lw = Math.round(textWidth(label) + 2 * pad)
-  const vw = Math.round(textWidth(value) + 2 * pad)
-  const w = lw + vw
-  const at = 60 + n * 3
-  return (
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}: ${esc(value)}">` +
-    `<style>@keyframes s{0%,${at}%{translate:-30px 0}${at + 14}%,100%{translate:${w + 30}px 0}}.s{animation:s 6s cubic-bezier(.4,0,.2,1) infinite}@media (prefers-reduced-motion:reduce){.s{display:none}}</style><defs>` +
-    `<linearGradient id="g" x1="0" y1="0" x2="0" y2="1">${[0, 0.48, 0.52, 1].map((o, k) => `<stop offset="${o}" stop-color="${T.gold[k]}"/>`).join('')}</linearGradient>` +
-    `<linearGradient id="b" x1="0" y1="0" x2="1" y2="1">${T.rim.map((c, k) => `<stop offset="${k / 2}" stop-color="${c}"/>`).join('')}</linearGradient>` +
-    '<linearGradient id="s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".65"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
-    `<clipPath id="r"><rect width="${w}" height="${h}" rx="11"/></clipPath></defs>` +
-    `<g clip-path="url(#r)"><rect width="${w}" height="${h}" fill="${T.label}"/><rect x="${lw}" width="${vw}" height="${h}" fill="${T.value}"/><rect class="s" x="-24" width="22" height="${h}" fill="url(#s)" opacity="${T.sheen}" transform="skewX(-20)"/></g>` +
-    `<rect x=".5" y=".5" width="${w - 1}" height="${h - 1}" rx="10.5" fill="none" stroke="url(#b)"/><line x1="${lw}" y1="5" x2="${lw}" y2="${h - 5}" stroke="#c9973a" stroke-opacity=".4"/>` +
-    `<g font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11" text-rendering="geometricPrecision"><text x="${lw / 2}" y="15" text-anchor="middle" fill="${T.text}" textLength="${lw - 2 * pad}">${esc(label)}</text>` +
-    `<text x="${lw + vw / 2}" y="15" text-anchor="middle" fill="url(#g)" textLength="${vw - 2 * pad}">${esc(value)}</text></g></svg>\n`
-  )
+export const languageLink = width => ({
+  id: 'lang', icon: 'languages', width,
+  en: ['中文', '中文', 30, './README.zh-CN.md'], zh: ['English', 'EN', 51, './README.md']
+})
+
+// Split unused space equally between visible groups, not between hit areas.
+// Each SVG can see only its own viewport. Express its share of the flexible
+// space as a percentage, then subtract its share of the fixed ink widths.
+export function navLayout(links, lang) {
+  const span = links.reduce((sum, link) => sum + link.width, 0)
+  const sizes = links.map(link => 32 + link[lang][2] + (link.count == null ? 0 : 5 + 7 * String(link.count).length))
+  const ink = sizes.reduce((sum, size) => sum + size, 0)
+  // Odd percentage shares meet the same half-pixel rounding boundary at
+  // each breakpoint, keeping all items on the same layout.
+  const breakpoint = links.length === 5 ? 850 : 650
+  let before = 0, used = 0
+  return links.map((link, i) => {
+    const fraction = i / (links.length - 1)
+    const origin = +((span * fraction - before) * 100 / link.width).toFixed(5)
+    const offset = +(used - ink * fraction).toFixed(3)
+    before += link.width
+    used += sizes[i]
+    const alt = link[lang][0] + (link.count == null ? '' : ` (${link.count})`)
+    const end = i === links.length - 1
+    // The icon grid begins one pixel inside the link row at native width.
+    const inset = span === 85 && i === 0 ? 14 : 13
+    return {
+      origin, offset, alt, end, count: link.count,
+      markX: offset + inset,
+      compactAt: breakpoint * link.width / 100,
+      shortAt: (breakpoint - 100) * link.width / 100,
+      phoneAt: 4.5 * link.width
+    }
+  })
+}
+
+// No spaces between anchors: a space could wrap the last link. An explicit
+// --out-dir is an asset-only build and leaves both READMEs alone.
+export function writeNavigation(dir, byName, links, readmeRoot) {
+  for (const [lang, file] of [['en', 'README.md'], ['zh', 'README.zh-CN.md']]) {
+    const layout = navLayout(links, lang)
+    const html = links.map(({ id, icon, width, [lang]: copy }, i) => {
+      const name = `nav-${id}-${lang}.svg`
+      fs.writeFileSync(path.join(dir, name), navLabel(byName(icon), copy, i, layout[i]))
+      return `<a href="${esc(copy[3])}"><img src="./docs/images/${name}" width="${width}%" height="${LABEL_HEIGHT}" alt="${esc(layout[i].alt)}"></a>`
+    }).join('')
+    replaceBlock(readmeRoot, file, 'nav', html)
+  }
+}
+
+export function libraryLinks(count) {
+  return [
+    { id: 'site', icon: 'globe', width: 13,
+      en: ['Website', 'Site', 57, 'https://patton174.github.io/vulpes-icons/'],
+      zh: ['官网', '官网', 30, 'https://patton174.github.io/vulpes-icons/'] },
+    { id: 'all', icon: 'layers', width: 19, count,
+      en: ['All icons', 'Icons', 60, './ICONS.md'],
+      zh: ['图标库', '图标', 45, './ICONS.md'] },
+    { id: 'make', icon: 'wand-sparkles', width: 21,
+      en: ['Make your own', 'Create', 106, 'https://github.com/patton174/vulpes-icons-skill'],
+      zh: ['自己做', '自制', 45, 'https://github.com/patton174/vulpes-icons-skill'] },
+    { id: 'join', icon: 'users-round', width: 19,
+      en: ['Contribute', 'Join', 76, './CONTRIBUTING.md'],
+      zh: ['参与贡献', '贡献', 60, './CONTRIBUTING.zh-CN.md'] },
+    languageLink(13)
+  ]
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
@@ -324,15 +422,14 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     fs.mkdirSync(dir, { recursive: true })
     const lucide = (n) => all.lucide.find((d) => d.name === n) ?? fail(`no lucide/${n}`)
     for (const theme of Object.keys(LOGO_THEMES)) fs.writeFileSync(path.join(dir, `logo-${theme}.svg`), logoMark(lucide, { theme }))
-    const THEMES = { light: { ink: '#18181b', sub: '#52525b', muted: '#a1a1aa', gold: LOGO_THEMES.light.gold }, dark: { ink: '#fafafa', sub: '#a1a1aa', muted: '#71717a', gold: LOGO_THEMES.dark.gold } }
+    const THEMES = { light: { ink: '#18181b', muted: '#a1a1aa', gold: LOGO_THEMES.light.gold }, dark: { ink: '#fafafa', muted: '#71717a', gold: LOGO_THEMES.dark.gold } }
+    const count = Object.values(all).flat().length
+    writeNavigation(dir, lucide, libraryLinks(count), opt('--out-dir') ? undefined : ROOT)
     const hero = HERO.map(lucide)
-    for (const [lang, tagline] of Object.entries(TAGLINES))
-      for (const [theme, colors] of Object.entries(THEMES)) fs.writeFileSync(path.join(dir, `hero-${lang}-${theme}.svg`), heroBanner(hero, { ...colors, tagline }))
+    for (const lang of ['en', 'zh'])
+      for (const [theme, colors] of Object.entries(THEMES)) fs.writeFileSync(path.join(dir, `hero-${lang}-${theme}.svg`), heroBanner(hero, colors))
     FEATURES.forEach((n, index) => { for (const [theme, { ink, gold }] of Object.entries(THEMES)) fs.writeFileSync(path.join(dir, `feature-${n}-${theme}.svg`), featureIcon(lucide(n), { ink, gold, index, count: FEATURES.length })) })
-    const version = (pkg) => 'v' + JSON.parse(fs.readFileSync(path.join(ROOT, 'packages', pkg, 'package.json'), 'utf8')).version
-    const BADGES = { react: ['vulpes-icons-react', version('react')], vue: ['vulpes-icons-vue', version('vue')], core: ['vulpes-icons', version('core')], licence: ['licence', 'MIT'] }
-    Object.entries(BADGES).forEach(([k, [label, value]], n) => { for (const theme of Object.keys(BADGE_THEMES)) fs.writeFileSync(path.join(dir, `badge-${k}-${theme}.svg`), badge(label, value, n, theme)) })
-    console.log(`readme → ${path.relative(ROOT, dir)}: logo-{light,dark}.svg, hero-{en,zh}-{light,dark}.svg, ${FEATURES.length * 2} feature icons, badges ${Object.values(BADGES).map((b) => b.join(' ')).join(', ')}`)
+    console.log(`readme → ${path.relative(ROOT, dir)} · ${count} icons`)
   } else {
     const [lib, name] = (args.find((a) => !a.startsWith('--') && args[args.indexOf(a) - 1] !== '--out') ?? '').split('/')
     const def = all[lib]?.find((d) => d.name === name)

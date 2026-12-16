@@ -1,0 +1,21 @@
+{
+  "base": "84151418be5cca34e3797fbe4568d90459703cfd",
+  "title": ["编辑器工具栏与语言切换", "Editing tools and language switching"],
+  "summary": [
+    "荧光笔划出一道色带，批注里的加号展开成两行字。这次新增了 10 个编辑器图标，还给语言切换按钮做了个小动作，让「文」和 A 换个位置。",
+    "Drag a highlighter across a line or watch a plus unfold into a note. Ten new editor icons are joined by a language switch that lets 文 and A trade places."
+  ],
+  "icons": {
+    "lucide/highlighter": ["高亮", "笔尖划过，留下一道色带。", "The nib sweeps across the line and leaves a trail of ink."],
+    "lucide/message-square-plus": ["添加批注", "气泡弹开，加号变成两行批注。", "The bubble opens and its plus turns into two lines of text."],
+    "lucide/languages": ["切换语言", "「文」和 A 转半圈，交换位置。", "文 and A trade corners, then turn back."],
+    "lucide/bold": ["加粗", "墨水沿着 B 的两个弧圈依次铺开。", "Ink fills the two bowls of the B in turn."],
+    "lucide/italic": ["斜体", "字母先站直，顶端再向右滑。", "The I stands upright, then leans forward from the top."],
+    "lucide/strikethrough": ["删除线", "横线向右扫过，字母上下让开。", "A stroke sweeps through the S and separates its halves."],
+    "lucide/heading-2": ["二级标题", "数字 2 先升起，标题下方排出正文。", "The 2 rises first, making room for two lines below the heading."],
+    "lucide/quote": ["引用", "前引号翻转，把两行文字括起来。", "The first mark turns to frame a short quotation."],
+    "lucide/zap": ["自动续写", "闪电移到行首，光标跟着新文字走。", "The bolt moves to the margin as the cursor completes the text."],
+    "lucide/lightbulb": ["灵感提示", "灯丝先亮，光线再从灯罩两侧散开。", "The filament lights up before the rays spread out."],
+    "lucide/save": ["保存", "挡片滑入，标签上画出对勾。", "The shutter slides home and a check appears on the label."]
+  }
+}

@@ -121,3 +121,48 @@ test('every icon can be drawn as a looping preview', async () => {
     }
   }
 })
+
+test('README navigation keeps independent links and respects reduced motion', async () => {
+  const { libraryLinks, navLabel, navLayout } = await import('../scripts/motion-svg.mjs')
+  const links = libraryLinks(129)
+  assert.equal(links.reduce((sum, link) => sum + link.width, 0), 85)
+  for (const lang of ['en', 'zh']) {
+    const layout = navLayout(links, lang)
+    const targets = links.map(link => link[lang][3])
+    assert.equal(new Set(targets).size, links.length)
+    assert.ok(layout[1].alt.includes('129'))
+    assert.equal(layout[0].origin, 0)
+    assert.equal(layout[0].offset, 0)
+    assert.equal(layout.at(-1).origin, 100)
+    // The first glyph shares the left hero column. A language label ends the row.
+    assert.equal(66 + layout[0].markX, 80)
+    assert.equal(layout.at(-1).end, true)
+    for (const [index, link] of links.entries()) {
+      const def = ALL.lucide.find(icon => icon.name === link.icon)
+      const before = structuredClone(def)
+      const svg = navLabel(def, link[lang], index, layout[index])
+      assert.ok(layout[index].markX < layout[index].offset + 32)
+      if (link.id === 'lang') assert.match(svg, /<text x="-1" text-anchor="end" y="5">/)
+      assert.deepEqual(def, before, 'navigation must leave the original tracks intact')
+      assert.match(svg, /@keyframes trace/)
+      assert.doesNotMatch(svg, /<image\b|data:image|background:|Gradient\b/)
+      assert.match(svg, /prefers-reduced-motion:reduce/)
+      assert.match(svg, /prefers-color-scheme:dark/)
+      assert.ok(svg.includes('aria-label="' + layout[index].alt + '"'))
+      assert.doesNotMatch(svg, /<script\b|<a\s/)
+    }
+  }
+})
+
+test('README version and Stars badges use live Shields.io endpoints in both languages', () => {
+  for (const file of ['README.md', 'README.zh-CN.md']) {
+    const header = fs.readFileSync(path.join(ROOT, file), 'utf8').split('<!-- nav:start -->')[0]
+    const urls = [...header.matchAll(/<img src="(https:\/\/img\.shields\.io\/[^"]+)"/g)]
+      .map(([, src]) => new URL(src.replaceAll('&amp;', '&')))
+    for (const name of ['vulpes-icons', 'vulpes-icons-react', 'vulpes-icons-vue']) {
+      assert.ok(urls.some(url => url.pathname === '/npm/v/' + name), name)
+    }
+    assert.ok(urls.some(url => url.pathname === '/github/stars/patton174/vulpes-icons'))
+    assert.ok(urls.every(url => url.searchParams.get('style') === 'flat-square'))
+  }
+})

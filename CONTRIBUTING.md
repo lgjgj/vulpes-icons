@@ -145,7 +145,7 @@ Node ≥ 22.18 (the scripts import the TypeScript checker directly).
 1. Wait for the bot's comment. A red check is never merged; ask the contributor to fix it.
 2. Watch the preview. Judge the story against [What makes a good icon](#what-makes-a-good-icon).
 3. Squash and merge. The `refresh` workflow rebuilds `ICONS.md` and `THIRD-PARTY.md` and commits them.
-4. Release when there is enough new: bump the versions, `npm run build && npm test`, `npm publish` each package (2FA).
+4. Preview the [release notes](./docs/RELEASING.md). For a release, use the same version for all three npm packages, an annotated Git tag and a GitHub Release.
 5. Update the website: `npm run site`, then push `site/dist` to the `gh-pages` branch.
 
 `node scripts/upstream.mjs --verify` compares every prototype with the library's current drawing. When a library
